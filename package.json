@@ -14,7 +14,10 @@
     "lint": "tsc --noEmit"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": "22.x"
+  },
+  "overrides": {
+    "jose": "^4.15.9"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

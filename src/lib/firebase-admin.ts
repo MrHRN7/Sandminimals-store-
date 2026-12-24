@@ -1,34 +1,43 @@
-import { initializeApp, getApps, getApp, cert } from 'firebase-admin/app';
-import { getAuth, type Auth } from 'firebase-admin/auth';
+import type { Auth } from 'firebase-admin/auth';
 import firebaseConfig from '../../firebase-applet-config.json';
 
-let cachedAuth: Auth | null = null;
+let cachedAuthPromise: Promise<Auth> | null = null;
 
-export function getAdminAuth(): Auth {
-  if (cachedAuth) return cachedAuth;
+async function getAdminAuth(): Promise<Auth> {
+  if (!cachedAuthPromise) {
+    cachedAuthPromise = (async () => {
+      const [{ initializeApp, getApps, getApp, cert }, { getAuth }] = await Promise.all([
+        import('firebase-admin/app'),
+        import('firebase-admin/auth'),
+      ]);
 
-  const adminApp = getApps().length
-    ? getApp()
-    : (() => {
-        const serviceAccountJson = process.env['FIREBASE_SERVICE_ACCOUNT_KEY']?.trim();
-        if (serviceAccountJson) {
-          const parsed = JSON.parse(serviceAccountJson);
-          return initializeApp({ credential: cert(parsed) });
-        }
+      const adminApp = getApps().length
+        ? getApp()
+        : (() => {
+            const serviceAccountJson = process.env['FIREBASE_SERVICE_ACCOUNT_KEY']?.trim();
+            if (serviceAccountJson) {
+              const parsed = JSON.parse(serviceAccountJson);
+              return initializeApp({ credential: cert(parsed) });
+            }
 
-        const projectId =
-          process.env['FIREBASE_PROJECT_ID']?.trim() ||
-          process.env['VITE_FIREBASE_PROJECT_ID']?.trim() ||
-          firebaseConfig.projectId;
+            const projectId =
+              process.env['FIREBASE_PROJECT_ID']?.trim() ||
+              process.env['VITE_FIREBASE_PROJECT_ID']?.trim() ||
+              firebaseConfig.projectId;
 
-        return initializeApp(projectId ? { projectId } : undefined);
-      })();
+            return initializeApp(projectId ? { projectId } : undefined);
+          })();
 
-  cachedAuth = getAuth(adminApp);
-  return cachedAuth;
+      return getAuth(adminApp);
+    })();
+  }
+
+  return cachedAuthPromise;
 }
 
 export const adminAuth = {
-  verifyIdToken: (...args: Parameters<Auth['verifyIdToken']>) =>
-    getAdminAuth().verifyIdToken(...args),
+  verifyIdToken: async (...args: Parameters<Auth['verifyIdToken']>) => {
+    const auth = await getAdminAuth();
+    return auth.verifyIdToken(...args);
+  },
 };

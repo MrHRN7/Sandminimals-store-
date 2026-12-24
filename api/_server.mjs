@@ -1320,10 +1320,6 @@ init_db();
 import { and as and2, desc as desc2, eq as eq2, inArray as inArray2, sql as sql2 } from "drizzle-orm";
 init_schema();
 
-// src/lib/firebase-admin.ts
-import { initializeApp, getApps, getApp, cert } from "firebase-admin/app";
-import { getAuth } from "firebase-admin/auth";
-
 // firebase-applet-config.json
 var firebase_applet_config_default = {
   projectId: "useful-signer-jskhn",
@@ -1339,23 +1335,33 @@ var firebase_applet_config_default = {
 };
 
 // src/lib/firebase-admin.ts
-var cachedAuth = null;
-function getAdminAuth() {
-  if (cachedAuth) return cachedAuth;
-  const adminApp = getApps().length ? getApp() : (() => {
-    const serviceAccountJson = process.env["FIREBASE_SERVICE_ACCOUNT_KEY"]?.trim();
-    if (serviceAccountJson) {
-      const parsed = JSON.parse(serviceAccountJson);
-      return initializeApp({ credential: cert(parsed) });
-    }
-    const projectId = process.env["FIREBASE_PROJECT_ID"]?.trim() || process.env["VITE_FIREBASE_PROJECT_ID"]?.trim() || firebase_applet_config_default.projectId;
-    return initializeApp(projectId ? { projectId } : void 0);
-  })();
-  cachedAuth = getAuth(adminApp);
-  return cachedAuth;
+var cachedAuthPromise = null;
+async function getAdminAuth() {
+  if (!cachedAuthPromise) {
+    cachedAuthPromise = (async () => {
+      const [{ initializeApp, getApps, getApp, cert }, { getAuth }] = await Promise.all([
+        import("firebase-admin/app"),
+        import("firebase-admin/auth")
+      ]);
+      const adminApp = getApps().length ? getApp() : (() => {
+        const serviceAccountJson = process.env["FIREBASE_SERVICE_ACCOUNT_KEY"]?.trim();
+        if (serviceAccountJson) {
+          const parsed = JSON.parse(serviceAccountJson);
+          return initializeApp({ credential: cert(parsed) });
+        }
+        const projectId = process.env["FIREBASE_PROJECT_ID"]?.trim() || process.env["VITE_FIREBASE_PROJECT_ID"]?.trim() || firebase_applet_config_default.projectId;
+        return initializeApp(projectId ? { projectId } : void 0);
+      })();
+      return getAuth(adminApp);
+    })();
+  }
+  return cachedAuthPromise;
 }
 var adminAuth = {
-  verifyIdToken: (...args) => getAdminAuth().verifyIdToken(...args)
+  verifyIdToken: async (...args) => {
+    const auth = await getAdminAuth();
+    return auth.verifyIdToken(...args);
+  }
 };
 
 // src/middleware/auth.ts
