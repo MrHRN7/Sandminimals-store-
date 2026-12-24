@@ -1,0 +1,6 @@
+{
+  "name": "SAND MINIMALS",
+  "description": "فروشگاه آنلاین پوشاک مردانه مدرن و مینیمال سند مینیمالز با ارسال فوری به سراسر کشور و فروشگاه حضوری در تهران.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
