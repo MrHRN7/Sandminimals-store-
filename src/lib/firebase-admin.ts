@@ -1,23 +1,34 @@
 import { initializeApp, getApps, getApp, cert } from 'firebase-admin/app';
-import { getAuth } from 'firebase-admin/auth';
+import { getAuth, type Auth } from 'firebase-admin/auth';
 import firebaseConfig from '../../firebase-applet-config.json';
 
-function createAdminApp() {
-  if (getApps().length) return getApp();
+let cachedAuth: Auth | null = null;
 
-  const serviceAccountJson = process.env['FIREBASE_SERVICE_ACCOUNT_KEY']?.trim();
-  if (serviceAccountJson) {
-    const parsed = JSON.parse(serviceAccountJson);
-    return initializeApp({ credential: cert(parsed) });
-  }
+export function getAdminAuth(): Auth {
+  if (cachedAuth) return cachedAuth;
 
-  const projectId =
-    process.env['FIREBASE_PROJECT_ID']?.trim() ||
-    process.env['VITE_FIREBASE_PROJECT_ID']?.trim() ||
-    firebaseConfig.projectId;
+  const adminApp = getApps().length
+    ? getApp()
+    : (() => {
+        const serviceAccountJson = process.env['FIREBASE_SERVICE_ACCOUNT_KEY']?.trim();
+        if (serviceAccountJson) {
+          const parsed = JSON.parse(serviceAccountJson);
+          return initializeApp({ credential: cert(parsed) });
+        }
 
-  return initializeApp(projectId ? { projectId } : undefined);
+        const projectId =
+          process.env['FIREBASE_PROJECT_ID']?.trim() ||
+          process.env['VITE_FIREBASE_PROJECT_ID']?.trim() ||
+          firebaseConfig.projectId;
+
+        return initializeApp(projectId ? { projectId } : undefined);
+      })();
+
+  cachedAuth = getAuth(adminApp);
+  return cachedAuth;
 }
 
-const adminApp = createAdminApp();
-export const adminAuth = getAuth(adminApp);
+export const adminAuth = {
+  verifyIdToken: (...args: Parameters<Auth['verifyIdToken']>) =>
+    getAdminAuth().verifyIdToken(...args),
+};

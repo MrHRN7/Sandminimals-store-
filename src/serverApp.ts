@@ -1,4 +1,3 @@
-import 'dotenv/config';
 import express from 'express';
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';

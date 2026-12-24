@@ -348,7 +348,6 @@ var init_db = __esm({
 // src/serverApp.ts
 init_db();
 init_schema();
-import "dotenv/config";
 import express2 from "express";
 import { eq as eq3 } from "drizzle-orm";
 import { z as z2 } from "zod";
@@ -1340,18 +1339,24 @@ var firebase_applet_config_default = {
 };
 
 // src/lib/firebase-admin.ts
-function createAdminApp() {
-  if (getApps().length) return getApp();
-  const serviceAccountJson = process.env["FIREBASE_SERVICE_ACCOUNT_KEY"]?.trim();
-  if (serviceAccountJson) {
-    const parsed = JSON.parse(serviceAccountJson);
-    return initializeApp({ credential: cert(parsed) });
-  }
-  const projectId = process.env["FIREBASE_PROJECT_ID"]?.trim() || process.env["VITE_FIREBASE_PROJECT_ID"]?.trim() || firebase_applet_config_default.projectId;
-  return initializeApp(projectId ? { projectId } : void 0);
+var cachedAuth = null;
+function getAdminAuth() {
+  if (cachedAuth) return cachedAuth;
+  const adminApp = getApps().length ? getApp() : (() => {
+    const serviceAccountJson = process.env["FIREBASE_SERVICE_ACCOUNT_KEY"]?.trim();
+    if (serviceAccountJson) {
+      const parsed = JSON.parse(serviceAccountJson);
+      return initializeApp({ credential: cert(parsed) });
+    }
+    const projectId = process.env["FIREBASE_PROJECT_ID"]?.trim() || process.env["VITE_FIREBASE_PROJECT_ID"]?.trim() || firebase_applet_config_default.projectId;
+    return initializeApp(projectId ? { projectId } : void 0);
+  })();
+  cachedAuth = getAuth(adminApp);
+  return cachedAuth;
 }
-var adminApp = createAdminApp();
-var adminAuth = getAuth(adminApp);
+var adminAuth = {
+  verifyIdToken: (...args) => getAdminAuth().verifyIdToken(...args)
+};
 
 // src/middleware/auth.ts
 var requireAuth = async (req, res, next) => {
