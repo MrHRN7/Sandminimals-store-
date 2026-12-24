@@ -1322,22 +1322,24 @@ import { and as and2, desc as desc2, eq as eq2, inArray as inArray2, sql as sql2
 init_schema();
 
 // src/lib/firebase-admin.ts
-import fs from "node:fs";
-import path from "node:path";
 import { initializeApp, getApps, getApp, cert } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
-function resolveProjectId() {
-  const fromEnv = process.env["FIREBASE_PROJECT_ID"]?.trim() || process.env["VITE_FIREBASE_PROJECT_ID"]?.trim();
-  if (fromEnv) return fromEnv;
-  try {
-    const configPath = path.resolve(process.cwd(), "firebase-applet-config.json");
-    const raw = fs.readFileSync(configPath, "utf8");
-    const parsed = JSON.parse(raw);
-    if (parsed.projectId?.trim()) return parsed.projectId.trim();
-  } catch {
-  }
-  return "";
-}
+
+// firebase-applet-config.json
+var firebase_applet_config_default = {
+  projectId: "useful-signer-jskhn",
+  appId: "1:1041198358215:web:896649519c6fdbf43468e2",
+  apiKey: "AIzaSyDHnpLtcd3mtp0KGB_kMisC6hgmMUp0L7Y",
+  authDomain: "useful-signer-jskhn.firebaseapp.com",
+  firestoreDatabaseId: "ai-studio-sandminimals-9fc5a8bf-e273-4740-aabf-2444990f85c3",
+  storageBucket: "useful-signer-jskhn.firebasestorage.app",
+  messagingSenderId: "1041198358215",
+  measurementId: "",
+  oAuthClientId: "1041198358215-trvo14j4h25a40mb465di808pcknqr8c.apps.googleusercontent.com",
+  recaptchaSiteKey: ""
+};
+
+// src/lib/firebase-admin.ts
 function createAdminApp() {
   if (getApps().length) return getApp();
   const serviceAccountJson = process.env["FIREBASE_SERVICE_ACCOUNT_KEY"]?.trim();
@@ -1345,7 +1347,7 @@ function createAdminApp() {
     const parsed = JSON.parse(serviceAccountJson);
     return initializeApp({ credential: cert(parsed) });
   }
-  const projectId = resolveProjectId();
+  const projectId = process.env["FIREBASE_PROJECT_ID"]?.trim() || process.env["VITE_FIREBASE_PROJECT_ID"]?.trim() || firebase_applet_config_default.projectId;
   return initializeApp(projectId ? { projectId } : void 0);
 }
 var adminApp = createAdminApp();

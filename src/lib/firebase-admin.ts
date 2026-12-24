@@ -1,25 +1,6 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { initializeApp, getApps, getApp, cert } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
-
-function resolveProjectId(): string {
-  const fromEnv =
-    process.env['FIREBASE_PROJECT_ID']?.trim() ||
-    process.env['VITE_FIREBASE_PROJECT_ID']?.trim();
-  if (fromEnv) return fromEnv;
-
-  try {
-    const configPath = path.resolve(process.cwd(), 'firebase-applet-config.json');
-    const raw = fs.readFileSync(configPath, 'utf8');
-    const parsed = JSON.parse(raw) as { projectId?: string };
-    if (parsed.projectId?.trim()) return parsed.projectId.trim();
-  } catch {
-    // Fallback below
-  }
-
-  return '';
-}
+import firebaseConfig from '../../firebase-applet-config.json';
 
 function createAdminApp() {
   if (getApps().length) return getApp();
@@ -30,7 +11,11 @@ function createAdminApp() {
     return initializeApp({ credential: cert(parsed) });
   }
 
-  const projectId = resolveProjectId();
+  const projectId =
+    process.env['FIREBASE_PROJECT_ID']?.trim() ||
+    process.env['VITE_FIREBASE_PROJECT_ID']?.trim() ||
+    firebaseConfig.projectId;
+
   return initializeApp(projectId ? { projectId } : undefined);
 }
 
