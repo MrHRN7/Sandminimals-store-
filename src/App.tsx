@@ -124,7 +124,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <ErrorBoundary>
-        <div className="min-h-[100dvh] flex flex-col bg-white text-[#1A1A1A] overflow-x-clip">
+        <div className="min-h-[100dvh] flex flex-col bg-[#F6F3ED] text-[#1C211D] overflow-x-clip">
           <Header />
           <main className="flex-1">
             <AnimatePresence mode="wait" initial={false}>

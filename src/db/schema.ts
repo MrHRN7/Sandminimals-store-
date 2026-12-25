@@ -27,6 +27,10 @@ export interface ShippingAddressSnapshot {
   city: string;
   addressLine: string;
   postalCode: string;
+  plaque?: string;
+  unit?: string;
+  floor?: string;
+  landmark?: string;
 }
 
 export type AdminRole = 'customer' | 'owner' | 'sales_manager' | 'warehouse' | 'support';

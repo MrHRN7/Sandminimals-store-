@@ -4,13 +4,22 @@
 @theme {
   --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
   --font-serif-display: "Cormorant Garamond", Georgia, serif;
-  --color-sand-canvas: #FFFFFF;
-  --color-sand-soft: #F7F5F2;
-  --color-sand-warm: #EFECE6;
-  --color-sand-line: #E4DFD7;
-  --color-sand-accent: #8C7A6B;
-  --color-sand-ink: #1A1A1A;
-  --color-sand-muted: #5A5550;
+  --color-sand-canvas: #F6F3ED;
+  --color-sand-paper: #FCFBF8;
+  --color-sand-soft: #ECE6DB;
+  --color-sand-warm: #E3DBCC;
+  --color-sand-line: #D7CEC0;
+  --color-sand-line-strong: #C5B9A7;
+  --color-sand-accent: #8B6A44;
+  --color-sand-accent-text: #765836;
+  --color-sand-brass: #C7A97F;
+  --color-sand-pine: #2D4739;
+  --color-sand-pine-hover: #22372C;
+  --color-sand-pine-mist: #E4ECE6;
+  --color-sand-deep: #141915;
+  --color-sand-ink: #1C211D;
+  --color-sand-body: #4E5249;
+  --color-sand-muted: #69675E;
 }
 
 @layer base {
@@ -18,8 +27,8 @@
     direction: rtl;
     scroll-behavior: smooth;
     font-family: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
-    background-color: #FFFFFF;
-    color: #1A1A1A;
+    background-color: #F6F3ED;
+    color: #1C211D;
   }
 
   body {
@@ -27,6 +36,8 @@
     min-height: 100vh;
     min-height: 100dvh;
     overflow-x: clip;
+    background-color: #F6F3ED;
+    color: #1C211D;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -40,7 +51,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #1A1A1A;
+    outline: 2px solid #2D4739;
     outline-offset: 2px;
   }
 }
@@ -74,7 +85,7 @@
 .skeleton-shimmer {
   position: relative;
   overflow: hidden;
-  background-color: #f3efe9;
+  background-color: #EAE3D6;
 }
 
 .skeleton-shimmer::after {

@@ -25,30 +25,55 @@ function wrapDbError(context: string, error: unknown): never {
   });
 }
 
-export async function getOrCreateUser(uid: string, email: string, displayName?: string | null) {
+export async function getOrCreateUser(
+  uid: string,
+  email: string,
+  displayName?: string | null,
+  phone?: string | null,
+) {
   try {
+    const cleanEmail = (email || '').trim();
+    const cleanPhone = (phone || '').trim() || null;
+    const cleanName = (displayName || '').trim() || null;
+
     const [existing] = await db.select().from(users).where(eq(users.uid, uid)).limit(1);
     if (existing) {
-      if (existing.email !== email) {
+      const updates: Partial<typeof users.$inferInsert> = {};
+      if (cleanEmail && existing.email !== cleanEmail) {
+        updates.email = cleanEmail;
+      }
+      if (cleanPhone && !existing.phone) {
+        updates.phone = cleanPhone;
+      }
+      if (cleanName && !existing.fullName) {
+        updates.fullName = cleanName;
+      }
+      if (Object.keys(updates).length > 0) {
         const [updated] = await db
           .update(users)
-          .set({ email })
+          .set(updates)
           .where(eq(users.id, existing.id))
           .returning();
         return updated;
       }
       return existing;
     }
+
     const [inserted] = await db
       .insert(users)
       .values({
         uid,
-        email,
-        fullName: displayName || null,
+        email: cleanEmail,
+        fullName: cleanName,
+        phone: cleanPhone,
       })
       .onConflictDoUpdate({
         target: users.uid,
-        set: { email },
+        set: {
+          email: sql`COALESCE(NULLIF(${cleanEmail}, ''), ${users.email})`,
+          phone: sql`COALESCE(${users.phone}, ${cleanPhone})`,
+          fullName: sql`COALESCE(${users.fullName}, ${cleanName})`,
+        },
       })
       .returning();
     return inserted;

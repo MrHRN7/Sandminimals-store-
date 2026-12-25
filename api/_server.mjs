@@ -363,23 +363,41 @@ function wrapDbError(context, error) {
     cause: error
   });
 }
-async function getOrCreateUser(uid, email, displayName) {
+async function getOrCreateUser(uid, email, displayName, phone) {
   try {
+    const cleanEmail = (email || "").trim();
+    const cleanPhone = (phone || "").trim() || null;
+    const cleanName = (displayName || "").trim() || null;
     const [existing] = await db.select().from(users).where(eq(users.uid, uid)).limit(1);
     if (existing) {
-      if (existing.email !== email) {
-        const [updated] = await db.update(users).set({ email }).where(eq(users.id, existing.id)).returning();
+      const updates = {};
+      if (cleanEmail && existing.email !== cleanEmail) {
+        updates.email = cleanEmail;
+      }
+      if (cleanPhone && !existing.phone) {
+        updates.phone = cleanPhone;
+      }
+      if (cleanName && !existing.fullName) {
+        updates.fullName = cleanName;
+      }
+      if (Object.keys(updates).length > 0) {
+        const [updated] = await db.update(users).set(updates).where(eq(users.id, existing.id)).returning();
         return updated;
       }
       return existing;
     }
     const [inserted] = await db.insert(users).values({
       uid,
-      email,
-      fullName: displayName || null
+      email: cleanEmail,
+      fullName: cleanName,
+      phone: cleanPhone
     }).onConflictDoUpdate({
       target: users.uid,
-      set: { email }
+      set: {
+        email: sql`COALESCE(NULLIF(${cleanEmail}, ''), ${users.email})`,
+        phone: sql`COALESCE(${users.phone}, ${cleanPhone})`,
+        fullName: sql`COALESCE(${users.fullName}, ${cleanName})`
+      }
     }).returning();
     return inserted;
   } catch (error) {
@@ -2680,6 +2698,44 @@ async function searchAdminGlobal(query) {
   }
 }
 
+// src/lib/format.ts
+var BRAND_WHATSAPP_URL = "https://wa.me/989037892124?text=" + encodeURIComponent("\u0633\u0644\u0627\u0645 \u0648\u0642\u062A \u0628\u062E\u06CC\u0631\u060C \u0627\u0632 \u0633\u0627\u06CC\u062A SAND MINIMALS \u067E\u06CC\u0627\u0645 \u0645\u06CC\u200C\u062F\u0647\u0645.");
+var DELIVERY_TIME_SLOT_LABELS = {
+  morning: "\u0635\u0628\u062D (\u06F9 \u062A\u0627 \u06F1\u06F3)",
+  afternoon: "\u0638\u0647\u0631 \u062A\u0627 \u0639\u0635\u0631 (\u06F1\u06F3 \u062A\u0627 \u06F1\u06F7)",
+  evening: "\u0639\u0635\u0631 (\u06F1\u06F7 \u062A\u0627 \u06F2\u06F1)",
+  call_to_arrange: "\u0647\u0645\u0627\u0647\u0646\u06AF\u06CC \u062A\u0644\u0641\u0646\u06CC"
+};
+var DELIVERY_TIME_SLOT_OPTIONS = [
+  { id: "morning", label: DELIVERY_TIME_SLOT_LABELS.morning },
+  { id: "afternoon", label: DELIVERY_TIME_SLOT_LABELS.afternoon },
+  { id: "evening", label: DELIVERY_TIME_SLOT_LABELS.evening },
+  { id: "call_to_arrange", label: DELIVERY_TIME_SLOT_LABELS.call_to_arrange }
+];
+function toEnglishDigits(input) {
+  return input.replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 1776)).replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632));
+}
+function normalizeIranPhone(raw) {
+  const cleaned = toEnglishDigits(raw).replace(/[\s\-()]/g, "");
+  if (/^\+989\d{9}$/.test(cleaned)) return `0${cleaned.slice(3)}`;
+  if (/^00989\d{9}$/.test(cleaned)) return `0${cleaned.slice(4)}`;
+  if (/^989\d{9}$/.test(cleaned)) return `0${cleaned.slice(2)}`;
+  if (/^9\d{9}$/.test(cleaned)) return `0${cleaned}`;
+  return cleaned;
+}
+function isValidIranNationalCode(raw) {
+  const code = toEnglishDigits(raw).trim();
+  if (!/^\d{10}$/.test(code)) return false;
+  if (/^(\d)\1{9}$/.test(code)) return false;
+  let sum = 0;
+  for (let i = 0; i < 9; i++) {
+    sum += Number(code[i]) * (10 - i);
+  }
+  const rem = sum % 11;
+  const check = Number(code[9]);
+  return rem < 2 && check === rem || rem >= 2 && check === 11 - rem;
+}
+
 // src/routes/adminRoutes.ts
 import express from "express";
 import { z } from "zod";
@@ -3267,9 +3323,9 @@ app.use((req, res, next) => {
     "img-src 'self' data: blob: https:",
     "font-src 'self' data: https://fonts.gstatic.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    `script-src 'self'${IS_PROD ? "" : " 'unsafe-inline' 'unsafe-eval'"} https://apis.google.com https://www.gstatic.com`,
-    "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com wss:",
-    "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com",
+    `script-src 'self'${IS_PROD ? "" : " 'unsafe-inline' 'unsafe-eval'"} https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net`,
+    "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.google.com https://www.recaptcha.net wss:",
+    "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://www.google.com https://www.recaptcha.net",
     "form-action 'self' https://wa.me"
   ].join("; ");
   res.setHeader("Content-Security-Policy", csp);
@@ -3383,21 +3439,34 @@ var createOrderSchema = z2.object({
     })
   ).min(1, "\u0633\u0628\u062F \u062E\u0631\u06CC\u062F \u062E\u0627\u0644\u06CC \u0627\u0633\u062A."),
   customerName: z2.string().trim().min(2, "\u0646\u0627\u0645 \u06A9\u0627\u0645\u0644 \u0627\u0644\u0632\u0627\u0645\u06CC \u0627\u0633\u062A.").max(100),
-  customerPhone: z2.string().trim().regex(/^09\d{9}$/, "\u0634\u0645\u0627\u0631\u0647 \u062A\u0645\u0627\u0633 \u0645\u0639\u062A\u0628\u0631 \u0648\u0627\u0631\u062F \u06A9\u0646\u06CC\u062F."),
+  customerPhone: z2.string().trim().transform((v) => normalizeIranPhone(v)).refine((v) => /^09\d{9}$/.test(v), "\u0634\u0645\u0627\u0631\u0647 \u062A\u0645\u0627\u0633 \u0645\u0639\u062A\u0628\u0631 \u0648\u0627\u0631\u062F \u06A9\u0646\u06CC\u062F."),
   customerEmail: z2.string().trim().max(120).optional().nullable(),
   shippingMethod: z2.enum(["tehran_courier", "post_express", "store_pickup"]),
   shippingAddress: z2.object({
     title: z2.string().trim().min(1).max(60),
     recipientName: z2.string().trim().min(2).max(100),
-    phone: z2.string().trim().regex(/^09\d{9}$/),
+    phone: z2.string().trim().transform((v) => normalizeIranPhone(v)).refine((v) => /^09\d{9}$/.test(v), "\u0634\u0645\u0627\u0631\u0647 \u0645\u0648\u0628\u0627\u06CC\u0644 \u06AF\u06CC\u0631\u0646\u062F\u0647 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A."),
     province: z2.string().trim().min(2).max(60),
     city: z2.string().trim().min(2).max(60),
     addressLine: z2.string().trim().min(5).max(300),
-    postalCode: z2.string().trim().regex(/^\d{10}$/)
+    postalCode: z2.string().trim().transform((v) => toEnglishDigits(v).replace(/\D/g, "")).refine((v) => /^\d{10}$/.test(v), "\u06A9\u062F \u067E\u0633\u062A\u06CC \u0628\u0627\u06CC\u062F \u06F1\u06F0 \u0631\u0642\u0645 \u0628\u0627\u0634\u062F."),
+    plaque: z2.string().trim().max(20).optional(),
+    unit: z2.string().trim().max(20).optional(),
+    floor: z2.string().trim().max(20).optional(),
+    landmark: z2.string().trim().max(150).optional()
   }).nullable().optional(),
   paymentMethod: z2.enum(["zarinpal", "cod", "in_store"]),
   couponCode: z2.string().trim().max(40).optional().nullable(),
-  notes: z2.string().trim().max(400).optional().nullable()
+  notes: z2.string().trim().max(400).optional().nullable(),
+  alternateRecipient: z2.boolean().optional(),
+  recipientName: z2.string().trim().max(100).optional().nullable(),
+  recipientPhone: z2.string().trim().optional().nullable().transform((v) => v ? normalizeIranPhone(v) : null),
+  deliveryTimeSlot: z2.enum(["morning", "afternoon", "evening", "call_to_arrange"]).optional().nullable(),
+  callBeforeDelivery: z2.boolean().optional(),
+  isGift: z2.boolean().optional(),
+  giftMessage: z2.string().trim().max(250).optional().nullable(),
+  needsInvoice: z2.boolean().optional(),
+  nationalCode: z2.string().trim().optional().nullable().transform((v) => v ? toEnglishDigits(v).replace(/\D/g, "") : null)
 });
 var paymentActionSchema = z2.object({
   action: z2.enum(["approve", "cancel"])
@@ -3422,11 +3491,17 @@ var stockNotifySchema = z2.object({
 function formatZodError(error) {
   return error.issues[0]?.message || "\u0627\u0637\u0644\u0627\u0639\u0627\u062A \u0648\u0627\u0631\u062F\u0634\u062F\u0647 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A.";
 }
+function extractNormalizedPhone(raw) {
+  if (typeof raw !== "string" || !raw.trim()) return null;
+  const normalized = normalizeIranPhone(raw);
+  return /^09\d{9}$/.test(normalized) ? normalized : raw.trim().slice(0, 20);
+}
 async function ensureUser(req) {
   const uid = req.user.uid;
   const email = req.user.email ?? "";
   const name = typeof req.user.name === "string" ? req.user.name : null;
-  return getOrCreateUser(uid, email, name);
+  const phone = extractNormalizedPhone(req.user.phone_number);
+  return getOrCreateUser(uid, email, name, phone);
 }
 function escapeXml(str) {
   return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
@@ -3633,7 +3708,8 @@ app.post("/api/coupons/validate", couponRateLimit, async (req, res) => {
           const dbUser = await getOrCreateUser(
             decoded.uid,
             decoded.email ?? "",
-            typeof decoded.name === "string" ? decoded.name : null
+            typeof decoded.name === "string" ? decoded.name : null,
+            extractNormalizedPhone(decoded.phone_number)
           );
           userId = dbUser.id;
         } catch {
@@ -3861,11 +3937,73 @@ app.post("/api/orders", requireAuth, orderRateLimit, async (req, res) => {
       res.status(400).json({ error: "\u0644\u0637\u0641\u0627\u064B \u06CC\u06A9 \u0622\u062F\u0631\u0633 \u0627\u0631\u0633\u0627\u0644 \u0627\u0646\u062A\u062E\u0627\u0628 \u06CC\u0627 \u062B\u0628\u062A \u06A9\u0646\u06CC\u062F." });
       return;
     }
+    if (parsed.data.alternateRecipient) {
+      if (!parsed.data.recipientName || parsed.data.recipientName.trim().length < 2) {
+        res.status(400).json({ error: "\u0646\u0627\u0645 \u0648 \u0646\u0627\u0645 \u062E\u0627\u0646\u0648\u0627\u062F\u06AF\u06CC \u062A\u062D\u0648\u06CC\u0644\u200C\u06AF\u06CC\u0631\u0646\u062F\u0647 \u0627\u0644\u0632\u0627\u0645\u06CC \u0627\u0633\u062A." });
+        return;
+      }
+      if (!parsed.data.recipientPhone || !/^09\d{9}$/.test(parsed.data.recipientPhone)) {
+        res.status(400).json({ error: "\u0634\u0645\u0627\u0631\u0647 \u0645\u0648\u0628\u0627\u06CC\u0644 \u062A\u062D\u0648\u06CC\u0644\u200C\u06AF\u06CC\u0631\u0646\u062F\u0647 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A." });
+        return;
+      }
+    }
+    if (parsed.data.needsInvoice && parsed.data.nationalCode) {
+      if (!isValidIranNationalCode(parsed.data.nationalCode)) {
+        res.status(400).json({ error: "\u06A9\u062F \u0645\u0644\u06CC \u0648\u0627\u0631\u062F\u0634\u062F\u0647 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A." });
+        return;
+      }
+    }
+    const cleanAddress = parsed.data.shippingAddress ? {
+      title: parsed.data.shippingAddress.title,
+      recipientName: parsed.data.alternateRecipient && parsed.data.recipientName ? parsed.data.recipientName.trim() : parsed.data.shippingAddress.recipientName,
+      phone: parsed.data.alternateRecipient && parsed.data.recipientPhone ? parsed.data.recipientPhone : parsed.data.shippingAddress.phone,
+      province: parsed.data.shippingAddress.province,
+      city: parsed.data.shippingAddress.city,
+      addressLine: parsed.data.shippingAddress.addressLine,
+      postalCode: parsed.data.shippingAddress.postalCode,
+      ...parsed.data.shippingAddress.plaque?.trim() ? { plaque: toEnglishDigits(parsed.data.shippingAddress.plaque.trim()) } : {},
+      ...parsed.data.shippingAddress.floor?.trim() ? { floor: toEnglishDigits(parsed.data.shippingAddress.floor.trim()) } : {},
+      ...parsed.data.shippingAddress.unit?.trim() ? { unit: toEnglishDigits(parsed.data.shippingAddress.unit.trim()) } : {},
+      ...parsed.data.shippingAddress.landmark?.trim() ? { landmark: parsed.data.shippingAddress.landmark.trim() } : {}
+    } : null;
+    const noteLines = [];
+    if (parsed.data.alternateRecipient && parsed.data.recipientName && parsed.data.recipientPhone) {
+      noteLines.push(
+        `\u062A\u062D\u0648\u06CC\u0644\u200C\u06AF\u06CC\u0631\u0646\u062F\u0647 \u062C\u0627\u06CC\u06AF\u0632\u06CC\u0646: ${parsed.data.recipientName.trim()} (${parsed.data.recipientPhone})`
+      );
+    }
+    if (parsed.data.shippingMethod === "tehran_courier" && parsed.data.deliveryTimeSlot) {
+      noteLines.push(`\u0628\u0627\u0632\u0647 \u0632\u0645\u0627\u0646\u06CC \u0627\u0631\u0633\u0627\u0644: ${DELIVERY_TIME_SLOT_LABELS[parsed.data.deliveryTimeSlot]}`);
+    }
+    if (parsed.data.shippingMethod !== "store_pickup" && parsed.data.callBeforeDelivery) {
+      noteLines.push("\u0647\u0645\u0627\u0647\u0646\u06AF\u06CC \u062A\u0644\u0641\u0646\u06CC \u0642\u0628\u0644 \u0627\u0632 \u0627\u0631\u0633\u0627\u0644: \u0628\u0644\u0647");
+    }
+    if (parsed.data.isGift) {
+      noteLines.push("\u0628\u0633\u062A\u0647\u200C\u0628\u0646\u062F\u06CC \u0647\u062F\u06CC\u0647 (\u0631\u0627\u06CC\u06AF\u0627\u0646): \u0628\u0644\u0647");
+      if (parsed.data.giftMessage?.trim()) {
+        noteLines.push(`\u0645\u062A\u0646 \u06A9\u0627\u0631\u062A \u0647\u062F\u06CC\u0647: ${parsed.data.giftMessage.trim()}`);
+      }
+    }
+    if (parsed.data.needsInvoice) {
+      noteLines.push(
+        parsed.data.nationalCode ? `\u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0641\u0627\u06A9\u062A\u0648\u0631 \u0631\u0633\u0645\u06CC \u2014 \u06A9\u062F \u0645\u0644\u06CC: ${parsed.data.nationalCode}` : "\u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0641\u0627\u06A9\u062A\u0648\u0631 \u0631\u0633\u0645\u06CC: \u0628\u0644\u0647"
+      );
+    }
+    if (parsed.data.notes?.trim()) {
+      noteLines.push(`\u062A\u0648\u0636\u06CC\u062D\u0627\u062A \u0645\u0634\u062A\u0631\u06CC: ${parsed.data.notes.trim()}`);
+    }
+    const combinedNotes = noteLines.length > 0 ? noteLines.join("\n").slice(0, 1200) : null;
     const user = await ensureUser(req);
     const result = await createOrderForUser(user.id, {
-      ...parsed.data,
-      customerEmail: parsed.data.customerEmail || user.email,
-      shippingAddress: parsed.data.shippingAddress ?? null
+      items: parsed.data.items,
+      customerName: parsed.data.customerName,
+      customerPhone: parsed.data.customerPhone,
+      customerEmail: parsed.data.customerEmail || user.email || null,
+      shippingMethod: parsed.data.shippingMethod,
+      shippingAddress: cleanAddress,
+      paymentMethod: parsed.data.paymentMethod,
+      couponCode: parsed.data.couponCode ?? null,
+      notes: combinedNotes
     });
     if (!result.ok) {
       res.status(result.status).json({ error: result.error });

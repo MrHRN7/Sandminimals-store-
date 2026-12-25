@@ -44,11 +44,11 @@ export const ADMIN_ORDER_STATUS_LABELS: Record<
 > = {
   pending_payment: { label: 'در انتظار پرداخت', tone: 'text-amber-700 dark:text-amber-400' },
   confirmed: { label: 'تاییدشده', tone: 'text-sky-700 dark:text-sky-400' },
-  preparing: { label: 'در حال آماده‌سازی', tone: 'text-[#8C6D3F] dark:text-[#D4B07A]' },
-  shipped: { label: 'ارسال‌شده', tone: 'text-[#4F5D4E] dark:text-[#8FB08D]' },
-  completed: { label: 'تحویل‌شده', tone: 'text-[#1F5132] dark:text-[#74C69D]' },
-  returned: { label: 'مرجوعی / تعویض', tone: 'text-[#8B3A3A] dark:text-[#E5989B]' },
-  cancelled: { label: 'لغوشده', tone: 'text-[#7A2F26] dark:text-[#E07A5F]' },
+  preparing: { label: 'در حال آماده‌سازی', tone: 'text-[#8F6424] dark:text-[#D4B07A]' },
+  shipped: { label: 'ارسال‌شده', tone: 'text-[#2D4739] dark:text-[#8FB08D]' },
+  completed: { label: 'تحویل‌شده', tone: 'text-[#244F38] dark:text-[#8BC6A5]' },
+  returned: { label: 'مرجوعی / تعویض', tone: 'text-[#7F2D28] dark:text-[#E5989B]' },
+  cancelled: { label: 'لغوشده', tone: 'text-[#7F2D28] dark:text-[#E08B7C]' },
 };
 
 export const ADMIN_TICKET_STATUS_LABELS: Record<string, string> = {

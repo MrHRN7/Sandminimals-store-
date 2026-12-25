@@ -64,7 +64,7 @@ export function OrderSuccessPage({ orderNumber }: OrderSuccessPageProps) {
 
   if (authLoading || loading) {
     return (
-      <div className="max-w-xl mx-auto px-5 py-24 text-center text-sm text-[#78716A]">
+      <div className="max-w-xl mx-auto px-5 py-24 text-center text-sm text-[#69675E]">
         در حال دریافت اطلاعات سفارش...
       </div>
     );
@@ -73,13 +73,13 @@ export function OrderSuccessPage({ orderNumber }: OrderSuccessPageProps) {
   if (!userProfile) {
     return (
       <div className="max-w-xl mx-auto px-5 py-24 text-center space-y-4">
-        <p className="text-base font-medium text-[#1A1A1A]">
+        <p className="text-base font-medium text-[#1C211D]">
           برای مشاهده رسید این سفارش لطفاً وارد حساب کاربری خود شوید.
         </p>
         <button
           type="button"
           onClick={() => setAuthModalOpen(true)}
-          className="px-6 py-3 bg-[#1A1A1A] text-white text-sm"
+          className="px-6 py-3 bg-[#1C211D] text-white text-sm"
         >
           ورود به حساب کاربری
         </button>
@@ -89,56 +89,56 @@ export function OrderSuccessPage({ orderNumber }: OrderSuccessPageProps) {
 
   return (
     <div className="max-w-2xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
-      <div className="border border-[#E4DFD7] bg-white p-8 sm:p-12 text-center space-y-6">
-        <div className="w-12 h-12 mx-auto bg-[#1A1A1A] text-white flex items-center justify-center">
+      <div className="border border-[#D7CEC0] bg-[#FCFBF8] p-8 sm:p-12 text-center space-y-6">
+        <div className="w-12 h-12 mx-auto bg-[#1C211D] text-white flex items-center justify-center">
           <Check className="w-6 h-6 stroke-[1.8]" />
         </div>
 
         <div className="space-y-2">
-          <div className="text-xs text-[#8C7A6B]">سفارش شما ثبت شد</div>
-          <h1 className="text-2xl font-semibold text-[#1A1A1A]">
+          <div className="text-xs text-[#765836]">سفارش شما ثبت شد</div>
+          <h1 className="text-2xl font-semibold text-[#1C211D]">
             سپاس از خرید شما از SAND MINIMALS
           </h1>
-          <p className="text-sm text-[#5A5550] leading-7">
+          <p className="text-sm text-[#4E5249] leading-7">
             سفارش شما با موفقیت در سیستم ثبت شد و همکاران ما در حال آماده‌سازی بسته هستند.
           </p>
         </div>
 
         {order && (
-          <div className="bg-[#F7F5F2] p-6 text-right space-y-2.5 text-xs tabular-nums">
+          <div className="bg-[#ECE6DB] p-6 text-right space-y-2.5 text-xs tabular-nums">
             <div className="flex justify-between">
-              <span className="text-[#5A5550]">شماره سفارش</span>
-              <span className="font-semibold text-[#1A1A1A]" dir="ltr">
+              <span className="text-[#4E5249]">شماره سفارش</span>
+              <span className="font-semibold text-[#1C211D]" dir="ltr">
                 {order.orderNumber}
               </span>
             </div>
             {order.paymentRefId && (
               <div className="flex justify-between">
-                <span className="text-[#5A5550]">کد پیگیری پرداخت</span>
-                <span className="font-medium text-[#1A1A1A]" dir="ltr">
+                <span className="text-[#4E5249]">کد پیگیری پرداخت</span>
+                <span className="font-medium text-[#1C211D]" dir="ltr">
                   {order.paymentRefId}
                 </span>
               </div>
             )}
             {order.trackingCode && (
               <div className="flex justify-between">
-                <span className="text-[#5A5550]">کد رهگیری مرسوله</span>
-                <span className="font-medium text-[#1A1A1A]" dir="ltr">
+                <span className="text-[#4E5249]">کد رهگیری مرسوله</span>
+                <span className="font-medium text-[#1C211D]" dir="ltr">
                   {order.trackingCode}
                 </span>
               </div>
             )}
             <div className="flex justify-between">
-              <span className="text-[#5A5550]">روش ارسال</span>
-              <span className="text-[#1A1A1A]">{SHIPPING_METHOD_LABELS[order.shippingMethod]}</span>
+              <span className="text-[#4E5249]">روش ارسال</span>
+              <span className="text-[#1C211D]">{SHIPPING_METHOD_LABELS[order.shippingMethod]}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#5A5550]">روش و وضعیت پرداخت</span>
-              <span className="text-[#1A1A1A]">
+              <span className="text-[#4E5249]">روش و وضعیت پرداخت</span>
+              <span className="text-[#1C211D]">
                 {PAYMENT_METHOD_LABELS[order.paymentMethod]} · {PAYMENT_STATUS_LABELS[order.paymentStatus]}
               </span>
             </div>
-            <div className="flex justify-between pt-2.5 border-t border-[#E4DFD7] text-sm font-semibold text-[#1A1A1A]">
+            <div className="flex justify-between pt-2.5 border-t border-[#D7CEC0] text-sm font-semibold text-[#1C211D]">
               <span>مبلغ نهایی</span>
               <span>{formatPrice(order.totalAmount)}</span>
             </div>
@@ -150,7 +150,7 @@ export function OrderSuccessPage({ orderNumber }: OrderSuccessPageProps) {
             <button
               type="button"
               onClick={() => setInvoiceOpen(true)}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#1A1A1A] text-white text-xs font-medium hover:bg-[#333333]"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#1C211D] text-white text-xs font-medium hover:bg-[#2D4739]"
             >
               <Printer className="w-4 h-4" />
               <span>مشاهده و چاپ فاکتور رسمی</span>
@@ -159,7 +159,7 @@ export function OrderSuccessPage({ orderNumber }: OrderSuccessPageProps) {
           <button
             type="button"
             onClick={() => navigate({ page: 'account', tab: 'orders' })}
-            className="px-6 py-3 border border-[#1A1A1A] text-xs font-medium text-[#1A1A1A] hover:bg-[#F7F5F2]"
+            className="px-6 py-3 border border-[#1C211D] text-xs font-medium text-[#1C211D] hover:bg-[#ECE6DB]"
           >
             پیگیری سفارش‌ها
           </button>
@@ -167,7 +167,7 @@ export function OrderSuccessPage({ orderNumber }: OrderSuccessPageProps) {
             href={BRAND_WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#DED8CE] text-xs text-[#4A4A4A] hover:border-[#1A1A1A]"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#C5B9A7] text-xs text-[#454A42] hover:border-[#1C211D]"
           >
             <MessageCircle className="w-4 h-4" />
             <span>پشتیبانی واتساپ</span>

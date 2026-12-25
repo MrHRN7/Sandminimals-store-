@@ -329,16 +329,16 @@ export function HeroSizeFinderModal({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.24, ease: LUXE_CURVE }}
-            className="relative z-10 w-full max-w-4xl bg-[#FDFCFB] border border-[#E4DFD7] max-h-[92dvh] overflow-y-auto shadow-2xl"
+            className="relative z-10 w-full max-w-4xl bg-[#FCFBF8] border border-[#D7CEC0] max-h-[92dvh] overflow-y-auto shadow-2xl"
           >
             {/* Header */}
-            <div className="sticky top-0 z-20 bg-[#FDFCFB]/95 backdrop-blur-md px-5 sm:px-8 py-5 border-b border-[#EFECE6] flex items-start justify-between gap-4">
+            <div className="sticky top-0 z-20 bg-[#FCFBF8]/95 backdrop-blur-md px-5 sm:px-8 py-5 border-b border-[#E3DBCC] flex items-start justify-between gap-4">
               <div className="space-y-1">
-                <div className="flex items-center gap-2 text-xs text-[#8C7A6B]">
+                <div className="flex items-center gap-2 text-xs text-[#765836]">
                   <Ruler className="w-3.5 h-3.5 stroke-[1.5]" />
                   <span>سند مینیمالز</span>
                 </div>
-                <h2 id="hero-size-finder-title" className="text-lg sm:text-xl font-semibold text-[#181614]">
+                <h2 id="hero-size-finder-title" className="text-lg sm:text-xl font-semibold text-[#141915]">
                   راهنمای سایز
                 </h2>
               </div>
@@ -347,7 +347,7 @@ export function HeroSizeFinderModal({
                   type="button"
                   onClick={handleReset}
                   title="بازنشانی مقادیر"
-                  className="inline-flex items-center gap-1 px-2.5 h-9 text-xs text-[#78716A] hover:text-[#181614] hover:bg-[#F3EFE9] transition-colors"
+                  className="inline-flex items-center gap-1 px-2.5 h-9 text-xs text-[#69675E] hover:text-[#141915] hover:bg-[#EAE3D6] transition-colors"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">بازنشانی</span>
@@ -356,7 +356,7 @@ export function HeroSizeFinderModal({
                   type="button"
                   onClick={onClose}
                   aria-label="بستن راهنمای سایز"
-                  className="w-9 h-9 flex items-center justify-center text-[#5A5550] hover:text-[#181614] hover:bg-[#F3EFE9] transition-colors"
+                  className="w-9 h-9 flex items-center justify-center text-[#4E5249] hover:text-[#141915] hover:bg-[#EAE3D6] transition-colors"
                 >
                   <X className="w-5 h-5 stroke-[1.4]" />
                 </button>
@@ -366,7 +366,7 @@ export function HeroSizeFinderModal({
             <div className="p-5 sm:p-8 space-y-8">
               {/* Step 1: Garment Category */}
               <div className="space-y-2.5">
-                <div className="text-xs font-medium text-[#5A5550]">۱. دسته‌بندی لباس مورد نظر</div>
+                <div className="text-xs font-medium text-[#4E5249]">۱. دسته‌بندی لباس مورد نظر</div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   {CATEGORIES.map((cat) => {
                     const active = category === cat.id;
@@ -377,14 +377,14 @@ export function HeroSizeFinderModal({
                         onClick={() => setCategory(cat.id)}
                         className={`p-3.5 text-right border transition-all duration-150 ${
                           active
-                            ? 'bg-[#181614] text-[#FDFCFB] border-[#181614]'
-                            : 'bg-white text-[#181614] border-[#E4DFD7] hover:border-[#8C7A6B]'
+                            ? 'bg-[#141915] text-[#FCFBF8] border-[#141915]'
+                            : 'bg-[#FCFBF8] text-[#141915] border-[#D7CEC0] hover:border-[#8B6A44]'
                         }`}
                       >
                         <div className="text-xs font-semibold">{cat.label}</div>
                         <div
                           className={`text-[11px] mt-0.5 ${
-                            active ? 'text-white/75' : 'text-[#78716A]'
+                            active ? 'text-white/75' : 'text-[#69675E]'
                           }`}
                         >
                           {cat.note}
@@ -400,10 +400,10 @@ export function HeroSizeFinderModal({
                 {/* Left/Right Input Controls */}
                 <div className="lg:col-span-7 space-y-6">
                   {/* Height & Weight Precision Sliders + Steppers */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 bg-[#F7F5F2] border border-[#EFECE6] p-4 sm:p-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 bg-[#ECE6DB] border border-[#E3DBCC] p-4 sm:p-5">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <label htmlFor="hero-finder-height" className="text-xs font-medium text-[#5A5550]">
+                        <label htmlFor="hero-finder-height" className="text-xs font-medium text-[#4E5249]">
                           قد شما
                         </label>
                         <div className="flex items-center gap-1.5 tabular-nums">
@@ -411,18 +411,18 @@ export function HeroSizeFinderModal({
                             type="button"
                             onClick={() => setHeight((h) => Math.max(155, h - 1))}
                             aria-label="کاهش قد"
-                            className="w-6 h-6 border border-[#DED8CE] bg-white flex items-center justify-center text-[#181614] hover:border-[#181614]"
+                            className="w-6 h-6 border border-[#C5B9A7] bg-[#FCFBF8] flex items-center justify-center text-[#141915] hover:border-[#141915]"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
-                          <span className="text-sm font-semibold text-[#181614] min-w-[66px] text-center">
+                          <span className="text-sm font-semibold text-[#141915] min-w-[66px] text-center">
                             {height.toLocaleString('fa-IR')} سم
                           </span>
                           <button
                             type="button"
                             onClick={() => setHeight((h) => Math.min(205, h + 1))}
                             aria-label="افزایش قد"
-                            className="w-6 h-6 border border-[#DED8CE] bg-white flex items-center justify-center text-[#181614] hover:border-[#181614]"
+                            className="w-6 h-6 border border-[#C5B9A7] bg-[#FCFBF8] flex items-center justify-center text-[#141915] hover:border-[#141915]"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
@@ -435,9 +435,9 @@ export function HeroSizeFinderModal({
                         max={205}
                         value={height}
                         onChange={(e) => setHeight(Number(e.target.value))}
-                        className="w-full accent-[#181614]"
+                        className="w-full accent-[#141915]"
                       />
-                      <div className="flex justify-between text-[10px] text-[#8C7A6B] tabular-nums">
+                      <div className="flex justify-between text-[10px] text-[#765836] tabular-nums">
                         <span>۱۵۵ سانتی‌متر</span>
                         <span>۲۰۵ سانتی‌متر</span>
                       </div>
@@ -445,7 +445,7 @@ export function HeroSizeFinderModal({
 
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <label htmlFor="hero-finder-weight" className="text-xs font-medium text-[#5A5550]">
+                        <label htmlFor="hero-finder-weight" className="text-xs font-medium text-[#4E5249]">
                           وزن شما
                         </label>
                         <div className="flex items-center gap-1.5 tabular-nums">
@@ -453,18 +453,18 @@ export function HeroSizeFinderModal({
                             type="button"
                             onClick={() => setWeight((w) => Math.max(48, w - 1))}
                             aria-label="کاهش وزن"
-                            className="w-6 h-6 border border-[#DED8CE] bg-white flex items-center justify-center text-[#181614] hover:border-[#181614]"
+                            className="w-6 h-6 border border-[#C5B9A7] bg-[#FCFBF8] flex items-center justify-center text-[#141915] hover:border-[#141915]"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
-                          <span className="text-sm font-semibold text-[#181614] min-w-[66px] text-center">
+                          <span className="text-sm font-semibold text-[#141915] min-w-[66px] text-center">
                             {weight.toLocaleString('fa-IR')} کگ
                           </span>
                           <button
                             type="button"
                             onClick={() => setWeight((w) => Math.min(130, w + 1))}
                             aria-label="افزایش وزن"
-                            className="w-6 h-6 border border-[#DED8CE] bg-white flex items-center justify-center text-[#181614] hover:border-[#181614]"
+                            className="w-6 h-6 border border-[#C5B9A7] bg-[#FCFBF8] flex items-center justify-center text-[#141915] hover:border-[#141915]"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
@@ -477,9 +477,9 @@ export function HeroSizeFinderModal({
                         max={130}
                         value={weight}
                         onChange={(e) => setWeight(Number(e.target.value))}
-                        className="w-full accent-[#181614]"
+                        className="w-full accent-[#141915]"
                       />
-                      <div className="flex justify-between text-[10px] text-[#8C7A6B] tabular-nums">
+                      <div className="flex justify-between text-[10px] text-[#765836] tabular-nums">
                         <span>۴۸ کیلوگرم</span>
                         <span>۱۳۰ کیلوگرم</span>
                       </div>
@@ -488,7 +488,7 @@ export function HeroSizeFinderModal({
 
                   {/* Body Build */}
                   <div className="space-y-2.5">
-                    <div className="text-xs font-medium text-[#5A5550]">۲. فرم استخوان‌بندی و اندام</div>
+                    <div className="text-xs font-medium text-[#4E5249]">۲. فرم استخوان‌بندی و اندام</div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                       {BODY_BUILDS.map((b) => {
                         const active = build === b.id;
@@ -499,12 +499,12 @@ export function HeroSizeFinderModal({
                             onClick={() => setBuild(b.id)}
                             className={`p-2.5 text-right border transition-all duration-150 ${
                               active
-                                ? 'border-[#181614] bg-[#F7F5F2] text-[#181614]'
-                                : 'border-[#E4DFD7] bg-white text-[#5A5550] hover:border-[#8C7A6B]'
+                                ? 'border-[#141915] bg-[#ECE6DB] text-[#141915]'
+                                : 'border-[#D7CEC0] bg-[#FCFBF8] text-[#4E5249] hover:border-[#8B6A44]'
                             }`}
                           >
-                            <div className="text-xs font-medium text-[#181614]">{b.label}</div>
-                            <div className="text-[10px] text-[#78716A] mt-0.5 leading-4">{b.desc}</div>
+                            <div className="text-xs font-medium text-[#141915]">{b.label}</div>
+                            <div className="text-[10px] text-[#69675E] mt-0.5 leading-4">{b.desc}</div>
                           </button>
                         );
                       })}
@@ -513,7 +513,7 @@ export function HeroSizeFinderModal({
 
                   {/* Fit Preference */}
                   <div className="space-y-2.5">
-                    <div className="text-xs font-medium text-[#5A5550]">۳. تن‌خور دلخواه روی بدن</div>
+                    <div className="text-xs font-medium text-[#4E5249]">۳. تن‌خور دلخواه روی بدن</div>
                     <div className="grid grid-cols-3 gap-2">
                       {FIT_OPTIONS.map((f) => {
                         const active = fit === f.id;
@@ -524,12 +524,12 @@ export function HeroSizeFinderModal({
                             onClick={() => setFit(f.id)}
                             className={`p-3 text-right border transition-all duration-150 ${
                               active
-                                ? 'border-[#181614] bg-[#181614] text-white'
-                                : 'border-[#E4DFD7] bg-white text-[#4A4A4A] hover:border-[#8C7A6B]'
+                                ? 'border-[#141915] bg-[#141915] text-white'
+                                : 'border-[#D7CEC0] bg-[#FCFBF8] text-[#454A42] hover:border-[#8B6A44]'
                             }`}
                           >
                             <div className="text-xs font-medium">{f.label}</div>
-                            <div className={`text-[10px] mt-0.5 ${active ? 'text-white/75' : 'text-[#8C7A6B]'}`}>
+                            <div className={`text-[10px] mt-0.5 ${active ? 'text-white/75' : 'text-[#765836]'}`}>
                               {f.desc}
                             </div>
                           </button>
@@ -539,25 +539,25 @@ export function HeroSizeFinderModal({
                   </div>
 
                   {/* Optional Tape Measure Precision Mode */}
-                  <div className="border border-[#E4DFD7] bg-white">
+                  <div className="border border-[#D7CEC0] bg-[#FCFBF8]">
                     <button
                       type="button"
                       onClick={() => setTapeOpen((o) => !o)}
-                      className="w-full px-4 py-3 flex items-center justify-between text-xs font-medium text-[#181614] hover:bg-[#FAF8F5] transition-colors"
+                      className="w-full px-4 py-3 flex items-center justify-between text-xs font-medium text-[#141915] hover:bg-[#F6F3ED] transition-colors"
                     >
                       <span>اندازه‌گیری دقیق با متر روی لباس فعلی (اختیاری)</span>
-                      <span className="text-[#8C7A6B]">{tapeOpen ? 'بستن' : 'افزودن سانتی‌متر'}</span>
+                      <span className="text-[#765836]">{tapeOpen ? 'بستن' : 'افزودن سانتی‌متر'}</span>
                     </button>
                     {tapeOpen && (
-                      <div className="px-4 pb-4 pt-2 border-t border-[#EFECE6] space-y-3">
-                        <p className="text-[11px] text-[#5A5550] leading-6">
+                      <div className="px-4 pb-4 pt-2 border-t border-[#E3DBCC] space-y-3">
+                        <p className="text-[11px] text-[#4E5249] leading-6">
                           {isTrousers
                             ? 'یک شلوار خوش‌فرم خود را روی سطح صاف پهن کنید و عرض کمر را در حالت دکمه بسته از لبه چپ تا راست (سانتی‌متر) وارد نمایید.'
                             : 'یکی از لباس‌های مورد علاقه‌تان را صاف روی میز بگذارید و فاصله زیر بغل تا زیر بغل را (یک سمت، نه دور کامل) به سانتی‌متر وارد کنید.'}
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           <div className="space-y-1">
-                            <label className="text-[11px] text-[#78716A]">
+                            <label className="text-[11px] text-[#69675E]">
                               عرض سینه لباس (سانتی‌متر)
                             </label>
                             <input
@@ -569,11 +569,11 @@ export function HeroSizeFinderModal({
                               value={chestFlatCm}
                               onChange={(e) => setChestFlatCm(e.target.value)}
                               placeholder="مثلاً 57"
-                              className="w-full h-9 px-3 bg-[#F7F5F2] border border-[#DED8CE] text-xs tabular-nums"
+                              className="w-full h-9 px-3 bg-[#ECE6DB] border border-[#C5B9A7] text-xs tabular-nums"
                             />
                           </div>
                           <div className="space-y-1">
-                            <label className="text-[11px] text-[#78716A]">
+                            <label className="text-[11px] text-[#69675E]">
                               عرض کمر شلوار (سانتی‌متر)
                             </label>
                             <input
@@ -585,7 +585,7 @@ export function HeroSizeFinderModal({
                               value={waistFlatCm}
                               onChange={(e) => setWaistFlatCm(e.target.value)}
                               placeholder="مثلاً 44"
-                              className="w-full h-9 px-3 bg-[#F7F5F2] border border-[#DED8CE] text-xs tabular-nums"
+                              className="w-full h-9 px-3 bg-[#ECE6DB] border border-[#C5B9A7] text-xs tabular-nums"
                             />
                           </div>
                         </div>
@@ -595,32 +595,32 @@ export function HeroSizeFinderModal({
                 </div>
 
                 {/* Result Card */}
-                <div className="lg:col-span-5 bg-[#F7F5F2] border border-[#E4DFD7] p-5 sm:p-6 space-y-5">
-                  <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#E4DFD7]">
+                <div className="lg:col-span-5 bg-[#ECE6DB] border border-[#D7CEC0] p-5 sm:p-6 space-y-5">
+                  <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#D7CEC0]">
                     <div className="space-y-1">
-                      <div className="text-[11px] text-[#8C7A6B]">سایز پیشنهادی برای {activeCatMeta.label}</div>
+                      <div className="text-[11px] text-[#765836]">سایز پیشنهادی برای {activeCatMeta.label}</div>
                       <div className="flex items-baseline gap-2.5">
-                        <span className="font-display text-4xl font-bold text-[#181614] tracking-wide" dir="ltr">
+                        <span className="font-display text-4xl font-bold text-[#141915] tracking-wide" dir="ltr">
                           {result.spec.size}
                         </span>
-                        <span className="text-xs text-[#5A5550] tabular-nums">
+                        <span className="text-xs text-[#4E5249] tabular-nums">
                           (معادل {result.spec.euCode})
                         </span>
                       </div>
                     </div>
                     <div className="text-left tabular-nums">
-                      <div className="text-[11px] text-[#78716A]">دقت تطابق</div>
-                      <div className="text-sm font-semibold text-[#1F5132]">
+                      <div className="text-[11px] text-[#69675E]">دقت تطابق</div>
+                      <div className="text-sm font-semibold text-[#244F38]">
                         {result.confidencePct.toLocaleString('fa-IR')}٪
                       </div>
                     </div>
                   </div>
 
                   {/* Visual Garment Schematic + Dimensions */}
-                  <div className="flex items-center gap-4 bg-white border border-[#EFECE6] p-3.5">
+                  <div className="flex items-center gap-4 bg-[#FCFBF8] border border-[#E3DBCC] p-3.5">
                     <svg
                       viewBox="0 0 80 88"
-                      className="w-16 h-18 shrink-0 text-[#181614]"
+                      className="w-16 h-18 shrink-0 text-[#141915]"
                       fill="none"
                       aria-hidden="true"
                     >
@@ -650,44 +650,44 @@ export function HeroSizeFinderModal({
                     </svg>
                     <dl className="flex-1 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] tabular-nums">
                       <div>
-                        <dt className="text-[#8C7A6B]">{isTrousers ? 'عرض کمر' : 'عرض سینه'}</dt>
-                        <dd className="font-semibold text-[#181614]">
+                        <dt className="text-[#765836]">{isTrousers ? 'عرض کمر' : 'عرض سینه'}</dt>
+                        <dd className="font-semibold text-[#141915]">
                           {result.spec.chestOrWaist.toLocaleString('fa-IR')} سم
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-[#8C7A6B]">قد لباس</dt>
-                        <dd className="font-semibold text-[#181614]">
+                        <dt className="text-[#765836]">قد لباس</dt>
+                        <dd className="font-semibold text-[#141915]">
                           {result.spec.length.toLocaleString('fa-IR')} سم
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-[#8C7A6B]">{isTrousers ? 'عرض ران' : 'سرشانه'}</dt>
-                        <dd className="font-semibold text-[#181614]">
+                        <dt className="text-[#765836]">{isTrousers ? 'عرض ران' : 'سرشانه'}</dt>
+                        <dd className="font-semibold text-[#141915]">
                           {result.spec.shoulderOrThigh.toLocaleString('fa-IR')} سم
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-[#8C7A6B]">{isTrousers ? 'دم‌پا' : 'قد آستین'}</dt>
-                        <dd className="font-semibold text-[#181614]">
+                        <dt className="text-[#765836]">{isTrousers ? 'دم‌پا' : 'قد آستین'}</dt>
+                        <dd className="font-semibold text-[#141915]">
                           {result.spec.sleeveOrHem.toLocaleString('fa-IR')} سم
                         </dd>
                       </div>
                     </dl>
                   </div>
 
-                  <p className="text-xs text-[#4A4A4A] leading-6">{result.tailoringAdvice}</p>
+                  <p className="text-xs text-[#454A42] leading-6">{result.tailoringAdvice}</p>
 
                   {result.altSize && (
-                    <div className="text-[11px] text-[#78716A] border-t border-[#E4DFD7] pt-3">
-                      سایز جایگزین نزدیک: <strong className="text-[#181614]" dir="ltr">{result.altSize}</strong>
+                    <div className="text-[11px] text-[#69675E] border-t border-[#D7CEC0] pt-3">
+                      سایز جایگزین نزدیک: <strong className="text-[#141915]" dir="ltr">{result.altSize}</strong>
                     </div>
                   )}
 
                   <button
                     type="button"
                     onClick={persistAndBrowse}
-                    className="w-full h-11 bg-[#181614] text-[#FDFCFB] text-xs font-medium inline-flex items-center justify-center gap-2 hover:bg-[#2F2B27] active:scale-[0.985] transition-all"
+                    className="w-full h-11 bg-[#141915] text-[#FCFBF8] text-xs font-medium inline-flex items-center justify-center gap-2 hover:bg-[#2F2B27] active:scale-[0.985] transition-all"
                   >
                     <Check className="w-4 h-4" />
                     <span>ذخیره سایز و مشاهده {activeCatMeta.label}</span>
@@ -697,15 +697,15 @@ export function HeroSizeFinderModal({
               </div>
 
               {/* Reference Table with Active Recommendation Highlighted */}
-              <div className="space-y-3 pt-2 border-t border-[#EFECE6]">
+              <div className="space-y-3 pt-2 border-t border-[#E3DBCC]">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-[#181614]">جدول کامل مقایسه سایز ({activeCatMeta.label})</span>
-                  <span className="text-[#8C7A6B]">تمام ابعاد به سانتی‌متر</span>
+                  <span className="font-semibold text-[#141915]">جدول کامل مقایسه سایز ({activeCatMeta.label})</span>
+                  <span className="text-[#765836]">تمام ابعاد به سانتی‌متر</span>
                 </div>
-                <div className="overflow-x-auto border border-[#EFECE6]">
+                <div className="overflow-x-auto border border-[#E3DBCC]">
                   <table className="w-full text-xs text-right border-collapse tabular-nums">
                     <thead>
-                      <tr className="bg-[#F7F5F2] text-[#5A5550] border-b border-[#E4DFD7]">
+                      <tr className="bg-[#ECE6DB] text-[#4E5249] border-b border-[#D7CEC0]">
                         <th className="py-2.5 px-3 font-semibold">سایز</th>
                         <th className="py-2.5 px-3 font-semibold">کد معادل</th>
                         <th className="py-2.5 px-3 font-semibold">{isTrousers ? 'عرض کمر' : 'عرض سینه'}</th>
@@ -714,7 +714,7 @@ export function HeroSizeFinderModal({
                         <th className="py-2.5 px-3 font-semibold">{isTrousers ? 'دم‌پا' : 'قد آستین'}</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#EFECE6]">
+                    <tbody className="divide-y divide-[#E3DBCC]">
                       {tableRows.map((row) => {
                         const isMatch = row.size === result.spec.size;
                         return (
@@ -722,8 +722,8 @@ export function HeroSizeFinderModal({
                             key={row.size}
                             className={
                               isMatch
-                                ? 'bg-[#EFECE6]/75 font-semibold text-[#181614]'
-                                : 'bg-white text-[#4A4A4A]'
+                                ? 'bg-[#E3DBCC]/75 font-semibold text-[#141915]'
+                                : 'bg-[#FCFBF8] text-[#454A42]'
                             }
                           >
                             <td className="py-2.5 px-3" dir="ltr">

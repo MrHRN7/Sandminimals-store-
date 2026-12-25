@@ -69,3 +69,73 @@ export const TICKET_STATUS_LABELS: Record<string, string> = {
   rejected: 'ردشده',
   resolved: 'رسیدگی‌شده',
 };
+
+export type DeliveryTimeSlot = 'morning' | 'afternoon' | 'evening' | 'call_to_arrange';
+
+export const DELIVERY_TIME_SLOT_LABELS: Record<DeliveryTimeSlot, string> = {
+  morning: 'صبح (۹ تا ۱۳)',
+  afternoon: 'ظهر تا عصر (۱۳ تا ۱۷)',
+  evening: 'عصر (۱۷ تا ۲۱)',
+  call_to_arrange: 'هماهنگی تلفنی',
+};
+
+export const DELIVERY_TIME_SLOT_OPTIONS: { id: DeliveryTimeSlot; label: string }[] = [
+  { id: 'morning', label: DELIVERY_TIME_SLOT_LABELS.morning },
+  { id: 'afternoon', label: DELIVERY_TIME_SLOT_LABELS.afternoon },
+  { id: 'evening', label: DELIVERY_TIME_SLOT_LABELS.evening },
+  { id: 'call_to_arrange', label: DELIVERY_TIME_SLOT_LABELS.call_to_arrange },
+];
+
+export function toEnglishDigits(input: string): string {
+  return input
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+}
+
+export function normalizeIranPhone(raw: string): string {
+  const cleaned = toEnglishDigits(raw).replace(/[\s\-()]/g, '');
+  if (/^\+989\d{9}$/.test(cleaned)) return `0${cleaned.slice(3)}`;
+  if (/^00989\d{9}$/.test(cleaned)) return `0${cleaned.slice(4)}`;
+  if (/^989\d{9}$/.test(cleaned)) return `0${cleaned.slice(2)}`;
+  if (/^9\d{9}$/.test(cleaned)) return `0${cleaned}`;
+  return cleaned;
+}
+
+export function normalizeIranPhoneToE164(raw: string): string | null {
+  const local = normalizeIranPhone(raw);
+  if (!/^09\d{9}$/.test(local)) return null;
+  return `+98${local.slice(1)}`;
+}
+
+export function isValidIranNationalCode(raw: string): boolean {
+  const code = toEnglishDigits(raw).trim();
+  if (!/^\d{10}$/.test(code)) return false;
+  if (/^(\d)\1{9}$/.test(code)) return false;
+  let sum = 0;
+  for (let i = 0; i < 9; i++) {
+    sum += Number(code[i]) * (10 - i);
+  }
+  const rem = sum % 11;
+  const check = Number(code[9]);
+  return (rem < 2 && check === rem) || (rem >= 2 && check === 11 - rem);
+}
+
+export function formatAddressFull(addr: {
+  province: string;
+  city: string;
+  addressLine: string;
+  plaque?: string;
+  floor?: string;
+  unit?: string;
+  landmark?: string;
+}): string {
+  const parts = [`${addr.province}، ${addr.city}، ${addr.addressLine}`];
+  const extras: string[] = [];
+  if (addr.plaque?.trim()) extras.push(`پلاک ${addr.plaque.trim()}`);
+  if (addr.floor?.trim()) extras.push(`طبقه ${addr.floor.trim()}`);
+  if (addr.unit?.trim()) extras.push(`واحد ${addr.unit.trim()}`);
+  if (extras.length > 0) parts.push(extras.join('، '));
+  if (addr.landmark?.trim()) parts.push(`(نشانه: ${addr.landmark.trim()})`);
+  return parts.join(' — ');
+}
+

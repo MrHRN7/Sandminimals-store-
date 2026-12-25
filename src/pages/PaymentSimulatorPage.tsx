@@ -128,7 +128,7 @@ export function PaymentSimulatorPage({ orderNumber }: PaymentSimulatorPageProps)
 
   if (authLoading || loading) {
     return (
-      <div className="max-w-lg mx-auto px-5 py-24 text-center text-sm text-[#78716A]">
+      <div className="max-w-lg mx-auto px-5 py-24 text-center text-sm text-[#69675E]">
         در حال اتصال به درگاه پرداخت...
       </div>
     );
@@ -137,13 +137,13 @@ export function PaymentSimulatorPage({ orderNumber }: PaymentSimulatorPageProps)
   if (!userProfile) {
     return (
       <div className="max-w-lg mx-auto px-5 py-24 text-center space-y-4">
-        <p className="text-base font-medium text-[#1A1A1A]">
+        <p className="text-base font-medium text-[#1C211D]">
           برای ورود به صفحه پرداخت این سفارش لطفاً وارد حساب کاربری خود شوید.
         </p>
         <button
           type="button"
           onClick={() => setAuthModalOpen(true)}
-          className="px-6 py-3 min-h-[44px] bg-[#1A1A1A] text-white text-sm"
+          className="px-6 py-3 min-h-[44px] bg-[#1C211D] text-white text-sm"
         >
           ورود به حساب کاربری
         </button>
@@ -154,11 +154,11 @@ export function PaymentSimulatorPage({ orderNumber }: PaymentSimulatorPageProps)
   if (!order) {
     return (
       <div className="max-w-lg mx-auto px-5 py-24 text-center space-y-4">
-        <p className="text-base font-medium text-[#1A1A1A]">سفارش مورد نظر یافت نشد.</p>
+        <p className="text-base font-medium text-[#1C211D]">سفارش مورد نظر یافت نشد.</p>
         <button
           type="button"
           onClick={() => navigate({ page: 'home' })}
-          className="px-6 py-3 min-h-[44px] bg-[#1A1A1A] text-white text-sm"
+          className="px-6 py-3 min-h-[44px] bg-[#1C211D] text-white text-sm"
         >
           بازگشت به صفحه اصلی
         </button>
@@ -169,13 +169,13 @@ export function PaymentSimulatorPage({ orderNumber }: PaymentSimulatorPageProps)
   if (order.paymentStatus === 'paid') {
     return (
       <div className="max-w-lg mx-auto px-5 py-24 text-center space-y-4">
-        <p className="text-base font-medium text-[#1F5132]">
+        <p className="text-base font-medium text-[#244F38]">
           این سفارش قبلاً با موفقیت پرداخت شده است.
         </p>
         <button
           type="button"
           onClick={() => navigate({ page: 'order-success', orderNumber: order.orderNumber })}
-          className="px-6 py-3 min-h-[44px] bg-[#1A1A1A] text-white text-sm"
+          className="px-6 py-3 min-h-[44px] bg-[#1C211D] text-white text-sm"
         >
           مشاهده رسید سفارش
         </button>
@@ -186,13 +186,13 @@ export function PaymentSimulatorPage({ orderNumber }: PaymentSimulatorPageProps)
   if (order.status !== 'pending_payment' || order.paymentMethod !== 'zarinpal') {
     return (
       <div className="max-w-lg mx-auto px-5 py-24 text-center space-y-4">
-        <p className="text-base font-medium text-[#7A2F26]">
+        <p className="text-base font-medium text-[#7F2D28]">
           امکان پرداخت آنلاین برای این سفارش وجود ندارد.
         </p>
         <button
           type="button"
           onClick={() => navigate({ page: 'account', tab: 'orders' })}
-          className="px-6 py-3 min-h-[44px] bg-[#1A1A1A] text-white text-sm"
+          className="px-6 py-3 min-h-[44px] bg-[#1C211D] text-white text-sm"
         >
           مشاهده وضعیت سفارش‌ها
         </button>
@@ -201,10 +201,10 @@ export function PaymentSimulatorPage({ orderNumber }: PaymentSimulatorPageProps)
   }
 
   return (
-    <div className="min-h-[80vh] bg-[#F7F5F2] py-12 px-5">
-      <div className="max-w-lg mx-auto bg-white border border-[#E4DFD7] shadow-sm">
+    <div className="min-h-[80vh] bg-[#ECE6DB] py-12 px-5">
+      <div className="max-w-lg mx-auto bg-[#FCFBF8] border border-[#D7CEC0] shadow-sm">
         {/* Gateway Top Bar */}
-        <div className="bg-[#1A1A1A] text-white px-6 py-5 flex items-center justify-between">
+        <div className="bg-[#1C211D] text-white px-6 py-5 flex items-center justify-between">
           <div className="space-y-0.5">
             <div className="text-sm font-semibold">شبیه‌ساز درگاه پرداخت زرین‌پال</div>
             <div className="text-[11px] text-white/75">محیط آزمایشی امن — مبلغ واقعی کسر نمی‌شود</div>
@@ -214,18 +214,18 @@ export function PaymentSimulatorPage({ orderNumber }: PaymentSimulatorPageProps)
 
         <div className="p-6 sm:p-8 space-y-6">
           {/* Merchant & Amount summary */}
-          <div className="bg-[#F7F5F2] p-4 space-y-2 text-xs tabular-nums">
+          <div className="bg-[#ECE6DB] p-4 space-y-2 text-xs tabular-nums">
             <div className="flex justify-between">
-              <span className="text-[#5A5550]">پذیرنده</span>
-              <span className="font-semibold text-[#1A1A1A]">SAND MINIMALS (سند مینیمالز)</span>
+              <span className="text-[#4E5249]">پذیرنده</span>
+              <span className="font-semibold text-[#1C211D]">SAND MINIMALS (سند مینیمالز)</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#5A5550]">شماره سفارش</span>
-              <span className="font-medium text-[#1A1A1A]" dir="ltr">
+              <span className="text-[#4E5249]">شماره سفارش</span>
+              <span className="font-medium text-[#1C211D]" dir="ltr">
                 {order.orderNumber}
               </span>
             </div>
-            <div className="flex justify-between pt-2 border-t border-[#E4DFD7] text-sm font-semibold text-[#1A1A1A]">
+            <div className="flex justify-between pt-2 border-t border-[#D7CEC0] text-sm font-semibold text-[#1C211D]">
               <span>مبلغ قابل پرداخت</span>
               <span>{formatPrice(order.totalAmount)}</span>
             </div>
@@ -234,8 +234,8 @@ export function PaymentSimulatorPage({ orderNumber }: PaymentSimulatorPageProps)
           {/* Card form */}
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-[#1A1A1A] flex items-center gap-1.5">
-                <CreditCard className="w-3.5 h-3.5 text-[#8C7A6B]" />
+              <label className="text-xs font-medium text-[#1C211D] flex items-center gap-1.5">
+                <CreditCard className="w-3.5 h-3.5 text-[#765836]" />
                 <span>شماره کارت (تستی)</span>
               </label>
               <input
@@ -243,51 +243,51 @@ export function PaymentSimulatorPage({ orderNumber }: PaymentSimulatorPageProps)
                 dir="ltr"
                 value={cardNumber}
                 onChange={(e) => setCardNumber(e.target.value)}
-                className="w-full h-11 px-3 border border-[#DED8CE] text-sm text-center tabular-nums tracking-widest"
+                className="w-full h-11 px-3 border border-[#C5B9A7] text-sm text-center tabular-nums tracking-widest"
               />
             </div>
 
             <div className="grid grid-cols-3 gap-3">
               <div className="space-y-1.5">
-                <label className="text-xs text-[#5A5550]">CVV2</label>
+                <label className="text-xs text-[#4E5249]">CVV2</label>
                 <input
                   type="text"
                   dir="ltr"
                   value={cvv2}
                   onChange={(e) => setCvv2(e.target.value)}
-                  className="w-full h-10 px-2 border border-[#DED8CE] text-sm text-center tabular-nums"
+                  className="w-full h-10 px-2 border border-[#C5B9A7] text-sm text-center tabular-nums"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs text-[#5A5550]">ماه</label>
+                <label className="text-xs text-[#4E5249]">ماه</label>
                 <input
                   type="text"
                   dir="ltr"
                   value={expMonth}
                   onChange={(e) => setExpMonth(e.target.value)}
-                  className="w-full h-10 px-2 border border-[#DED8CE] text-sm text-center tabular-nums"
+                  className="w-full h-10 px-2 border border-[#C5B9A7] text-sm text-center tabular-nums"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs text-[#5A5550]">سال</label>
+                <label className="text-xs text-[#4E5249]">سال</label>
                 <input
                   type="text"
                   dir="ltr"
                   value={expYear}
                   onChange={(e) => setExpYear(e.target.value)}
-                  className="w-full h-10 px-2 border border-[#DED8CE] text-sm text-center tabular-nums"
+                  className="w-full h-10 px-2 border border-[#C5B9A7] text-sm text-center tabular-nums"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs text-[#5A5550]">رمز دوم پویا (آزمایشی)</label>
+              <label className="text-xs text-[#4E5249]">رمز دوم پویا (آزمایشی)</label>
               <input
                 type="password"
                 dir="ltr"
                 value={pin}
                 onChange={(e) => setPin(e.target.value)}
-                className="w-full h-10 px-3 border border-[#DED8CE] text-sm text-center tabular-nums"
+                className="w-full h-10 px-3 border border-[#C5B9A7] text-sm text-center tabular-nums"
               />
             </div>
           </div>
@@ -297,7 +297,7 @@ export function PaymentSimulatorPage({ orderNumber }: PaymentSimulatorPageProps)
               type="button"
               disabled={processing}
               onClick={() => handleAction('approve')}
-              className="flex-1 py-3.5 bg-[#1F5132] text-white text-sm font-medium hover:bg-[#173D26] transition-colors disabled:opacity-60"
+              className="flex-1 py-3.5 bg-[#244F38] text-white text-sm font-medium hover:bg-[#173D26] transition-colors disabled:opacity-60"
             >
               {processing ? 'در حال تایید...' : 'تایید پرداخت و صدور کد رهگیری'}
             </button>
@@ -305,14 +305,14 @@ export function PaymentSimulatorPage({ orderNumber }: PaymentSimulatorPageProps)
               type="button"
               disabled={processing}
               onClick={() => handleAction('cancel')}
-              className="px-6 py-3.5 border border-[#DED8CE] text-sm text-[#7A2F26] hover:border-[#7A2F26] transition-colors"
+              className="px-6 py-3.5 border border-[#C5B9A7] text-sm text-[#7F2D28] hover:border-[#7F2D28] transition-colors"
             >
               انصراف
             </button>
           </div>
 
-          <div className="flex items-center justify-center gap-2 text-[11px] text-[#78716A] pt-2 border-t border-[#EFECE6]">
-            <ShieldCheck className="w-4 h-4 text-[#8C7A6B]" />
+          <div className="flex items-center justify-center gap-2 text-[11px] text-[#69675E] pt-2 border-t border-[#E3DBCC]">
+            <ShieldCheck className="w-4 h-4 text-[#765836]" />
             <span>این صفحه صرفاً برای شبیه‌سازی جریان درگاه زرین‌پال طراحی شده است.</span>
           </div>
         </div>

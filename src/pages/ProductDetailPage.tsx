@@ -289,13 +289,13 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
     return (
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 animate-pulse">
-          <div className="aspect-[3/4] bg-[#F2EFEA]" />
+          <div className="aspect-[3/4] bg-[#E8E0D3]" />
           <div className="space-y-6 pt-4">
-            <div className="h-4 w-1/4 bg-[#F2EFEA]" />
-            <div className="h-8 w-3/4 bg-[#F2EFEA]" />
-            <div className="h-6 w-1/3 bg-[#F2EFEA]" />
-            <div className="h-24 w-full bg-[#F2EFEA]" />
-            <div className="h-12 w-full bg-[#F2EFEA]" />
+            <div className="h-4 w-1/4 bg-[#E8E0D3]" />
+            <div className="h-8 w-3/4 bg-[#E8E0D3]" />
+            <div className="h-6 w-1/3 bg-[#E8E0D3]" />
+            <div className="h-24 w-full bg-[#E8E0D3]" />
+            <div className="h-12 w-full bg-[#E8E0D3]" />
           </div>
         </div>
       </div>
@@ -305,11 +305,11 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
   if (error || !product) {
     return (
       <div className="max-w-3xl mx-auto px-5 py-24 text-center space-y-4">
-        <h1 className="text-xl font-semibold text-[#1A1A1A]">{error || 'محصول یافت نشد.'}</h1>
+        <h1 className="text-xl font-semibold text-[#1C211D]">{error || 'محصول یافت نشد.'}</h1>
         <button
           type="button"
           onClick={() => navigate({ page: 'shop', category: 'all' })}
-          className="px-6 py-3 bg-[#1A1A1A] text-white text-sm"
+          className="px-6 py-3 bg-[#1C211D] text-white text-sm"
         >
           بازگشت به فروشگاه
         </button>
@@ -389,7 +389,10 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
         method: 'POST',
         body: JSON.stringify({
           productId: product.id,
-          authorName: userProfile.fullName || userProfile.email.split('@')[0] || 'مشتری سند',
+          authorName:
+            userProfile.fullName ||
+            (userProfile.email ? userProfile.email.split('@')[0] : '') ||
+            'مشتری سند',
           city: reviewCity.trim() || null,
           rating: reviewRating,
           comment: reviewComment.trim(),
@@ -437,27 +440,27 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
   return (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-12 pb-28 lg:pb-12">
       {/* Breadcrumb */}
-      <nav aria-label="مسیر صفحه" className="flex items-center gap-2 text-xs text-[#78716A] mb-8">
-        <button type="button" onClick={() => navigate({ page: 'home' })} className="hover:text-[#1A1A1A]">
+      <nav aria-label="مسیر صفحه" className="flex items-center gap-2 text-xs text-[#69675E] mb-8">
+        <button type="button" onClick={() => navigate({ page: 'home' })} className="hover:text-[#1C211D]">
           خانه
         </button>
         <ChevronLeft className="w-3.5 h-3.5" />
         <button
           type="button"
           onClick={() => navigate({ page: 'shop', category: product.categorySlug })}
-          className="hover:text-[#1A1A1A]"
+          className="hover:text-[#1C211D]"
         >
           {product.categoryNameFa}
         </button>
         <ChevronLeft className="w-3.5 h-3.5" />
-        <span className="text-[#1A1A1A] truncate">{product.titleFa}</span>
+        <span className="text-[#1C211D] truncate">{product.titleFa}</span>
       </nav>
 
       {/* Main 2-column Contiguous PDP */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         {/* Gallery */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="relative aspect-[3/4] bg-[#F7F5F2] overflow-hidden group">
+          <div className="relative aspect-[3/4] bg-[#ECE6DB] overflow-hidden group">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeImage}
@@ -481,7 +484,7 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
               type="button"
               onClick={() => setZoomOpen(true)}
               aria-label="بزرگ‌نمایی تصویر"
-              className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm p-2.5 text-[#1A1A1A] hover:bg-white active:scale-95 transition-all"
+              className="absolute bottom-4 left-4 bg-[#FCFBF8]/94 backdrop-blur-sm p-2.5 text-[#1C211D] hover:bg-[#FCFBF8] active:scale-95 transition-all"
             >
               <ZoomIn className="w-4 h-4 stroke-[1.5]" />
             </button>
@@ -494,8 +497,8 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
                   key={`${img}-${i}`}
                   type="button"
                   onClick={() => setActiveImage(img)}
-                  className={`w-20 aspect-[3/4] shrink-0 bg-[#F7F5F2] overflow-hidden border transition-colors ${
-                    activeImage === img ? 'border-[#1A1A1A]' : 'border-transparent opacity-70 hover:opacity-100'
+                  className={`w-20 aspect-[3/4] shrink-0 bg-[#ECE6DB] overflow-hidden border transition-colors ${
+                    activeImage === img ? 'border-[#1C211D]' : 'border-transparent opacity-70 hover:opacity-100'
                   }`}
                 >
                   <SafeImage src={img} alt={`${product.titleFa} تصویر ${i + 1}`} variant="thumb" className="w-full h-full object-cover object-top" />
@@ -507,23 +510,23 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
 
         {/* Sticky Purchase Module */}
         <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-7">
-          <div className="space-y-2 pb-6 border-b border-[#EFECE6]">
-            <div className="flex items-center justify-between text-xs text-[#78716A]">
+          <div className="space-y-2 pb-6 border-b border-[#E3DBCC]">
+            <div className="flex items-center justify-between text-xs text-[#69675E]">
               <span>{product.categoryNameFa}</span>
               <span className="font-display tracking-[0.14em]">{product.titleEn}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-semibold text-[#1A1A1A] leading-snug">
+            <h1 className="text-2xl sm:text-3xl font-semibold text-[#1C211D] leading-snug">
               {product.titleFa}
             </h1>
-            {product.subtitle && <p className="text-sm text-[#5A5550]">{product.subtitle}</p>}
+            {product.subtitle && <p className="text-sm text-[#4E5249]">{product.subtitle}</p>}
 
             <div className="pt-3 flex items-center justify-between gap-4">
               <div className="flex items-baseline gap-3 tabular-nums">
-                <span className="text-xl font-semibold text-[#1A1A1A]">
+                <span className="text-xl font-semibold text-[#1C211D]">
                   {formatPrice(product.price)}
                 </span>
                 {product.compareAtPrice && product.compareAtPrice > product.price && (
-                  <span className="text-sm text-[#968E84] line-through">
+                  <span className="text-sm text-[#827F74] line-through">
                     {formatPrice(product.compareAtPrice)}
                   </span>
                 )}
@@ -532,9 +535,9 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
               {product.reviewCount > 0 && (
                 <a
                   href="#reviews"
-                  className="inline-flex items-center gap-1.5 text-xs text-[#5A5550] tabular-nums hover:text-[#1A1A1A]"
+                  className="inline-flex items-center gap-1.5 text-xs text-[#4E5249] tabular-nums hover:text-[#1C211D]"
                 >
-                  <Star className="w-3.5 h-3.5 fill-[#1A1A1A] stroke-[#1A1A1A]" />
+                  <Star className="w-3.5 h-3.5 fill-[#1C211D] stroke-[#1C211D]" />
                   <span>{product.ratingAvg.toLocaleString('fa-IR')}</span>
                   <span>({product.reviewCount.toLocaleString('fa-IR')} نظر)</span>
                 </a>
@@ -544,8 +547,8 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
 
           {/* Color selection */}
           <div className="space-y-3">
-            <div className="text-xs text-[#5A5550]">
-              رنگ انتخاب‌شده: <strong className="text-[#1A1A1A]">{selectedColor}</strong>
+            <div className="text-xs text-[#4E5249]">
+              رنگ انتخاب‌شده: <strong className="text-[#1C211D]">{selectedColor}</strong>
             </div>
             <div className="flex flex-wrap gap-2.5">
               {colors.map((c) => (
@@ -556,8 +559,8 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
                   title={c.name}
                   className={`flex items-center gap-2 px-3 py-2 border text-xs transition-colors ${
                     selectedColor === c.name
-                      ? 'border-[#1A1A1A] text-[#1A1A1A] font-medium'
-                      : 'border-[#DED8CE] text-[#5A5550] hover:border-[#8C7A6B]'
+                      ? 'border-[#1C211D] text-[#1C211D] font-medium'
+                      : 'border-[#C5B9A7] text-[#4E5249] hover:border-[#8B6A44]'
                   }`}
                 >
                   <span
@@ -573,13 +576,13 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
           {/* Size selection & Size Guide */}
           <div className="space-y-3">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-[#5A5550]">
-                سایز: <strong className="text-[#1A1A1A]" dir="ltr">{selectedSize}</strong>
+              <span className="text-[#4E5249]">
+                سایز: <strong className="text-[#1C211D]" dir="ltr">{selectedSize}</strong>
               </span>
               <button
                 type="button"
                 onClick={() => setSizeGuideOpen(true)}
-                className="inline-flex items-center gap-1.5 text-[#1A1A1A] underline underline-offset-4 hover:text-[#8C7A6B]"
+                className="inline-flex items-center gap-1.5 text-[#1C211D] underline underline-offset-4 hover:text-[#765836]"
               >
                 <Ruler className="w-3.5 h-3.5" />
                 <span>جدول راهنمای سایز</span>
@@ -601,10 +604,10 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
                     }}
                     className={`min-w-[54px] h-11 px-3 text-xs font-medium border transition-colors ${
                       out
-                        ? 'border-[#EFECE6] text-[#B8B0A6] line-through cursor-not-allowed'
+                        ? 'border-[#E3DBCC] text-[#9E998E] line-through cursor-not-allowed'
                         : isSelected
-                          ? 'bg-[#1A1A1A] text-white border-[#1A1A1A]'
-                          : 'bg-white text-[#1A1A1A] border-[#DED8CE] hover:border-[#1A1A1A]'
+                          ? 'bg-[#1C211D] text-white border-[#1C211D]'
+                          : 'bg-[#FCFBF8] text-[#1C211D] border-[#C5B9A7] hover:border-[#1C211D]'
                     }`}
                   >
                     {variant.size}
@@ -617,13 +620,13 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
             {activeVariant && (
               <div className="text-xs tabular-nums">
                 {activeVariant.stock === 0 ? (
-                  <span className="text-[#8B3A3A]">این ترکیب رنگ و سایز فعلاً ناموجود است.</span>
+                  <span className="text-[#7F2D28]">این ترکیب رنگ و سایز فعلاً ناموجود است.</span>
                 ) : activeVariant.stock <= 3 ? (
-                  <span className="text-[#8C6D3F]">
+                  <span className="text-[#8F6424]">
                     تنها {activeVariant.stock.toLocaleString('fa-IR')} عدد در انبار باقی مانده است.
                   </span>
                 ) : (
-                  <span className="text-[#4F5D4E]">موجود در انبار · آماده ارسال فوری</span>
+                  <span className="text-[#2D4739]">موجود در انبار · آماده ارسال فوری</span>
                 )}
               </div>
             )}
@@ -635,7 +638,7 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
               type="button"
               disabled={!activeVariant || activeVariant.stock <= 0}
               onClick={handleAddToCart}
-              className="flex-1 h-12 bg-[#1A1A1A] text-white text-sm font-medium hover:bg-[#333333] transition-colors disabled:bg-[#C7BEB2] disabled:cursor-not-allowed"
+              className="flex-1 h-12 bg-[#2D4739] text-[#FCFBF8] text-sm font-medium hover:bg-[#22372C] transition-colors disabled:bg-[#B9AC98] disabled:cursor-not-allowed"
             >
               {!activeVariant || activeVariant.stock <= 0 ? 'ناموجود' : 'افزودن به سبد خرید'}
             </button>
@@ -643,16 +646,16 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
               type="button"
               onClick={handleToggleWishlist}
               aria-label="افزودن به علاقه‌مندی‌ها"
-              className="w-12 h-12 border border-[#DED8CE] flex items-center justify-center text-[#1A1A1A] hover:border-[#1A1A1A] transition-colors shrink-0"
+              className="w-12 h-12 border border-[#C5B9A7] flex items-center justify-center text-[#1C211D] hover:border-[#1C211D] transition-colors shrink-0"
             >
-              <Heart className={`w-5 h-5 stroke-[1.5] ${isWished ? 'fill-[#1A1A1A]' : ''}`} />
+              <Heart className={`w-5 h-5 stroke-[1.5] ${isWished ? 'fill-[#1C211D]' : ''}`} />
             </button>
             <button
               type="button"
               onClick={() => void handleShare()}
               aria-label="اشتراک‌گذاری محصول"
               title="اشتراک‌گذاری"
-              className="w-12 h-12 border border-[#DED8CE] flex items-center justify-center text-[#1A1A1A] hover:border-[#1A1A1A] transition-colors shrink-0"
+              className="w-12 h-12 border border-[#C5B9A7] flex items-center justify-center text-[#1C211D] hover:border-[#1C211D] transition-colors shrink-0"
             >
               <Share2 className="w-[18px] h-[18px] stroke-[1.5]" />
             </button>
@@ -688,13 +691,13 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
                   setNotifySubmitting(false);
                 }
               }}
-              className="bg-[#F7F5F2] border border-[#E4DFD7] p-4 space-y-3"
+              className="bg-[#ECE6DB] border border-[#D7CEC0] p-4 space-y-3"
             >
-              <div className="text-xs font-semibold text-[#1A1A1A]">
+              <div className="text-xs font-semibold text-[#1C211D]">
                 خبرم کن وقتی این سایز و رنگ موجود شد
               </div>
               {notifySaved ? (
-                <p className="text-xs text-[#1F5132]">
+                <p className="text-xs text-[#244F38]">
                   درخواست شما ثبت شد؛ به‌محض شارژ مجدد انبار اطلاع‌رسانی می‌شود.
                 </p>
               ) : (
@@ -706,12 +709,12 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
                     value={notifyContact}
                     onChange={(e) => setNotifyContact(e.target.value)}
                     placeholder="09123456789 یا ایمیل"
-                    className="flex-1 h-10 px-3 bg-white border border-[#DED8CE] text-xs text-right"
+                    className="flex-1 h-10 px-3 bg-[#FCFBF8] border border-[#C5B9A7] text-xs text-right"
                   />
                   <button
                     type="submit"
                     disabled={notifySubmitting}
-                    className="px-4 h-10 bg-[#1A1A1A] text-white text-xs font-medium whitespace-nowrap"
+                    className="px-4 h-10 bg-[#1C211D] text-white text-xs font-medium whitespace-nowrap"
                   >
                     {notifySubmitting ? '...' : 'ثبت درخواست'}
                   </button>
@@ -721,36 +724,36 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
           )}
 
           {/* Product Details */}
-          <div className="space-y-4 pt-6 border-t border-[#EFECE6] text-sm text-[#4A4A4A] leading-7">
+          <div className="space-y-4 pt-6 border-t border-[#E3DBCC] text-sm text-[#454A42] leading-7">
             <p>{product.description}</p>
             <dl className="space-y-3 pt-2 text-xs">
-              <div className="flex justify-between gap-4 pb-2.5 border-b border-[#F4F1EC]">
-                <dt className="text-[#78716A] shrink-0">جنس پارچه</dt>
-                <dd className="text-[#1A1A1A] text-left">{product.fabric}</dd>
+              <div className="flex justify-between gap-4 pb-2.5 border-b border-[#ECE6DB]">
+                <dt className="text-[#69675E] shrink-0">جنس پارچه</dt>
+                <dd className="text-[#1C211D] text-left">{product.fabric}</dd>
               </div>
-              <div className="flex justify-between gap-4 pb-2.5 border-b border-[#F4F1EC]">
-                <dt className="text-[#78716A] shrink-0">فرم و تن‌خور</dt>
-                <dd className="text-[#1A1A1A] text-left">{product.fit}</dd>
+              <div className="flex justify-between gap-4 pb-2.5 border-b border-[#ECE6DB]">
+                <dt className="text-[#69675E] shrink-0">فرم و تن‌خور</dt>
+                <dd className="text-[#1C211D] text-left">{product.fit}</dd>
               </div>
               <div className="space-y-1">
-                <dt className="text-[#78716A]">نحوه شستشو و نگهداری</dt>
-                <dd className="text-[#1A1A1A] leading-6">{product.careInstructions}</dd>
+                <dt className="text-[#69675E]">نحوه شستشو و نگهداری</dt>
+                <dd className="text-[#1C211D] leading-6">{product.careInstructions}</dd>
               </div>
             </dl>
           </div>
 
           {/* Service guarantees */}
-          <div className="grid grid-cols-3 gap-3 pt-4 border-t border-[#EFECE6] text-[11px] text-[#5A5550]">
+          <div className="grid grid-cols-3 gap-3 pt-4 border-t border-[#E3DBCC] text-[11px] text-[#4E5249]">
             <div className="flex flex-col items-center text-center gap-1.5">
-              <Truck className="w-4 h-4 stroke-[1.4] text-[#1A1A1A]" />
+              <Truck className="w-4 h-4 stroke-[1.4] text-[#1C211D]" />
               <span>ارسال فوری</span>
             </div>
             <div className="flex flex-col items-center text-center gap-1.5">
-              <RefreshCw className="w-4 h-4 stroke-[1.4] text-[#1A1A1A]" />
+              <RefreshCw className="w-4 h-4 stroke-[1.4] text-[#1C211D]" />
               <span>تعویض سایز</span>
             </div>
             <div className="flex flex-col items-center text-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 stroke-[1.4] text-[#1A1A1A]" />
+              <ShieldCheck className="w-4 h-4 stroke-[1.4] text-[#1C211D]" />
               <span>ضمانت کیفیت</span>
             </div>
           </div>
@@ -758,20 +761,20 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
       </div>
 
       {/* Reviews section */}
-      <section id="reviews" className="mt-20 pt-14 border-t border-[#EFECE6]">
+      <section id="reviews" className="mt-20 pt-14 border-t border-[#E3DBCC]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5 space-y-5">
             <div className="space-y-1">
-              <div className="text-xs text-[#8C7A6B]">دیدگاه مشتریان</div>
-              <h2 className="text-xl font-semibold text-[#1A1A1A]">
+              <div className="text-xs text-[#765836]">دیدگاه مشتریان</div>
+              <h2 className="text-xl font-semibold text-[#1C211D]">
                 نظرات و امتیاز خریداران ({product.reviewCount.toLocaleString('fa-IR')})
               </h2>
             </div>
 
-            <form onSubmit={handleSubmitReview} className="bg-[#F7F5F2] p-4 sm:p-6 space-y-4">
-              <h3 className="text-sm font-semibold text-[#1A1A1A]">ثبت دیدگاه جدید</h3>
+            <form onSubmit={handleSubmitReview} className="bg-[#ECE6DB] p-4 sm:p-6 space-y-4">
+              <h3 className="text-sm font-semibold text-[#1C211D]">ثبت دیدگاه جدید</h3>
               <div className="flex items-center gap-2">
-                <span className="text-xs text-[#5A5550]">امتیاز شما:</span>
+                <span className="text-xs text-[#4E5249]">امتیاز شما:</span>
                 <div className="flex items-center gap-1">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
@@ -784,8 +787,8 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
                       <Star
                         className={`w-4 h-4 ${
                           star <= reviewRating
-                            ? 'fill-[#1A1A1A] stroke-[#1A1A1A]'
-                            : 'stroke-[#C7BEB2]'
+                            ? 'fill-[#1C211D] stroke-[#1C211D]'
+                            : 'stroke-[#B9AC98]'
                         }`}
                       />
                     </button>
@@ -797,19 +800,19 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
                 value={reviewCity}
                 onChange={(e) => setReviewCity(e.target.value)}
                 placeholder="شهر شما (اختیاری)"
-                className="w-full h-10 px-3 bg-white border border-[#DED8CE] text-sm"
+                className="w-full h-10 px-3 bg-[#FCFBF8] border border-[#C5B9A7] text-sm"
               />
               <textarea
                 rows={3}
                 value={reviewComment}
                 onChange={(e) => setReviewComment(e.target.value)}
                 placeholder="تجربه خود را از کیفیت پارچه، دوخت و سایزبندی بنویسید..."
-                className="w-full p-3 bg-white border border-[#DED8CE] text-sm resize-none"
+                className="w-full p-3 bg-[#FCFBF8] border border-[#C5B9A7] text-sm resize-none"
               />
               <button
                 type="submit"
                 disabled={submittingReview}
-                className="px-6 py-2.5 bg-[#1A1A1A] text-white text-xs font-medium hover:bg-[#333333] disabled:opacity-60"
+                className="px-6 py-2.5 bg-[#1C211D] text-white text-xs font-medium hover:bg-[#2D4739] disabled:opacity-60"
               >
                 {userProfile
                   ? submittingReview
@@ -822,36 +825,36 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
 
           <div className="lg:col-span-7 space-y-4">
             {product.reviews.length === 0 ? (
-              <div className="py-12 text-center text-sm text-[#78716A] bg-[#FAF9F7] border border-[#EFECE6]">
+              <div className="py-12 text-center text-sm text-[#69675E] bg-[#FAF7F1] border border-[#E3DBCC]">
                 هنوز نظری برای این محصول ثبت نشده است. اولین نفری باشید که دیدگاه خود را به اشتراک می‌گذارد.
               </div>
             ) : (
               product.reviews.map((rev) => (
-                <article key={rev.id} className="p-4 sm:p-6 border border-[#EFECE6] space-y-3 transition-colors duration-150 active:bg-[#FAF8F5]">
+                <article key={rev.id} className="p-4 sm:p-6 border border-[#E3DBCC] space-y-3 transition-colors duration-150 active:bg-[#F6F3ED]">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2 text-xs">
-                      <span className="font-semibold text-[#1A1A1A]">{rev.authorName}</span>
+                      <span className="font-semibold text-[#1C211D]">{rev.authorName}</span>
                       {rev.city && (
                         <>
-                          <span className="text-[#C7BEB2]" aria-hidden="true">·</span>
-                          <span className="text-[#78716A]">{rev.city}</span>
+                          <span className="text-[#B9AC98]" aria-hidden="true">·</span>
+                          <span className="text-[#69675E]">{rev.city}</span>
                         </>
                       )}
                       {rev.isVerifiedPurchase && (
                         <>
-                          <span className="text-[#C7BEB2]" aria-hidden="true">·</span>
-                          <span className="text-[#4F5D4E]">خریدار تاییدشده</span>
+                          <span className="text-[#B9AC98]" aria-hidden="true">·</span>
+                          <span className="text-[#2D4739]">خریدار تاییدشده</span>
                         </>
                       )}
                     </div>
-                    <span className="text-[11px] text-[#968E84]">{formatDateFa(rev.createdAt)}</span>
+                    <span className="text-[11px] text-[#827F74]">{formatDateFa(rev.createdAt)}</span>
                   </div>
                   <div className="flex items-center gap-0.5">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}
                         className={`w-3 h-3 ${
-                          i < rev.rating ? 'fill-[#1A1A1A] stroke-[#1A1A1A]' : 'stroke-[#D4CBBF]'
+                          i < rev.rating ? 'fill-[#1C211D] stroke-[#1C211D]' : 'stroke-[#C2B6A3]'
                         }`}
                       />
                     ))}
@@ -865,18 +868,18 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
       </section>
 
       {/* FAQ Section (synced with FAQPage JSON-LD) */}
-      <section className="mt-16 pt-12 border-t border-[#EFECE6] space-y-6">
+      <section className="mt-16 pt-12 border-t border-[#E3DBCC] space-y-6">
         <div className="space-y-1">
-          <div className="text-xs text-[#8C7A6B]">سوالات متداول</div>
-          <h2 className="text-xl font-semibold text-[#1A1A1A]">
+          <div className="text-xs text-[#765836]">سوالات متداول</div>
+          <h2 className="text-xl font-semibold text-[#1C211D]">
             راهنمای خرید و نگهداری {product.titleFa}
           </h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {productFaqs.map((faq) => (
-            <div key={faq.q} className="bg-[#FAF8F5] border border-[#EFECE6] p-4 sm:p-5 space-y-2 transition-colors duration-150 active:bg-[#F3EFE8]">
-              <h3 className="text-sm font-semibold text-[#1A1A1A]">{faq.q}</h3>
-              <p className="text-xs text-[#5A5550] leading-6">{faq.a}</p>
+            <div key={faq.q} className="bg-[#F6F3ED] border border-[#E3DBCC] p-4 sm:p-5 space-y-2 transition-colors duration-150 active:bg-[#F3EFE8]">
+              <h3 className="text-sm font-semibold text-[#1C211D]">{faq.q}</h3>
+              <p className="text-xs text-[#4E5249] leading-6">{faq.a}</p>
             </div>
           ))}
         </div>
@@ -889,10 +892,10 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
 
       {/* Related Products */}
       {product.relatedProducts.length > 0 && (
-        <section className="mt-20 pt-14 border-t border-[#EFECE6]">
+        <section className="mt-20 pt-14 border-t border-[#E3DBCC]">
           <div className="space-y-1 mb-8">
-            <div className="text-xs text-[#8C7A6B]">منتخب مشابه</div>
-            <h2 className="text-2xl font-semibold text-[#1A1A1A]">محصولات مرتبط</h2>
+            <div className="text-xs text-[#765836]">منتخب مشابه</div>
+            <h2 className="text-2xl font-semibold text-[#1C211D]">محصولات مرتبط</h2>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-10">
             {product.relatedProducts.map((rel) => (
@@ -904,10 +907,10 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
 
       {/* Recently Viewed Products */}
       {recentProducts.length > 0 && (
-        <section className="mt-20 pt-14 border-t border-[#EFECE6]">
+        <section className="mt-20 pt-14 border-t border-[#E3DBCC]">
           <div className="space-y-1 mb-8">
-            <div className="text-xs text-[#8C7A6B]">سابقه مرور شما</div>
-            <h2 className="text-2xl font-semibold text-[#1A1A1A]">بازدیدهای اخیر شما</h2>
+            <div className="text-xs text-[#765836]">سابقه مرور شما</div>
+            <h2 className="text-2xl font-semibold text-[#1C211D]">بازدیدهای اخیر شما</h2>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-10">
             {recentProducts.map((item) => (
@@ -918,12 +921,12 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
       )}
 
       {/* Mobile Sticky Bottom Buy Bar */}
-      <div className="lg:hidden no-print fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#E4DFD7] px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex items-center justify-between gap-3">
+      <div className="lg:hidden no-print fixed bottom-0 inset-x-0 z-30 bg-[#FCFBF8]/94 backdrop-blur-md border-t border-[#D7CEC0] px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <div className="text-xs font-semibold text-[#1A1A1A] tabular-nums">
+          <div className="text-xs font-semibold text-[#1C211D] tabular-nums">
             {formatPrice(product.price)}
           </div>
-          <div className="text-[11px] text-[#78716A] truncate">
+          <div className="text-[11px] text-[#69675E] truncate">
             {selectedColor} · سایز {selectedSize}
           </div>
         </div>
@@ -931,7 +934,7 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
           type="button"
           disabled={!activeVariant || activeVariant.stock <= 0}
           onClick={handleAddToCart}
-          className="px-6 h-11 bg-[#1A1A1A] text-white text-xs font-medium shrink-0 disabled:bg-[#C7BEB2]"
+          className="px-6 h-11 bg-[#2D4739] hover:bg-[#22372C] text-[#FCFBF8] text-xs font-medium shrink-0 disabled:bg-[#B9AC98] transition-colors"
         >
           {!activeVariant || activeVariant.stock <= 0 ? 'ناموجود' : 'افزودن به سبد'}
         </button>

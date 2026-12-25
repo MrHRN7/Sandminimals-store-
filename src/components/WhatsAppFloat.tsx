@@ -32,9 +32,9 @@ export function WhatsAppFloat() {
           whileHover={{ y: -2 }}
           whileTap={{ scale: 0.96 }}
           transition={{ duration: 0.28, ease: LUXE_EASE }}
-          className="no-print fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-[calc(1rem+env(safe-area-inset-right))] sm:right-5 z-40 group flex items-center justify-center gap-2.5 bg-[#1A1A1A] text-white min-w-[44px] min-h-[44px] px-3.5 py-2.5 shadow-[0_8px_24px_-8px_rgba(26,26,26,0.45)] hover:bg-[#2F2C29] transition-colors duration-200"
+          className="no-print fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-[calc(1rem+env(safe-area-inset-right))] sm:right-5 z-40 group flex items-center justify-center gap-2.5 bg-[#141915] border border-[#2A342C] text-[#F4F0E8] min-w-[44px] min-h-[44px] px-3.5 py-2.5 shadow-[0_10px_28px_-8px_rgba(20,25,21,0.5)] hover:bg-[#2D4739] hover:border-[#2D4739] transition-colors duration-200"
         >
-          <MessageCircle className="w-5 h-5 stroke-[1.6] shrink-0 transition-transform duration-200 group-hover:rotate-[-8deg]" />
+          <MessageCircle className="w-5 h-5 stroke-[1.6] text-[#C7A97F] group-hover:text-[#F4F0E8] shrink-0 transition-all duration-200 group-hover:rotate-[-8deg]" />
           <span className="hidden sm:inline text-xs font-medium whitespace-nowrap">
             پشتیبانی واتساپ
           </span>

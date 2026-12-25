@@ -21,10 +21,10 @@ export function ToastContainer() {
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className={`flex items-center gap-3 px-4 py-3 text-sm border shadow-sm ${
               toast.type === 'error'
-                ? 'bg-[#FFF9F8] border-[#E8CBC6] text-[#7A2F26]'
+                ? 'bg-[#FFF9F8] border-[#E8CBC6] text-[#7F2D28]'
                 : toast.type === 'success'
-                  ? 'bg-[#1A1A1A] border-[#1A1A1A] text-white'
-                  : 'bg-[#F7F5F2] border-[#E4DFD7] text-[#1A1A1A]'
+                  ? 'bg-[#1C211D] border-[#1C211D] text-white'
+                  : 'bg-[#ECE6DB] border-[#D7CEC0] text-[#1C211D]'
             }`}
           >
             {toast.type === 'success' && <Check className="w-4 h-4 shrink-0" />}

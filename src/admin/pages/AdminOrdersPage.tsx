@@ -13,6 +13,7 @@ import {
   PAYMENT_METHOD_LABELS,
   SHIPPING_METHOD_LABELS,
   TICKET_TYPE_LABELS,
+  formatAddressFull,
   formatDateFa,
   formatPrice,
 } from '../../lib/format.ts';
@@ -293,7 +294,7 @@ export function AdminOrdersPage({
   return (
     <div className="space-y-5">
       {/* Sub-tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4DFD7] dark:border-[#2C2925] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D7CEC0] dark:border-[#222A24] pb-3">
         <div className="flex items-center gap-1">
           {canOrders && (
             <button
@@ -301,8 +302,8 @@ export function AdminOrdersPage({
               onClick={() => setTab('orders')}
               className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium ${
                 tab === 'orders'
-                  ? 'bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A]'
-                  : 'text-[#5A5550] dark:text-[#B8B0A6] hover:bg-white dark:hover:bg-[#1C1B19]'
+                  ? 'bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D]'
+                  : 'text-[#4E5249] dark:text-[#9E998E] hover:bg-white dark:hover:bg-[#141915]'
               }`}
             >
               <ShoppingBag className="w-3.5 h-3.5" />
@@ -315,8 +316,8 @@ export function AdminOrdersPage({
               onClick={() => setTab('rma')}
               className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium ${
                 tab === 'rma'
-                  ? 'bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A]'
-                  : 'text-[#5A5550] dark:text-[#B8B0A6] hover:bg-white dark:hover:bg-[#1C1B19]'
+                  ? 'bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D]'
+                  : 'text-[#4E5249] dark:text-[#9E998E] hover:bg-white dark:hover:bg-[#141915]'
               }`}
             >
               <RefreshCcw className="w-3.5 h-3.5" />
@@ -328,7 +329,7 @@ export function AdminOrdersPage({
           <button
             type="button"
             onClick={handleExportOrders}
-            className="inline-flex items-center gap-1.5 h-9 px-3 bg-white dark:bg-[#1C1B19] border border-[#DED8CE] dark:border-[#3B3732] text-xs"
+            className="inline-flex items-center gap-1.5 h-9 px-3 bg-white dark:bg-[#141915] border border-[#C5B9A7] dark:border-[#2F3A31] text-xs"
           >
             <Download className="w-3.5 h-3.5" />
             <span>خروجی Excel</span>
@@ -339,21 +340,21 @@ export function AdminOrdersPage({
       {/* ORDERS TAB */}
       {tab === 'orders' && (
         <div className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] p-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] p-3">
             <div className="relative lg:col-span-2">
-              <Search className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-[#8C7A6B]" />
+              <Search className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-[#765836]" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="شماره سفارش، نام مشتری، موبایل یا کد رهگیری..."
-                className="w-full h-9 pr-9 pl-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#E4DFD7] dark:border-[#33302B] text-xs"
+                className="w-full h-9 pr-9 pl-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#D7CEC0] dark:border-[#2B352D] text-xs"
               />
             </div>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-9 px-2.5 bg-[#F7F5F2] dark:bg-[#262420] border border-[#E4DFD7] dark:border-[#33302B] text-xs"
+              className="h-9 px-2.5 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#D7CEC0] dark:border-[#2B352D] text-xs"
             >
               <option value="all">همه وضعیت‌ها</option>
               {ORDER_STATUSES.map((s) => (
@@ -365,7 +366,7 @@ export function AdminOrdersPage({
             <select
               value={shippingFilter}
               onChange={(e) => setShippingFilter(e.target.value)}
-              className="h-9 px-2.5 bg-[#F7F5F2] dark:bg-[#262420] border border-[#E4DFD7] dark:border-[#33302B] text-xs"
+              className="h-9 px-2.5 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#D7CEC0] dark:border-[#2B352D] text-xs"
             >
               <option value="all">همه روش‌های ارسال</option>
               <option value="tehran_courier">پیک فوری تهران</option>
@@ -378,30 +379,30 @@ export function AdminOrdersPage({
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
                 aria-label="از تاریخ"
-                className="flex-1 min-w-0 h-9 px-2 bg-[#F7F5F2] dark:bg-[#262420] border border-[#E4DFD7] dark:border-[#33302B] text-[11px]"
+                className="flex-1 min-w-0 h-9 px-2 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#D7CEC0] dark:border-[#2B352D] text-[11px]"
               />
               <input
                 type="date"
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
                 aria-label="تا تاریخ"
-                className="flex-1 min-w-0 h-9 px-2 bg-[#F7F5F2] dark:bg-[#262420] border border-[#E4DFD7] dark:border-[#33302B] text-[11px]"
+                className="flex-1 min-w-0 h-9 px-2 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#D7CEC0] dark:border-[#2B352D] text-[11px]"
               />
             </div>
           </div>
 
-          <div className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] overflow-hidden">
+          <div className="bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] overflow-hidden">
             {loadingOrders ? (
-              <div className="p-12 text-center text-xs text-[#78716A]">در حال بارگذاری سفارش‌ها...</div>
+              <div className="p-12 text-center text-xs text-[#69675E]">در حال بارگذاری سفارش‌ها...</div>
             ) : orders.length === 0 ? (
-              <div className="p-12 text-center text-xs text-[#78716A]">
+              <div className="p-12 text-center text-xs text-[#69675E]">
                 سفارشی با فیلترهای فعلی پیدا نشد.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-right min-w-[820px]">
                   <thead>
-                    <tr className="border-b border-[#EFECE6] dark:border-[#2C2925] bg-[#FAF8F5] dark:bg-[#23211E] text-[#78716A]">
+                    <tr className="border-b border-[#E3DBCC] dark:border-[#222A24] bg-[#F6F3ED] dark:bg-[#1A211B] text-[#69675E]">
                       <th className="py-3 px-3 font-medium">شماره سفارش</th>
                       <th className="py-3 px-3 font-medium">مشتری</th>
                       <th className="py-3 px-3 font-medium">اقلام</th>
@@ -411,34 +412,34 @@ export function AdminOrdersPage({
                       <th className="py-3 px-3 font-medium text-left">اقدامات</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#F4F1EC] dark:divide-[#262420]">
+                  <tbody className="divide-y divide-[#ECE6DB] dark:divide-[#1B221D]">
                     {orders.map((o) => {
                       const meta = ADMIN_ORDER_STATUS_LABELS[o.status] ?? {
                         label: o.status,
-                        tone: 'text-[#5A5550]',
+                        tone: 'text-[#4E5249]',
                       };
                       return (
-                        <tr key={o.id} className="hover:bg-[#FAF8F5] dark:hover:bg-[#23211E]">
+                        <tr key={o.id} className="hover:bg-[#F6F3ED] dark:hover:bg-[#1A211B]">
                           <td className="py-3 px-3">
                             <div className="font-semibold tabular-nums" dir="ltr">
                               {o.orderNumber}
                             </div>
-                            <div className="text-[10px] text-[#8C7A6B] tabular-nums">
+                            <div className="text-[10px] text-[#765836] tabular-nums">
                               {formatDateFa(o.createdAt)}
                             </div>
                           </td>
                           <td className="py-3 px-3">
                             <div className="font-medium">{o.customerName}</div>
-                            <div className="text-[11px] text-[#78716A] tabular-nums" dir="ltr">
+                            <div className="text-[11px] text-[#69675E] tabular-nums" dir="ltr">
                               {o.customerPhone}
                             </div>
                           </td>
-                          <td className="py-3 px-3 tabular-nums text-[#5A5550] dark:text-[#B8B0A6]">
+                          <td className="py-3 px-3 tabular-nums text-[#4E5249] dark:text-[#9E998E]">
                             {o.items.reduce((sum, i) => sum + i.quantity, 0)} عدد
                           </td>
                           <td className="py-3 px-3 text-[11px]">
                             <div>{SHIPPING_METHOD_LABELS[o.shippingMethod]}</div>
-                            <div className="text-[#8C7A6B]">
+                            <div className="text-[#765836]">
                               {PAYMENT_METHOD_LABELS[o.paymentMethod]} ·{' '}
                               {o.paymentStatus === 'paid'
                                 ? 'پرداخت‌شده'
@@ -449,7 +450,7 @@ export function AdminOrdersPage({
                           </td>
                           <td className={`py-3 px-3 font-medium ${meta.tone}`}>
                             <div>{meta.label}</div>
-                            <div className="text-[10px] text-[#8C7A6B] font-normal">
+                            <div className="text-[10px] text-[#765836] font-normal">
                               {o.stockDeducted ? 'کسر از انبار' : 'بدون کسر انبار'}
                             </div>
                           </td>
@@ -461,7 +462,7 @@ export function AdminOrdersPage({
                               <button
                                 type="button"
                                 onClick={() => openOrderDrawer(o)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-[#DED8CE] dark:border-[#3B3732] hover:border-[#1A1A1A] text-[11px]"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-[#C5B9A7] dark:border-[#2F3A31] hover:border-[#1C211D] text-[11px]"
                               >
                                 <Eye className="w-3.5 h-3.5" />
                                 <span>بررسی</span>
@@ -470,7 +471,7 @@ export function AdminOrdersPage({
                                 type="button"
                                 onClick={() => setPrintOrder(o)}
                                 title="چاپ فاکتور / لیبل پستی"
-                                className="p-1.5 border border-[#DED8CE] dark:border-[#3B3732] hover:border-[#1A1A1A]"
+                                className="p-1.5 border border-[#C5B9A7] dark:border-[#2F3A31] hover:border-[#1C211D]"
                               >
                                 <Printer className="w-3.5 h-3.5" />
                               </button>
@@ -490,11 +491,11 @@ export function AdminOrdersPage({
       {/* RMA TAB */}
       {tab === 'rma' && (
         <div className="space-y-4">
-          <div className="flex flex-wrap gap-2.5 bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] p-3">
+          <div className="flex flex-wrap gap-2.5 bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] p-3">
             <select
               value={ticketStatusFilter}
               onChange={(e) => setTicketStatusFilter(e.target.value)}
-              className="h-9 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#E4DFD7] dark:border-[#33302B] text-xs"
+              className="h-9 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#D7CEC0] dark:border-[#2B352D] text-xs"
             >
               <option value="all">همه وضعیت‌ها</option>
               {Object.entries(ADMIN_TICKET_STATUS_LABELS).map(([k, v]) => (
@@ -506,7 +507,7 @@ export function AdminOrdersPage({
             <select
               value={ticketTypeFilter}
               onChange={(e) => setTicketTypeFilter(e.target.value)}
-              className="h-9 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#E4DFD7] dark:border-[#33302B] text-xs"
+              className="h-9 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#D7CEC0] dark:border-[#2B352D] text-xs"
             >
               <option value="all">همه انواع درخواست</option>
               <option value="size_exchange">تعویض سایز</option>
@@ -517,28 +518,28 @@ export function AdminOrdersPage({
 
           <div className="grid grid-cols-1 gap-3">
             {loadingTickets ? (
-              <div className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] p-12 text-center text-xs text-[#78716A]">
+              <div className="bg-white dark:bg-[#141915] border border-[#D7CEC0] p-12 text-center text-xs text-[#69675E]">
                 در حال بارگذاری...
               </div>
             ) : tickets.length === 0 ? (
-              <div className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] p-12 text-center text-xs text-[#78716A]">
+              <div className="bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] p-12 text-center text-xs text-[#69675E]">
                 درخواست مرجوعی یا پشتیبانی با این فیلتر وجود ندارد.
               </div>
             ) : (
               tickets.map((t) => (
                 <article
                   key={t.id}
-                  className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] p-5 space-y-3"
+                  className="bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] p-5 space-y-3"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="space-y-1">
                       <div className="text-sm font-semibold">
                         {t.subject}
-                        <span className="text-xs font-normal text-[#8C7A6B] mr-2">
+                        <span className="text-xs font-normal text-[#765836] mr-2">
                           · {TICKET_TYPE_LABELS[t.ticketType]}
                         </span>
                       </div>
-                      <div className="text-[11px] text-[#78716A] tabular-nums">
+                      <div className="text-[11px] text-[#69675E] tabular-nums">
                         {t.customerName || t.customerEmail}
                         {t.orderNumber ? ` · سفارش ${t.orderNumber}` : ''}
                         {t.requestedSize ? ` · سایز درخواستی: ${t.requestedSize}` : ''}
@@ -547,7 +548,7 @@ export function AdminOrdersPage({
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-medium text-[#8C7A6B] px-2.5 py-1 border border-[#E4DFD7] dark:border-[#33302B]">
+                      <span className="text-xs font-medium text-[#765836] px-2.5 py-1 border border-[#D7CEC0] dark:border-[#2B352D]">
                         {ADMIN_TICKET_STATUS_LABELS[t.status] ?? t.status}
                       </span>
                       {canRmaWrite && (
@@ -558,17 +559,17 @@ export function AdminOrdersPage({
                             setTicketNextStatus(t.status);
                             setTicketResponse(t.adminResponse ?? '');
                           }}
-                          className="px-3 py-1.5 bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A] text-xs font-medium"
+                          className="px-3 py-1.5 bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D] text-xs font-medium"
                         >
                           پاسخ / بررسی
                         </button>
                       )}
                     </div>
                   </div>
-                  <p className="text-xs text-[#4A4A4A] dark:text-[#D5CFC6] leading-6">{t.message}</p>
+                  <p className="text-xs text-[#454A42] dark:text-[#C5B9A7] leading-6">{t.message}</p>
                   {t.adminResponse && (
-                    <div className="bg-[#F7F5F2] dark:bg-[#262420] border-r-2 border-[#8C7A6B] p-3 text-xs">
-                      <span className="font-semibold text-[#8C7A6B] ml-1">پاسخ فروشگاه:</span>
+                    <div className="bg-[#ECE6DB] dark:bg-[#1B221D] border-r-2 border-[#8B6A44] p-3 text-xs">
+                      <span className="font-semibold text-[#765836] ml-1">پاسخ فروشگاه:</span>
                       {t.adminResponse}
                     </div>
                   )}
@@ -583,10 +584,10 @@ export function AdminOrdersPage({
       {activeOrder && (
         <div className="fixed inset-0 z-[85] flex justify-end no-print">
           <div className="absolute inset-0 bg-black/50" onClick={() => setActiveOrder(null)} />
-          <div className="relative w-full max-w-xl bg-white dark:bg-[#1C1B19] h-[100dvh] flex flex-col border-r border-[#E4DFD7] dark:border-[#2C2925] overflow-hidden z-10">
-            <div className="px-5 py-4 border-b border-[#EFECE6] dark:border-[#2C2925] flex items-center justify-between">
+          <div className="relative w-full max-w-xl bg-white dark:bg-[#141915] h-[100dvh] flex flex-col border-r border-[#D7CEC0] dark:border-[#222A24] overflow-hidden z-10">
+            <div className="px-5 py-4 border-b border-[#E3DBCC] dark:border-[#222A24] flex items-center justify-between">
               <div>
-                <div className="text-xs text-[#8C7A6B]">جزئیات سفارش</div>
+                <div className="text-xs text-[#765836]">جزئیات سفارش</div>
                 <h2 className="text-base font-semibold tabular-nums" dir="ltr">
                   {activeOrder.orderNumber}
                 </h2>
@@ -595,7 +596,7 @@ export function AdminOrdersPage({
                 <button
                   type="button"
                   onClick={() => setPrintOrder(activeOrder)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#DED8CE] dark:border-[#3B3732] text-xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#C5B9A7] dark:border-[#2F3A31] text-xs"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>چاپ</span>
@@ -603,7 +604,7 @@ export function AdminOrdersPage({
                 <button
                   type="button"
                   onClick={() => setActiveOrder(null)}
-                  className="p-2 text-[#5A5550] hover:text-[#1A1A1A] dark:hover:text-white"
+                  className="p-2 text-[#4E5249] hover:text-[#1C211D] dark:hover:text-white"
                   aria-label="بستن"
                 >
                   <X className="w-5 h-5" />
@@ -612,35 +613,51 @@ export function AdminOrdersPage({
             </div>
 
             <div className="flex-1 overflow-y-auto p-5 space-y-5 text-xs">
-              <div className="grid grid-cols-2 gap-3 bg-[#F7F5F2] dark:bg-[#262420] p-4">
+              <div className="grid grid-cols-2 gap-3 bg-[#ECE6DB] dark:bg-[#1B221D] p-4">
                 <div>
-                  <div className="text-[#8C7A6B]">گیرنده</div>
+                  <div className="text-[#765836]">گیرنده</div>
                   <div className="font-semibold mt-0.5">{activeOrder.customerName}</div>
                 </div>
                 <div>
-                  <div className="text-[#8C7A6B]">تلفن تماس</div>
+                  <div className="text-[#765836]">تلفن تماس</div>
                   <div className="font-semibold mt-0.5 tabular-nums" dir="ltr">
                     {activeOrder.customerPhone}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[#8C7A6B]">روش ارسال</div>
+                  <div className="text-[#765836]">روش ارسال</div>
                   <div className="mt-0.5">{SHIPPING_METHOD_LABELS[activeOrder.shippingMethod]}</div>
                 </div>
                 <div>
-                  <div className="text-[#8C7A6B]">موجودی انبار</div>
+                  <div className="text-[#765836]">موجودی انبار</div>
                   <div className="mt-0.5 font-medium">
                     {activeOrder.stockDeducted ? 'کسر شده از انبار' : 'کسر نشده'} (نسخه{' '}
                     <span className="tabular-nums">{activeOrder.version}</span>)
                   </div>
                 </div>
                 {activeOrder.shippingAddress && (
-                  <div className="col-span-2 pt-2 border-t border-[#E4DFD7] dark:border-[#33302B]">
-                    <div className="text-[#8C7A6B]">نشانی تحویل</div>
+                  <div className="col-span-2 pt-2 border-t border-[#D7CEC0] dark:border-[#2B352D]">
+                    <div className="text-[#765836]">نشانی تحویل</div>
                     <div className="mt-0.5 leading-6">
-                      {activeOrder.shippingAddress.province}، {activeOrder.shippingAddress.city}،{' '}
-                      {activeOrder.shippingAddress.addressLine} — کد پستی:{' '}
+                      {formatAddressFull(activeOrder.shippingAddress)} — کد پستی:{' '}
                       <span className="tabular-nums">{activeOrder.shippingAddress.postalCode}</span>
+                      {activeOrder.shippingAddress.recipientName !== activeOrder.customerName && (
+                        <div className="text-[11px] text-[#4E5249] dark:text-[#9E998E] mt-0.5">
+                          گیرنده: {activeOrder.shippingAddress.recipientName} (
+                          <span className="tabular-nums" dir="ltr">
+                            {activeOrder.shippingAddress.phone}
+                          </span>
+                          )
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+                {activeOrder.notes && (
+                  <div className="col-span-2 pt-2 border-t border-[#D7CEC0] dark:border-[#2B352D]">
+                    <div className="text-[#765836]">جزئیات و یادداشت سفارش</div>
+                    <div className="mt-1 whitespace-pre-line leading-6 text-[#1C211D] dark:text-[#EAE5DD]">
+                      {activeOrder.notes}
                     </div>
                   </div>
                 )}
@@ -648,17 +665,17 @@ export function AdminOrdersPage({
 
               <div className="space-y-2">
                 <h3 className="font-semibold text-sm">اقلام سفارش</h3>
-                <div className="border border-[#E4DFD7] dark:border-[#2C2925] divide-y divide-[#F4F1EC] dark:divide-[#262420]">
+                <div className="border border-[#D7CEC0] dark:border-[#222A24] divide-y divide-[#ECE6DB] dark:divide-[#1B221D]">
                   {activeOrder.items.map((item) => (
                     <div key={item.id} className="p-3 flex items-center gap-3">
                       <img
                         src={item.imageUrl}
                         alt={item.productTitle}
-                        className="w-10 h-12 object-cover bg-[#EFECE6] shrink-0"
+                        className="w-10 h-12 object-cover bg-[#E3DBCC] shrink-0"
                       />
                       <div className="flex-1 min-w-0">
                         <div className="font-medium truncate">{item.productTitle}</div>
-                        <div className="text-[#78716A] text-[11px]">
+                        <div className="text-[#69675E] text-[11px]">
                           {item.colorName} · سایز {item.size} · ×{item.quantity}
                         </div>
                       </div>
@@ -669,21 +686,21 @@ export function AdminOrdersPage({
                   ))}
                 </div>
                 <div className="space-y-1 pt-2 text-xs tabular-nums">
-                  <div className="flex justify-between text-[#5A5550] dark:text-[#B8B0A6]">
+                  <div className="flex justify-between text-[#4E5249] dark:text-[#9E998E]">
                     <span>جمع اقلام</span>
                     <span>{formatPrice(activeOrder.subtotal)}</span>
                   </div>
                   {activeOrder.discountAmount > 0 && (
-                    <div className="flex justify-between text-[#1F5132] dark:text-[#74C69D]">
+                    <div className="flex justify-between text-[#244F38] dark:text-[#8BC6A5]">
                       <span>تخفیف ({activeOrder.couponCode || 'کد'})</span>
                       <span>-{formatPrice(activeOrder.discountAmount)}</span>
                     </div>
                   )}
-                  <div className="flex justify-between text-[#5A5550] dark:text-[#B8B0A6]">
+                  <div className="flex justify-between text-[#4E5249] dark:text-[#9E998E]">
                     <span>هزینه ارسال</span>
                     <span>{formatPrice(activeOrder.shippingCost)}</span>
                   </div>
-                  <div className="flex justify-between font-semibold text-sm pt-2 border-t border-[#E4DFD7] dark:border-[#2C2925]">
+                  <div className="flex justify-between font-semibold text-sm pt-2 border-t border-[#D7CEC0] dark:border-[#222A24]">
                     <span>مبلغ نهایی</span>
                     <span>{formatPrice(activeOrder.totalAmount)}</span>
                   </div>
@@ -691,15 +708,15 @@ export function AdminOrdersPage({
               </div>
 
               {(canOrderWrite || canFulfill || canCancel) && (
-                <div className="space-y-3 pt-4 border-t border-[#EFECE6] dark:border-[#2C2925]">
+                <div className="space-y-3 pt-4 border-t border-[#E3DBCC] dark:border-[#222A24]">
                   <h3 className="font-semibold text-sm">به‌روزرسانی وضعیت و ارسال</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <label className="text-[#78716A]">وضعیت سفارش</label>
+                      <label className="text-[#69675E]">وضعیت سفارش</label>
                       <select
                         value={formStatus}
                         onChange={(e) => setFormStatus(e.target.value)}
-                        className="w-full h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732]"
+                        className="w-full h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31]"
                       >
                         {ORDER_STATUSES.map((s) => {
                           const isCancelOrReturn = s === 'cancelled' || s === 'returned';
@@ -714,13 +731,13 @@ export function AdminOrdersPage({
                     </div>
                     {canOrderWrite && (
                       <div className="space-y-1">
-                        <label className="text-[#78716A]">وضعیت پرداخت</label>
+                        <label className="text-[#69675E]">وضعیت پرداخت</label>
                         <select
                           value={formPaymentStatus}
                           onChange={(e) =>
                             setFormPaymentStatus(e.target.value as 'pending' | 'paid' | 'failed')
                           }
-                          className="w-full h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732]"
+                          className="w-full h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31]"
                         >
                           <option value="pending">در انتظار پرداخت</option>
                           <option value="paid">پرداخت‌شده</option>
@@ -730,31 +747,31 @@ export function AdminOrdersPage({
                     )}
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[#78716A]">کد رهگیری پستی / پیک</label>
+                    <label className="text-[#69675E]">کد رهگیری پستی / پیک</label>
                     <input
                       type="text"
                       dir="ltr"
                       value={formTracking}
                       onChange={(e) => setFormTracking(e.target.value)}
                       placeholder="مثال: 245001928374"
-                      className="w-full h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732] tabular-nums"
+                      className="w-full h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31] tabular-nums"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[#78716A]">یادداشت داخلی تیم (مخفی از مشتری)</label>
+                    <label className="text-[#69675E]">یادداشت داخلی تیم (مخفی از مشتری)</label>
                     <textarea
                       rows={3}
                       value={formNote}
                       onChange={(e) => setFormNote(e.target.value)}
                       placeholder="توضیحات بسته‌بندی، هماهنگی پیک یا پیگیری مالی..."
-                      className="w-full p-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732] resize-none"
+                      className="w-full p-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31] resize-none"
                     />
                   </div>
                   <button
                     type="button"
                     disabled={savingOrder}
                     onClick={handleSaveOrderClick}
-                    className="w-full h-11 bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A] font-medium disabled:opacity-60"
+                    className="w-full h-11 bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D] font-medium disabled:opacity-60"
                   >
                     {savingOrder ? 'در حال ثبت اتمیک...' : 'ذخیره تغییرات سفارش'}
                   </button>
@@ -771,7 +788,7 @@ export function AdminOrdersPage({
           <div className="absolute inset-0 bg-black/50" onClick={() => setActiveTicket(null)} />
           <form
             onSubmit={handleUpdateTicket}
-            className="relative w-full max-w-lg bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#33302B] p-6 space-y-4 z-10"
+            className="relative w-full max-w-lg bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#2B352D] p-6 space-y-4 z-10"
           >
             <div className="flex items-start justify-between">
               <h3 className="text-sm font-semibold">بررسی درخواست: {activeTicket.subject}</h3>
@@ -779,20 +796,20 @@ export function AdminOrdersPage({
                 type="button"
                 onClick={() => setActiveTicket(null)}
                 aria-label="بستن"
-                className="p-1 text-[#78716A]"
+                className="p-1 text-[#69675E]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <p className="text-xs text-[#5A5550] dark:text-[#B8B0A6] bg-[#F7F5F2] dark:bg-[#262420] p-3 leading-6">
+            <p className="text-xs text-[#4E5249] dark:text-[#9E998E] bg-[#ECE6DB] dark:bg-[#1B221D] p-3 leading-6">
               {activeTicket.message}
             </p>
             <div className="space-y-1 text-xs">
-              <label className="text-[#78716A]">وضعیت جدید</label>
+              <label className="text-[#69675E]">وضعیت جدید</label>
               <select
                 value={ticketNextStatus}
                 onChange={(e) => setTicketNextStatus(e.target.value)}
-                className="w-full h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732]"
+                className="w-full h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31]"
               >
                 {Object.entries(ADMIN_TICKET_STATUS_LABELS).map(([k, v]) => (
                   <option key={k} value={k}>
@@ -802,27 +819,27 @@ export function AdminOrdersPage({
               </select>
             </div>
             <div className="space-y-1 text-xs">
-              <label className="text-[#78716A]">پاسخ مدیر / پشتیبانی</label>
+              <label className="text-[#69675E]">پاسخ مدیر / پشتیبانی</label>
               <textarea
                 rows={4}
                 value={ticketResponse}
                 onChange={(e) => setTicketResponse(e.target.value)}
                 placeholder="نتیجه بررسی، هماهنگی ارسال سایز جدید یا دلیل رد درخواست..."
-                className="w-full p-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732] resize-none"
+                className="w-full p-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31] resize-none"
               />
             </div>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setActiveTicket(null)}
-                className="px-4 h-10 border border-[#DED8CE] dark:border-[#3B3732] text-xs"
+                className="px-4 h-10 border border-[#C5B9A7] dark:border-[#2F3A31] text-xs"
               >
                 انصراف
               </button>
               <button
                 type="submit"
                 disabled={savingTicket}
-                className="px-5 h-10 bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A] text-xs font-medium disabled:opacity-60"
+                className="px-5 h-10 bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D] text-xs font-medium disabled:opacity-60"
               >
                 {savingTicket ? 'در حال ثبت...' : 'ثبت پاسخ'}
               </button>

@@ -5,6 +5,7 @@ import {
   PAYMENT_METHOD_LABELS,
   PAYMENT_STATUS_LABELS,
   SHIPPING_METHOD_LABELS,
+  formatAddressFull,
   formatDateFa,
   formatPrice,
 } from '../lib/format.ts';
@@ -32,7 +33,7 @@ export function InvoiceModal({ order, onClose }: InvoiceModalProps) {
 
   const statusMeta = ORDER_STATUS_LABELS[order.status] ?? {
     label: order.status,
-    className: 'text-[#5A5550]',
+    className: 'text-[#4E5249]',
   };
 
   return (
@@ -42,12 +43,12 @@ export function InvoiceModal({ order, onClose }: InvoiceModalProps) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="print-invoice relative w-full max-w-2xl bg-white border border-[#E4DFD7] p-6 sm:p-10 max-h-[92vh] overflow-y-auto">
-        <div className="no-print flex items-center justify-between pb-4 mb-6 border-b border-[#EFECE6]">
+      <div className="print-invoice relative w-full max-w-2xl bg-[#FCFBF8] border border-[#D7CEC0] p-6 sm:p-10 max-h-[92vh] overflow-y-auto">
+        <div className="no-print flex items-center justify-between pb-4 mb-6 border-b border-[#E3DBCC]">
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 bg-[#1A1A1A] text-white px-4 py-2 text-xs font-medium hover:bg-[#333333]"
+            className="inline-flex items-center gap-2 bg-[#1C211D] text-white px-4 py-2 text-xs font-medium hover:bg-[#2D4739]"
           >
             <Printer className="w-4 h-4" />
             <span>چاپ / ذخیره PDF فاکتور</span>
@@ -56,51 +57,55 @@ export function InvoiceModal({ order, onClose }: InvoiceModalProps) {
             type="button"
             onClick={onClose}
             aria-label="بستن فاکتور"
-            className="p-1.5 text-[#5A5550] hover:text-[#1A1A1A]"
+            className="p-1.5 text-[#4E5249] hover:text-[#1C211D]"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Formal Invoice Content */}
-        <div className="space-y-6 text-sm text-[#1A1A1A]">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#1A1A1A]">
+        <div className="space-y-6 text-sm text-[#1C211D]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#1C211D]">
             <div>
               <div className="font-display text-2xl tracking-[0.22em]">SAND MINIMALS</div>
-              <div className="text-xs text-[#5A5550] mt-1">{contact.address}</div>
-              <div className="text-xs text-[#5A5550] mt-0.5 tabular-nums" dir="ltr">
+              <div className="text-xs text-[#4E5249] mt-1">{contact.address}</div>
+              <div className="text-xs text-[#4E5249] mt-0.5 tabular-nums" dir="ltr">
                 {contact.phone}
               </div>
             </div>
             <div className="sm:text-left space-y-1 text-xs">
               <div className="font-semibold text-sm">فاکتور فروش رسمی</div>
-              <div className="tabular-nums text-[#5A5550]">شماره سفارش: {order.orderNumber}</div>
-              <div className="text-[#5A5550]">تاریخ صدور: {formatDateFa(order.createdAt)}</div>
+              <div className="tabular-nums text-[#4E5249]">شماره سفارش: {order.orderNumber}</div>
+              <div className="text-[#4E5249]">تاریخ صدور: {formatDateFa(order.createdAt)}</div>
               <div className={`font-medium ${statusMeta.className}`}>وضعیت: {statusMeta.label}</div>
               {order.paymentRefId && (
-                <div className="tabular-nums text-[#5A5550]">کد پیگیری پرداخت: {order.paymentRefId}</div>
+                <div className="tabular-nums text-[#4E5249]">کد پیگیری پرداخت: {order.paymentRefId}</div>
               )}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-[#F7F5F2] p-4 text-xs leading-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-[#ECE6DB] p-4 text-xs leading-6">
             <div className="space-y-1">
-              <div className="font-semibold text-[#1A1A1A]">مشخصات خریدار</div>
+              <div className="font-semibold text-[#1C211D]">مشخصات خریدار</div>
               <div>{order.customerName}</div>
               <div className="tabular-nums" dir="ltr">
                 {order.customerPhone}
               </div>
               {order.shippingAddress ? (
                 <div>
-                  {order.shippingAddress.province}، {order.shippingAddress.city} —{' '}
-                  {order.shippingAddress.addressLine} (کد پستی: {order.shippingAddress.postalCode})
+                  {formatAddressFull(order.shippingAddress)} (کد پستی: {order.shippingAddress.postalCode})
                 </div>
               ) : (
                 <div>تحویل حضوری در فروشگاه تهران</div>
               )}
+              {order.notes && (
+                <div className="pt-1.5 mt-1.5 border-t border-[#D7CEC0] text-[#454A42] whitespace-pre-line">
+                  {order.notes}
+                </div>
+              )}
             </div>
             <div className="space-y-1">
-              <div className="font-semibold text-[#1A1A1A]">اطلاعات ارسال و پرداخت</div>
+              <div className="font-semibold text-[#1C211D]">اطلاعات ارسال و پرداخت</div>
               <div>روش ارسال: {SHIPPING_METHOD_LABELS[order.shippingMethod]}</div>
               <div>روش پرداخت: {PAYMENT_METHOD_LABELS[order.paymentMethod]}</div>
               <div>وضعیت پرداخت: {PAYMENT_STATUS_LABELS[order.paymentStatus]}</div>
@@ -112,7 +117,7 @@ export function InvoiceModal({ order, onClose }: InvoiceModalProps) {
 
           <table className="w-full text-xs border-collapse">
             <thead>
-              <tr className="border-b border-[#1A1A1A] text-right">
+              <tr className="border-b border-[#1C211D] text-right">
                 <th className="py-2.5 px-2">شرح کالا</th>
                 <th className="py-2.5 px-2">رنگ / سایز</th>
                 <th className="py-2.5 px-2">تعداد</th>
@@ -120,11 +125,11 @@ export function InvoiceModal({ order, onClose }: InvoiceModalProps) {
                 <th className="py-2.5 px-2 text-left">مبلغ کل</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EFECE6] tabular-nums">
+            <tbody className="divide-y divide-[#E3DBCC] tabular-nums">
               {order.items.map((item) => (
                 <tr key={item.id}>
                   <td className="py-3 px-2 font-medium">{item.productTitle}</td>
-                  <td className="py-3 px-2 text-[#5A5550]">
+                  <td className="py-3 px-2 text-[#4E5249]">
                     {item.colorName} / {item.size}
                   </td>
                   <td className="py-3 px-2">{item.quantity.toLocaleString('fa-IR')}</td>
@@ -137,22 +142,22 @@ export function InvoiceModal({ order, onClose }: InvoiceModalProps) {
             </tbody>
           </table>
 
-          <div className="mr-auto max-w-xs space-y-2 pt-3 border-t border-[#E4DFD7] text-xs tabular-nums">
+          <div className="mr-auto max-w-xs space-y-2 pt-3 border-t border-[#D7CEC0] text-xs tabular-nums">
             <div className="flex justify-between">
-              <span className="text-[#5A5550]">جمع کل کالاها:</span>
+              <span className="text-[#4E5249]">جمع کل کالاها:</span>
               <span>{formatPrice(order.subtotal)}</span>
             </div>
             {order.discountAmount > 0 && (
-              <div className="flex justify-between text-[#1F5132]">
+              <div className="flex justify-between text-[#244F38]">
                 <span>تخفیف ({order.couponCode}):</span>
                 <span>− {formatPrice(order.discountAmount)}</span>
               </div>
             )}
             <div className="flex justify-between">
-              <span className="text-[#5A5550]">هزینه ارسال:</span>
+              <span className="text-[#4E5249]">هزینه ارسال:</span>
               <span>{order.shippingCost === 0 ? 'رایگان' : formatPrice(order.shippingCost)}</span>
             </div>
-            <div className="flex justify-between pt-2 border-t border-[#1A1A1A] text-sm font-semibold">
+            <div className="flex justify-between pt-2 border-t border-[#1C211D] text-sm font-semibold">
               <span>مبلغ نهایی قابل پرداخت:</span>
               <span>{formatPrice(order.totalAmount)}</span>
             </div>

@@ -91,24 +91,24 @@ export function SearchOverlay() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="relative bg-white border-b border-[#E4DFD7] shadow-lg"
+            className="relative bg-[#FCFBF8] border-b border-[#D7CEC0] shadow-lg"
           >
             <div className="max-w-4xl mx-auto px-5 sm:px-8 py-6 sm:py-8">
-              <form onSubmit={handleSubmit} className="flex items-center gap-3 pb-4 border-b border-[#1A1A1A]">
-                <Search className="w-5 h-5 text-[#5A5550] shrink-0 stroke-[1.5]" />
+              <form onSubmit={handleSubmit} className="flex items-center gap-3 pb-4 border-b border-[#1C211D]">
+                <Search className="w-5 h-5 text-[#4E5249] shrink-0 stroke-[1.5]" />
                 <input
                   ref={inputRef}
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="نام محصول، دسته‌بندی یا جنس پارچه را جستجو کنید (مثلاً: لینن، بافت، پالتو)..."
-                  className="flex-1 text-base bg-transparent text-[#1A1A1A] placeholder:text-[#968E84] focus:outline-none"
+                  className="flex-1 text-base bg-transparent text-[#1C211D] placeholder:text-[#827F74] focus:outline-none"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
-                    className="text-xs text-[#78716A] hover:text-[#1A1A1A] px-2"
+                    className="text-xs text-[#69675E] hover:text-[#1C211D] px-2"
                   >
                     پاک کردن
                   </button>
@@ -117,7 +117,7 @@ export function SearchOverlay() {
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="بستن جستجو"
-                  className="p-1 text-[#5A5550] hover:text-[#1A1A1A]"
+                  className="p-1 text-[#4E5249] hover:text-[#1C211D]"
                 >
                   <X className="w-5 h-5 stroke-[1.5]" />
                 </button>
@@ -125,8 +125,8 @@ export function SearchOverlay() {
 
               <div className="mt-6">
                 {!query.trim() && recentSearches.length > 0 && (
-                  <div className="mb-5 pb-4 border-b border-[#F4F1EC] space-y-2.5">
-                    <div className="flex items-center justify-between text-xs text-[#78716A]">
+                  <div className="mb-5 pb-4 border-b border-[#ECE6DB] space-y-2.5">
+                    <div className="flex items-center justify-between text-xs text-[#69675E]">
                       <span className="inline-flex items-center gap-1.5">
                         <Clock className="w-3.5 h-3.5" />
                         <span>جستجوهای اخیر</span>
@@ -134,7 +134,7 @@ export function SearchOverlay() {
                       <button
                         type="button"
                         onClick={clearRecentSearches}
-                        className="text-[11px] hover:text-[#1A1A1A]"
+                        className="text-[11px] hover:text-[#1C211D]"
                       >
                         پاک کردن
                       </button>
@@ -145,7 +145,7 @@ export function SearchOverlay() {
                           key={item}
                           type="button"
                           onClick={() => setQuery(item)}
-                          className="px-3 py-1.5 bg-[#F7F5F2] hover:bg-[#EFECE6] text-xs text-[#1A1A1A] transition-colors"
+                          className="px-3 py-1.5 bg-[#ECE6DB] hover:bg-[#E3DBCC] text-xs text-[#1C211D] transition-colors"
                         >
                           {item}
                         </button>
@@ -154,7 +154,7 @@ export function SearchOverlay() {
                   </div>
                 )}
 
-                <div className="flex items-center justify-between text-xs text-[#78716A] mb-4">
+                <div className="flex items-center justify-between text-xs text-[#69675E] mb-4">
                   <span>{query.trim() ? 'نتایج لحظه‌ای' : 'محصولات منتخب'}</span>
                   {query.trim() && results.length > 0 && (
                     <button
@@ -163,7 +163,7 @@ export function SearchOverlay() {
                         addRecentSearch(query.trim());
                         navigate({ page: 'shop', query: query.trim() });
                       }}
-                      className="flex items-center gap-1 text-[#1A1A1A] hover:text-[#8C7A6B]"
+                      className="flex items-center gap-1 text-[#1C211D] hover:text-[#765836]"
                     >
                       <span>مشاهده همه در فروشگاه</span>
                       <ArrowLeft className="w-3.5 h-3.5" />
@@ -175,14 +175,14 @@ export function SearchOverlay() {
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     {[1, 2, 3, 4].map((n) => (
                       <div key={n} className="space-y-2 animate-pulse">
-                        <div className="aspect-[3/4] bg-[#F2EFEA]" />
-                        <div className="h-3 bg-[#F2EFEA] w-3/4" />
-                        <div className="h-3 bg-[#F2EFEA] w-1/2" />
+                        <div className="aspect-[3/4] bg-[#E8E0D3]" />
+                        <div className="h-3 bg-[#E8E0D3] w-3/4" />
+                        <div className="h-3 bg-[#E8E0D3] w-1/2" />
                       </div>
                     ))}
                   </div>
                 ) : results.length === 0 ? (
-                  <div className="py-10 text-center text-sm text-[#78716A]">
+                  <div className="py-10 text-center text-sm text-[#69675E]">
                     محصولی با عبارت «{query}» پیدا نشد.
                   </div>
                 ) : (
@@ -194,7 +194,7 @@ export function SearchOverlay() {
                         onClick={() => navigate({ page: 'product', slug: product.slug })}
                         className="group text-right space-y-2.5"
                       >
-                        <div className="aspect-[3/4] bg-[#F7F5F2] overflow-hidden">
+                        <div className="aspect-[3/4] bg-[#ECE6DB] overflow-hidden">
                           <SafeImage
                             src={product.images[0] ?? ''}
                             alt={product.titleFa}
@@ -203,10 +203,10 @@ export function SearchOverlay() {
                           />
                         </div>
                         <div className="space-y-0.5">
-                          <div className="text-xs font-medium text-[#1A1A1A] truncate">
+                          <div className="text-xs font-medium text-[#1C211D] truncate">
                             {product.titleFa}
                           </div>
-                          <div className="text-xs text-[#5A5550] tabular-nums">
+                          <div className="text-xs text-[#4E5249] tabular-nums">
                             {formatPrice(product.price)}
                           </div>
                         </div>

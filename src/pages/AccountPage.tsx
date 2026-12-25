@@ -20,6 +20,7 @@ import {
   SHIPPING_METHOD_LABELS,
   TICKET_STATUS_LABELS,
   TICKET_TYPE_LABELS,
+  formatAddressFull,
   formatDateFa,
   formatPrice,
 } from '../lib/format.ts';
@@ -155,7 +156,7 @@ export function AccountPage() {
 
   if (authLoading) {
     return (
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 text-center text-sm text-[#78716A]">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 text-center text-sm text-[#69675E]">
         در حال بررسی وضعیت حساب کاربری...
       </div>
     );
@@ -164,17 +165,17 @@ export function AccountPage() {
   if (!userProfile) {
     return (
       <div className="max-w-xl mx-auto px-5 py-24 text-center space-y-5">
-        <User className="w-10 h-10 mx-auto stroke-[1.2] text-[#8C7A6B]" />
+        <User className="w-10 h-10 mx-auto stroke-[1.2] text-[#765836]" />
         <div className="space-y-2">
-          <h1 className="text-xl font-semibold text-[#1A1A1A]">حساب کاربری مشتریان</h1>
-          <p className="text-sm text-[#5A5550] leading-7">
+          <h1 className="text-xl font-semibold text-[#1C211D]">حساب کاربری مشتریان</h1>
+          <p className="text-sm text-[#4E5249] leading-7">
             برای مشاهده تاریخچه سفارش‌ها، پیگیری مرسوله‌ها، مدیریت آدرس‌ها و درخواست تعویض سایز وارد حساب کاربری خود شوید.
           </p>
         </div>
         <button
           type="button"
           onClick={() => setAuthModalOpen(true)}
-          className="px-8 py-3.5 bg-[#1A1A1A] text-white text-sm font-medium hover:bg-[#333333]"
+          className="px-8 py-3.5 bg-[#1C211D] text-white text-sm font-medium hover:bg-[#2D4739]"
         >
           ورود / عضویت
         </button>
@@ -325,14 +326,14 @@ export function AccountPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-14">
-      <div className="pb-8 border-b border-[#EFECE6] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div className="pb-8 border-b border-[#E3DBCC] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1">
-          <div className="text-xs text-[#8C7A6B]">پنل مشتریان</div>
-          <h1 className="text-2xl sm:text-3xl font-semibold text-[#1A1A1A]">
+          <div className="text-xs text-[#765836]">پنل مشتریان</div>
+          <h1 className="text-2xl sm:text-3xl font-semibold text-[#1C211D]">
             {userProfile.fullName || 'خوش آمدید'}
           </h1>
-          <p className="text-xs text-[#78716A]" dir="ltr">
-            {userProfile.email}
+          <p className="text-xs text-[#69675E] tabular-nums" dir="ltr">
+            {userProfile.email || userProfile.phone || ''}
           </p>
         </div>
 
@@ -341,7 +342,7 @@ export function AccountPage() {
             <button
               type="button"
               onClick={() => navigate({ page: 'admin', section: 'overview' })}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#1A1A1A] text-xs font-medium text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#1C211D] text-xs font-medium text-[#1C211D] hover:bg-[#1C211D] hover:text-white transition-colors"
             >
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>ورود به پنل مدیریت</span>
@@ -350,7 +351,7 @@ export function AccountPage() {
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-2 text-xs text-[#7A2F26] hover:opacity-75"
+            className="inline-flex items-center gap-2 text-xs text-[#7F2D28] hover:opacity-75"
           >
             <LogOut className="w-4 h-4" />
             <span>خروج از حساب</span>
@@ -375,8 +376,8 @@ export function AccountPage() {
                   }}
                   className={`flex items-center gap-2.5 px-4 py-3 text-sm whitespace-nowrap transition-colors text-right ${
                     active
-                      ? 'bg-[#1A1A1A] text-white font-medium'
-                      : 'text-[#4A4A4A] hover:bg-[#F7F5F2]'
+                      ? 'bg-[#1C211D] text-white font-medium'
+                      : 'text-[#454A42] hover:bg-[#ECE6DB]'
                   }`}
                 >
                   <Icon className="w-4 h-4 stroke-[1.5] shrink-0" />
@@ -390,14 +391,14 @@ export function AccountPage() {
         {/* Active panel */}
         <div className="lg:col-span-9 min-w-0">
           {loadingTab && tab !== 'profile' ? (
-            <div className="py-16 text-center text-sm text-[#78716A]">در حال بارگذاری...</div>
+            <div className="py-16 text-center text-sm text-[#69675E]">در حال بارگذاری...</div>
           ) : tabError && tab !== 'profile' ? (
             <div className="bg-[#FAF6F5] border border-[#E6D5D2] p-10 text-center space-y-4">
-              <p className="text-sm text-[#7A2F26]">{tabError}</p>
+              <p className="text-sm text-[#7F2D28]">{tabError}</p>
               <button
                 type="button"
                 onClick={() => void loadTabData()}
-                className="px-6 py-2.5 bg-[#1A1A1A] text-white text-xs"
+                className="px-6 py-2.5 bg-[#1C211D] text-white text-xs"
               >
                 تلاش مجدد
               </button>
@@ -408,12 +409,12 @@ export function AccountPage() {
           {!loadingTab && !tabError && tab === 'orders' && (
             <div className="space-y-4">
               {orders.length === 0 ? (
-                <div className="bg-[#F7F5F2] p-12 text-center space-y-4">
-                  <p className="text-sm font-medium text-[#1A1A1A]">هنوز سفارشی ثبت نکرده‌اید.</p>
+                <div className="bg-[#ECE6DB] p-12 text-center space-y-4">
+                  <p className="text-sm font-medium text-[#1C211D]">هنوز سفارشی ثبت نکرده‌اید.</p>
                   <button
                     type="button"
                     onClick={() => navigate({ page: 'shop', category: 'all' })}
-                    className="px-6 py-2.5 bg-[#1A1A1A] text-white text-xs"
+                    className="px-6 py-2.5 bg-[#1C211D] text-white text-xs"
                   >
                     مشاهده فروشگاه
                   </button>
@@ -422,33 +423,43 @@ export function AccountPage() {
                 orders.map((order) => {
                   const statusMeta = ORDER_STATUS_LABELS[order.status] ?? {
                     label: order.status,
-                    className: 'text-[#5A5550]',
+                    className: 'text-[#4E5249]',
                   };
                   return (
-                    <article key={order.id} className="border border-[#E4DFD7] p-4 sm:p-6 space-y-4 transition-colors duration-150 active:bg-[#FAF8F5]">
-                      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#EFECE6] text-xs">
+                    <article key={order.id} className="border border-[#D7CEC0] p-4 sm:p-6 space-y-4 transition-colors duration-150 active:bg-[#F6F3ED]">
+                      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E3DBCC] text-xs">
                         <div className="flex flex-wrap items-center gap-3 tabular-nums">
-                          <span className="font-semibold text-[#1A1A1A]" dir="ltr">
+                          <span className="font-semibold text-[#1C211D]" dir="ltr">
                             {order.orderNumber}
                           </span>
-                          <span className="text-[#C7BEB2]" aria-hidden="true">·</span>
-                          <span className="text-[#5A5550]">{formatDateFa(order.createdAt)}</span>
-                          <span className="text-[#C7BEB2]" aria-hidden="true">·</span>
+                          <span className="text-[#B9AC98]" aria-hidden="true">·</span>
+                          <span className="text-[#4E5249]">{formatDateFa(order.createdAt)}</span>
+                          <span className="text-[#B9AC98]" aria-hidden="true">·</span>
                           <span className={`font-medium ${statusMeta.className}`}>
                             {statusMeta.label}
                           </span>
                         </div>
-                        <span className="font-semibold text-sm text-[#1A1A1A] tabular-nums">
+                        <span className="font-semibold text-sm text-[#1C211D] tabular-nums">
                           {formatPrice(order.totalAmount)}
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#5A5550]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#4E5249]">
                         <div>ارسال: {SHIPPING_METHOD_LABELS[order.shippingMethod]}</div>
                         <div>پرداخت: {PAYMENT_METHOD_LABELS[order.paymentMethod]}</div>
                         {order.trackingCode && (
                           <div className="tabular-nums">
                             کد رهگیری پستی: <strong dir="ltr">{order.trackingCode}</strong>
+                          </div>
+                        )}
+                        {order.shippingAddress && (
+                          <div className="sm:col-span-2 leading-6">
+                            نشانی: {formatAddressFull(order.shippingAddress)}
+                          </div>
+                        )}
+                        {order.notes && (
+                          <div className="sm:col-span-2 bg-[#F6F3ED] border border-[#E3DBCC] p-3 text-[#454A42] whitespace-pre-line leading-6">
+                            {order.notes}
                           </div>
                         )}
                       </div>
@@ -457,18 +468,18 @@ export function AccountPage() {
                         {order.items.map((item) => (
                           <span
                             key={item.id}
-                            className="text-xs bg-[#F7F5F2] px-3 py-1.5 text-[#1A1A1A]"
+                            className="text-xs bg-[#ECE6DB] px-3 py-1.5 text-[#1C211D]"
                           >
                             {item.productTitle} ({item.colorName}، {item.size}) ×{item.quantity}
                           </span>
                         ))}
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-[#F4F1EC]">
+                      <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-[#ECE6DB]">
                         <button
                           type="button"
                           onClick={() => setInvoiceOrder(order)}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#1A1A1A] text-xs font-medium text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white transition-colors"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#1C211D] text-xs font-medium text-[#1C211D] hover:bg-[#1C211D] hover:text-white transition-colors"
                         >
                           <Printer className="w-3.5 h-3.5" />
                           <span>دانلود / چاپ فاکتور</span>
@@ -479,7 +490,7 @@ export function AccountPage() {
                             onClick={() =>
                               navigate({ page: 'payment', orderNumber: order.orderNumber })
                             }
-                            className="px-4 py-2 bg-[#1F5132] text-white text-xs font-medium"
+                            className="px-4 py-2 bg-[#244F38] text-white text-xs font-medium"
                           >
                             تکمیل پرداخت آنلاین
                           </button>
@@ -496,37 +507,39 @@ export function AccountPage() {
           {tab === 'profile' && (
             <form onSubmit={handleSaveProfile} className="max-w-lg space-y-5">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-[#1A1A1A]">ایمیل حساب کاربری</label>
+                <label className="text-xs font-medium text-[#1C211D]">
+                  {userProfile.email ? 'ایمیل حساب کاربری' : 'شناسه حساب (شماره موبایل)'}
+                </label>
                 <input
-                  type="email"
+                  type="text"
                   dir="ltr"
                   disabled
-                  value={userProfile.email}
-                  className="w-full h-11 px-3 border border-[#E8E3DA] bg-[#F7F5F2] text-sm text-[#78716A] text-right"
+                  value={userProfile.email || userProfile.phone || '—'}
+                  className="w-full h-11 px-3 border border-[#E8E3DA] bg-[#ECE6DB] text-sm text-[#69675E] text-right tabular-nums"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-[#1A1A1A]">نام و نام خانوادگی</label>
+                <label className="text-xs font-medium text-[#1C211D]">نام و نام خانوادگی</label>
                 <input
                   type="text"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full h-11 px-3 border border-[#DED8CE] text-sm"
+                  className="w-full h-11 px-3 border border-[#C5B9A7] text-sm"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-[#1A1A1A]">شماره موبایل</label>
+                <label className="text-xs font-medium text-[#1C211D]">شماره موبایل</label>
                 <input
                   type="tel"
                   dir="ltr"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="09123456789"
-                  className="w-full h-11 px-3 border border-[#DED8CE] text-sm text-right tabular-nums"
+                  className="w-full h-11 px-3 border border-[#C5B9A7] text-sm text-right tabular-nums"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-[#1A1A1A]">
+                <label className="text-xs font-medium text-[#1C211D]">
                   تاریخ تولد (برای دریافت هدیه و تخفیف تولد)
                 </label>
                 <input
@@ -534,13 +547,13 @@ export function AccountPage() {
                   value={birthDate}
                   onChange={(e) => setBirthDate(e.target.value)}
                   placeholder="مثلاً: 1375/05/12"
-                  className="w-full h-11 px-3 border border-[#DED8CE] text-sm tabular-nums"
+                  className="w-full h-11 px-3 border border-[#C5B9A7] text-sm tabular-nums"
                 />
               </div>
               <button
                 type="submit"
                 disabled={savingProfile}
-                className="px-8 py-3 bg-[#1A1A1A] text-white text-sm font-medium hover:bg-[#333333] disabled:opacity-60"
+                className="px-8 py-3 bg-[#1C211D] text-white text-sm font-medium hover:bg-[#2D4739] disabled:opacity-60"
               >
                 {savingProfile ? 'در حال ذخیره...' : 'ذخیره تغییرات'}
               </button>
@@ -552,12 +565,12 @@ export function AccountPage() {
             <div className="space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {addresses.map((addr) => (
-                  <div key={addr.id} className="border border-[#E4DFD7] p-4 sm:p-5 space-y-2.5 text-xs transition-colors duration-150 active:bg-[#FAF8F5]">
+                  <div key={addr.id} className="border border-[#D7CEC0] p-4 sm:p-5 space-y-2.5 text-xs transition-colors duration-150 active:bg-[#F6F3ED]">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-sm text-[#1A1A1A]">
+                      <span className="font-semibold text-sm text-[#1C211D]">
                         {addr.title}
                         {addr.isDefault && (
-                          <span className="text-[#8C7A6B] font-normal text-xs mr-2">· پیش‌فرض</span>
+                          <span className="text-[#765836] font-normal text-xs mr-2">· پیش‌فرض</span>
                         )}
                       </span>
                       <div className="flex items-center gap-1">
@@ -579,7 +592,7 @@ export function AccountPage() {
                             addressFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                           }}
                           aria-label="ویرایش آدرس"
-                          className="min-w-[40px] min-h-[40px] flex items-center justify-center text-[#5A5550] hover:text-[#1A1A1A] active:bg-[#F7F5F2] active:scale-90 transition-all duration-150"
+                          className="min-w-[40px] min-h-[40px] flex items-center justify-center text-[#4E5249] hover:text-[#1C211D] active:bg-[#ECE6DB] active:scale-90 transition-all duration-150"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                         </button>
@@ -588,14 +601,14 @@ export function AccountPage() {
                             <button
                               type="button"
                               onClick={() => handleDeleteAddress(addr.id)}
-                              className="px-2.5 py-1.5 bg-[#7A2F26] text-white text-[11px] font-medium"
+                              className="px-2.5 py-1.5 bg-[#7F2D28] text-white text-[11px] font-medium"
                             >
                               تایید حذف
                             </button>
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteAddrId(null)}
-                              className="px-2 py-1.5 border border-[#DED8CE] text-[11px] text-[#5A5550]"
+                              className="px-2 py-1.5 border border-[#C5B9A7] text-[11px] text-[#4E5249]"
                             >
                               انصراف
                             </button>
@@ -605,26 +618,26 @@ export function AccountPage() {
                             type="button"
                             onClick={() => setConfirmDeleteAddrId(addr.id)}
                             aria-label="حذف آدرس"
-                            className="min-w-[40px] min-h-[40px] flex items-center justify-center text-[#5A5550] hover:text-[#7A2F26] active:bg-[#FBF3F2] active:scale-90 transition-all duration-150"
+                            className="min-w-[40px] min-h-[40px] flex items-center justify-center text-[#4E5249] hover:text-[#7F2D28] active:bg-[#FBF3F2] active:scale-90 transition-all duration-150"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         )}
                       </div>
                     </div>
-                    <div className="text-[#4A4A4A]">{addr.recipientName}</div>
-                    <div className="text-[#5A5550] leading-6">
+                    <div className="text-[#454A42]">{addr.recipientName}</div>
+                    <div className="text-[#4E5249] leading-6">
                       {addr.province}، {addr.city}، {addr.addressLine}
                     </div>
-                    <div className="text-[#78716A] tabular-nums">
+                    <div className="text-[#69675E] tabular-nums">
                       کد پستی: {addr.postalCode} · موبایل: {addr.phone}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <form ref={addressFormRef} onSubmit={handleSaveAddress} className="bg-[#F7F5F2] p-4 sm:p-6 space-y-4">
-                <h2 className="text-sm font-semibold text-[#1A1A1A]">
+              <form ref={addressFormRef} onSubmit={handleSaveAddress} className="bg-[#ECE6DB] p-4 sm:p-6 space-y-4">
+                <h2 className="text-sm font-semibold text-[#1C211D]">
                   {editingAddrId ? 'ویرایش آدرس' : 'افزودن آدرس جدید'}
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -633,14 +646,14 @@ export function AccountPage() {
                     placeholder="عنوان (مثلاً: منزل)"
                     value={addrForm.title}
                     onChange={(e) => setAddrForm({ ...addrForm, title: e.target.value })}
-                    className="h-10 px-3 bg-white border border-[#DED8CE] text-sm"
+                    className="h-10 px-3 bg-[#FCFBF8] border border-[#C5B9A7] text-sm"
                   />
                   <input
                     required
                     placeholder="نام گیرنده"
                     value={addrForm.recipientName}
                     onChange={(e) => setAddrForm({ ...addrForm, recipientName: e.target.value })}
-                    className="h-10 px-3 bg-white border border-[#DED8CE] text-sm"
+                    className="h-10 px-3 bg-[#FCFBF8] border border-[#C5B9A7] text-sm"
                   />
                   <input
                     required
@@ -648,7 +661,7 @@ export function AccountPage() {
                     placeholder="09123456789"
                     value={addrForm.phone}
                     onChange={(e) => setAddrForm({ ...addrForm, phone: e.target.value })}
-                    className="h-10 px-3 bg-white border border-[#DED8CE] text-sm text-right tabular-nums"
+                    className="h-10 px-3 bg-[#FCFBF8] border border-[#C5B9A7] text-sm text-right tabular-nums"
                   />
                   <input
                     required
@@ -659,21 +672,21 @@ export function AccountPage() {
                     onChange={(e) =>
                       setAddrForm({ ...addrForm, postalCode: e.target.value.replace(/\D/g, '') })
                     }
-                    className="h-10 px-3 bg-white border border-[#DED8CE] text-sm text-right tabular-nums"
+                    className="h-10 px-3 bg-[#FCFBF8] border border-[#C5B9A7] text-sm text-right tabular-nums"
                   />
                   <input
                     required
                     placeholder="استان"
                     value={addrForm.province}
                     onChange={(e) => setAddrForm({ ...addrForm, province: e.target.value })}
-                    className="h-10 px-3 bg-white border border-[#DED8CE] text-sm"
+                    className="h-10 px-3 bg-[#FCFBF8] border border-[#C5B9A7] text-sm"
                   />
                   <input
                     required
                     placeholder="شهر"
                     value={addrForm.city}
                     onChange={(e) => setAddrForm({ ...addrForm, city: e.target.value })}
-                    className="h-10 px-3 bg-white border border-[#DED8CE] text-sm"
+                    className="h-10 px-3 bg-[#FCFBF8] border border-[#C5B9A7] text-sm"
                   />
                   <textarea
                     required
@@ -681,15 +694,15 @@ export function AccountPage() {
                     placeholder="نشانی دقیق پستی"
                     value={addrForm.addressLine}
                     onChange={(e) => setAddrForm({ ...addrForm, addressLine: e.target.value })}
-                    className="sm:col-span-2 p-3 bg-white border border-[#DED8CE] text-sm resize-none"
+                    className="sm:col-span-2 p-3 bg-[#FCFBF8] border border-[#C5B9A7] text-sm resize-none"
                   />
                 </div>
-                <label className="flex items-center gap-2 text-xs text-[#4A4A4A]">
+                <label className="flex items-center gap-2 text-xs text-[#454A42]">
                   <input
                     type="checkbox"
                     checked={addrForm.isDefault}
                     onChange={(e) => setAddrForm({ ...addrForm, isDefault: e.target.checked })}
-                    className="accent-[#1A1A1A]"
+                    className="accent-[#1C211D]"
                   />
                   <span>ثبت به‌عنوان آدرس پیش‌فرض</span>
                 </label>
@@ -697,7 +710,7 @@ export function AccountPage() {
                   <button
                     type="submit"
                     disabled={savingAddress}
-                    className="px-6 py-2.5 min-h-[44px] bg-[#1A1A1A] text-white text-xs font-medium disabled:opacity-60"
+                    className="px-6 py-2.5 min-h-[44px] bg-[#1C211D] text-white text-xs font-medium disabled:opacity-60"
                   >
                     {savingAddress ? 'در حال ذخیره...' : editingAddrId ? 'ذخیره ویرایش' : 'ثبت آدرس'}
                   </button>
@@ -717,7 +730,7 @@ export function AccountPage() {
                           isDefault: false,
                         });
                       }}
-                      className="px-4 py-2.5 border border-[#DED8CE] text-xs"
+                      className="px-4 py-2.5 border border-[#C5B9A7] text-xs"
                     >
                       انصراف
                     </button>
@@ -731,14 +744,14 @@ export function AccountPage() {
           {!loadingTab && !tabError && tab === 'wishlist' && (
             <div>
               {wishlistProducts.filter((p) => wishlistIds.includes(p.id)).length === 0 ? (
-                <div className="bg-[#F7F5F2] p-12 text-center space-y-4">
-                  <p className="text-sm font-medium text-[#1A1A1A]">
+                <div className="bg-[#ECE6DB] p-12 text-center space-y-4">
+                  <p className="text-sm font-medium text-[#1C211D]">
                     لیست علاقه‌مندی‌های شما خالی است.
                   </p>
                   <button
                     type="button"
                     onClick={() => navigate({ page: 'shop', category: 'all' })}
-                    className="px-6 py-2.5 bg-[#1A1A1A] text-white text-xs"
+                    className="px-6 py-2.5 bg-[#1C211D] text-white text-xs"
                   >
                     مرور محصولات
                   </button>
@@ -758,8 +771,8 @@ export function AccountPage() {
           {/* TICKETS / SIZE EXCHANGE */}
           {!loadingTab && !tabError && tab === 'tickets' && (
             <div className="space-y-8">
-              <form onSubmit={handleCreateTicket} className="bg-[#F7F5F2] p-4 sm:p-6 space-y-4">
-                <h2 className="text-sm font-semibold text-[#1A1A1A]">
+              <form onSubmit={handleCreateTicket} className="bg-[#ECE6DB] p-4 sm:p-6 space-y-4">
+                <h2 className="text-sm font-semibold text-[#1C211D]">
                   ثبت درخواست تعویض سایز، مرجوعی یا پشتیبانی
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -771,7 +784,7 @@ export function AccountPage() {
                         ticketType: e.target.value as 'size_exchange' | 'return' | 'support',
                       })
                     }
-                    className="h-10 px-3 bg-white border border-[#DED8CE] text-sm"
+                    className="h-10 px-3 bg-[#FCFBF8] border border-[#C5B9A7] text-sm"
                   >
                     <option value="size_exchange">تعویض سایز</option>
                     <option value="return">درخواست مرجوعی</option>
@@ -783,7 +796,7 @@ export function AccountPage() {
                     placeholder="شماره سفارش (اختیاری)"
                     value={ticketForm.orderNumber}
                     onChange={(e) => setTicketForm({ ...ticketForm, orderNumber: e.target.value })}
-                    className="h-10 px-3 bg-white border border-[#DED8CE] text-sm text-right"
+                    className="h-10 px-3 bg-[#FCFBF8] border border-[#C5B9A7] text-sm text-right"
                   />
                   {ticketForm.ticketType === 'size_exchange' && (
                     <select
@@ -791,7 +804,7 @@ export function AccountPage() {
                       onChange={(e) =>
                         setTicketForm({ ...ticketForm, requestedSize: e.target.value })
                       }
-                      className="h-10 px-3 bg-white border border-[#DED8CE] text-sm"
+                      className="h-10 px-3 bg-[#FCFBF8] border border-[#C5B9A7] text-sm"
                       dir="ltr"
                     >
                       {['S', 'M', 'L', 'XL', 'XXL'].map((s) => (
@@ -807,7 +820,7 @@ export function AccountPage() {
                   placeholder="موضوع درخواست"
                   value={ticketForm.subject}
                   onChange={(e) => setTicketForm({ ...ticketForm, subject: e.target.value })}
-                  className="w-full h-10 px-3 bg-white border border-[#DED8CE] text-sm"
+                  className="w-full h-10 px-3 bg-[#FCFBF8] border border-[#C5B9A7] text-sm"
                 />
                 <textarea
                   required
@@ -815,12 +828,12 @@ export function AccountPage() {
                   placeholder="توضیحات کامل درخواست خود را بنویسید..."
                   value={ticketForm.message}
                   onChange={(e) => setTicketForm({ ...ticketForm, message: e.target.value })}
-                  className="w-full p-3 bg-white border border-[#DED8CE] text-sm resize-none"
+                  className="w-full p-3 bg-[#FCFBF8] border border-[#C5B9A7] text-sm resize-none"
                 />
                 <button
                   type="submit"
                   disabled={submittingTicket}
-                  className="px-6 py-2.5 min-h-[44px] bg-[#1A1A1A] text-white text-xs font-medium disabled:opacity-60"
+                  className="px-6 py-2.5 min-h-[44px] bg-[#1C211D] text-white text-xs font-medium disabled:opacity-60"
                 >
                   {submittingTicket ? 'در حال ارسال...' : 'ارسال درخواست'}
                 </button>
@@ -828,37 +841,37 @@ export function AccountPage() {
 
               <div className="space-y-3">
                 {tickets.length === 0 ? (
-                  <p className="text-xs text-[#78716A]">هنوز درخواستی ثبت نکرده‌اید.</p>
+                  <p className="text-xs text-[#69675E]">هنوز درخواستی ثبت نکرده‌اید.</p>
                 ) : (
                   tickets.map((t) => (
-                    <div key={t.id} className="border border-[#E4DFD7] p-4 sm:p-5 space-y-2 text-xs transition-colors duration-150 active:bg-[#FAF8F5]">
+                    <div key={t.id} className="border border-[#D7CEC0] p-4 sm:p-5 space-y-2 text-xs transition-colors duration-150 active:bg-[#F6F3ED]">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="font-semibold text-[#1A1A1A]">
+                        <div className="font-semibold text-[#1C211D]">
                           {t.subject}
-                          <span className="text-[#8C7A6B] font-normal mr-2">
+                          <span className="text-[#765836] font-normal mr-2">
                             · {TICKET_TYPE_LABELS[t.ticketType]}
                           </span>
                         </div>
                         <span
                           className={`font-medium ${
                             t.status === 'approved' || t.status === 'resolved'
-                              ? 'text-[#1F5132]'
+                              ? 'text-[#244F38]'
                               : t.status === 'rejected'
-                                ? 'text-[#7A2F26]'
-                                : 'text-[#8C6D3F]'
+                                ? 'text-[#7F2D28]'
+                                : 'text-[#8F6424]'
                           }`}
                         >
                           {TICKET_STATUS_LABELS[t.status] ?? t.status}
                         </span>
                       </div>
-                      <p className="text-[#5A5550] leading-6">{t.message}</p>
+                      <p className="text-[#4E5249] leading-6">{t.message}</p>
                       {t.adminResponse && (
-                        <div className="bg-[#F7F5F2] border border-[#E4DFD7] p-3 text-[#1A1A1A] leading-6">
-                          <span className="font-semibold text-[#8C7A6B] ml-1.5">پاسخ فروشگاه:</span>
+                        <div className="bg-[#ECE6DB] border border-[#D7CEC0] p-3 text-[#1C211D] leading-6">
+                          <span className="font-semibold text-[#765836] ml-1.5">پاسخ فروشگاه:</span>
                           {t.adminResponse}
                         </div>
                       )}
-                      <div className="text-[#968E84] tabular-nums">
+                      <div className="text-[#827F74] tabular-nums">
                         {formatDateFa(t.createdAt)}
                         {t.orderNumber ? ` · سفارش ${t.orderNumber}` : ''}
                         {t.requestedSize ? ` · سایز جدید: ${t.requestedSize}` : ''}

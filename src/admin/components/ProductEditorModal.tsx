@@ -209,20 +209,20 @@ export function ProductEditorModal({
     <div className="fixed inset-0 z-[85] flex items-center justify-center p-3 sm:p-6 bg-black/50 backdrop-blur-[1px]">
       <form
         onSubmit={handleSave}
-        className="w-full max-w-5xl max-h-[92dvh] bg-white dark:bg-[#1A1917] text-[#1A1A1A] dark:text-[#F5F3EF] border border-[#E4DFD7] dark:border-[#33302B] flex flex-col overflow-hidden"
+        className="w-full max-w-5xl max-h-[92dvh] bg-white dark:bg-[#151A16] text-[#1C211D] dark:text-[#ECE6DB] border border-[#D7CEC0] dark:border-[#2B352D] flex flex-col overflow-hidden"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#EFECE6] dark:border-[#2E2B27]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E3DBCC] dark:border-[#242D26]">
           <h2 className="text-base sm:text-lg font-semibold">
             {isEdit ? `ویرایش محصول: ${product!.titleFa}` : 'افزودن محصول جدید'}
           </h2>
-          <button type="button" onClick={onClose} aria-label="بستن" className="p-1.5 text-[#78716A] hover:text-[#1A1A1A] dark:hover:text-white">
+          <button type="button" onClick={onClose} aria-label="بستن" className="p-1.5 text-[#69675E] hover:text-[#1C211D] dark:hover:text-white">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Sub-tabs */}
-        <div className="flex items-center gap-1 px-6 border-b border-[#EFECE6] dark:border-[#2E2B27] overflow-x-auto no-scrollbar bg-[#FAF9F7] dark:bg-[#141312]">
+        <div className="flex items-center gap-1 px-6 border-b border-[#E3DBCC] dark:border-[#242D26] overflow-x-auto no-scrollbar bg-[#FAF7F1] dark:bg-[#141312]">
           {[
             { id: 'basic' as const, label: 'اطلاعات پایه و قیمت' },
             { id: 'media' as const, label: `تصاویر (${images.length})` },
@@ -236,8 +236,8 @@ export function ProductEditorModal({
               onClick={() => setActiveTab(t.id)}
               className={`px-4 py-3 text-xs whitespace-nowrap border-b-2 transition-colors ${
                 activeTab === t.id
-                  ? 'border-[#1A1A1A] dark:border-white font-semibold text-[#1A1A1A] dark:text-white'
-                  : 'border-transparent text-[#78716A] hover:text-[#1A1A1A] dark:hover:text-white'
+                  ? 'border-[#1C211D] dark:border-white font-semibold text-[#1C211D] dark:text-white'
+                  : 'border-transparent text-[#69675E] hover:text-[#1C211D] dark:hover:text-white'
               }`}
             >
               {t.label}
@@ -255,7 +255,7 @@ export function ProductEditorModal({
                   required
                   value={titleFa}
                   onChange={(e) => setTitleFa(e.target.value)}
-                  className="w-full h-10 px-3 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631]"
+                  className="w-full h-10 px-3 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34]"
                 />
               </div>
               <div className="space-y-1.5">
@@ -263,7 +263,7 @@ export function ProductEditorModal({
                 <select
                   value={categoryId}
                   onChange={(e) => setCategoryId(Number(e.target.value))}
-                  className="w-full h-10 px-3 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631]"
+                  className="w-full h-10 px-3 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34]"
                 >
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -279,7 +279,7 @@ export function ProductEditorModal({
                   dir="ltr"
                   value={titleEn}
                   onChange={(e) => setTitleEn(e.target.value)}
-                  className="w-full h-10 px-3 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631]"
+                  className="w-full h-10 px-3 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34]"
                 />
               </div>
               <div className="space-y-1.5 sm:col-span-2">
@@ -290,7 +290,7 @@ export function ProductEditorModal({
                   value={slug}
                   onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-'))}
                   placeholder="sand-linen-shirt"
-                  className="w-full h-10 px-3 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631]"
+                  className="w-full h-10 px-3 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34]"
                 />
               </div>
               <div className="space-y-1.5">
@@ -302,7 +302,7 @@ export function ProductEditorModal({
                   min={1000}
                   value={price}
                   onChange={(e) => setPrice(Number(e.target.value))}
-                  className="w-full h-10 px-3 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631] tabular-nums"
+                  className="w-full h-10 px-3 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34] tabular-nums"
                 />
               </div>
               <div className="space-y-1.5">
@@ -312,7 +312,7 @@ export function ProductEditorModal({
                   dir="ltr"
                   value={compareAtPrice}
                   onChange={(e) => setCompareAtPrice(e.target.value)}
-                  className="w-full h-10 px-3 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631] tabular-nums"
+                  className="w-full h-10 px-3 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34] tabular-nums"
                 />
               </div>
               <div className="space-y-1.5">
@@ -322,7 +322,7 @@ export function ProductEditorModal({
                   dir="ltr"
                   value={costPrice}
                   onChange={(e) => setCostPrice(e.target.value)}
-                  className="w-full h-10 px-3 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631] tabular-nums"
+                  className="w-full h-10 px-3 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34] tabular-nums"
                 />
               </div>
               <div className="space-y-1.5 sm:col-span-3">
@@ -330,7 +330,7 @@ export function ProductEditorModal({
                 <input
                   value={subtitle}
                   onChange={(e) => setSubtitle(e.target.value)}
-                  className="w-full h-10 px-3 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631]"
+                  className="w-full h-10 px-3 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34]"
                 />
               </div>
               <div className="space-y-1.5 sm:col-span-3">
@@ -340,7 +340,7 @@ export function ProductEditorModal({
                   rows={3}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full p-3 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631]"
+                  className="w-full p-3 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34]"
                 />
               </div>
               <div className="space-y-1.5">
@@ -349,7 +349,7 @@ export function ProductEditorModal({
                   required
                   value={fabric}
                   onChange={(e) => setFabric(e.target.value)}
-                  className="w-full h-10 px-3 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631]"
+                  className="w-full h-10 px-3 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34]"
                 />
               </div>
               <div className="space-y-1.5">
@@ -358,7 +358,7 @@ export function ProductEditorModal({
                   required
                   value={fit}
                   onChange={(e) => setFit(e.target.value)}
-                  className="w-full h-10 px-3 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631]"
+                  className="w-full h-10 px-3 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34]"
                 />
               </div>
               <div className="space-y-1.5">
@@ -367,24 +367,24 @@ export function ProductEditorModal({
                   required
                   value={careInstructions}
                   onChange={(e) => setCareInstructions(e.target.value)}
-                  className="w-full h-10 px-3 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631]"
+                  className="w-full h-10 px-3 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34]"
                 />
               </div>
               <div className="sm:col-span-3 flex flex-wrap gap-5 pt-2">
                 <label className="inline-flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" checked={isNew} onChange={(e) => setIsNew(e.target.checked)} className="accent-[#1A1A1A]" />
+                  <input type="checkbox" checked={isNew} onChange={(e) => setIsNew(e.target.checked)} className="accent-[#1C211D]" />
                   <span>جدید (New)</span>
                 </label>
                 <label className="inline-flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" checked={isFeatured} onChange={(e) => setIsFeatured(e.target.checked)} className="accent-[#1A1A1A]" />
+                  <input type="checkbox" checked={isFeatured} onChange={(e) => setIsFeatured(e.target.checked)} className="accent-[#1C211D]" />
                   <span>ویژه صفحه اصلی</span>
                 </label>
                 <label className="inline-flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" checked={isBestSeller} onChange={(e) => setIsBestSeller(e.target.checked)} className="accent-[#1A1A1A]" />
+                  <input type="checkbox" checked={isBestSeller} onChange={(e) => setIsBestSeller(e.target.checked)} className="accent-[#1C211D]" />
                   <span>پرفروش</span>
                 </label>
-                <label className="inline-flex items-center gap-2 cursor-pointer text-[#8B3A3A]">
-                  <input type="checkbox" checked={isArchived} onChange={(e) => setIsArchived(e.target.checked)} className="accent-[#8B3A3A]" />
+                <label className="inline-flex items-center gap-2 cursor-pointer text-[#7F2D28]">
+                  <input type="checkbox" checked={isArchived} onChange={(e) => setIsArchived(e.target.checked)} className="accent-[#7F2D28]" />
                   <span>بایگانی (مخفی از فروشگاه)</span>
                 </label>
               </div>
@@ -393,7 +393,7 @@ export function ProductEditorModal({
 
           {activeTab === 'media' && (
             <div className="space-y-5">
-              <p className="text-[#5A5550] dark:text-[#B8B0A6]">
+              <p className="text-[#4E5249] dark:text-[#9E998E]">
                 تصاویر را با کشیدن و رها کردن (Drag & Drop) مرتب کنید. تصویر اول «تصویر اصلی» و تصویر دوم «تصویر Hover» در کارت محصول است.
               </p>
 
@@ -403,12 +403,12 @@ export function ProductEditorModal({
                   value={newImageUrl}
                   onChange={(e) => setNewImageUrl(e.target.value)}
                   placeholder="https://... یا /src/assets/images/..."
-                  className="flex-1 h-10 px-3 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631]"
+                  className="flex-1 h-10 px-3 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34]"
                 />
                 <button
                   type="button"
                   onClick={() => handleAddImage(newImageUrl)}
-                  className="px-4 h-10 bg-[#1A1A1A] text-white font-medium whitespace-nowrap"
+                  className="px-4 h-10 bg-[#1C211D] text-white font-medium whitespace-nowrap"
                 >
                   افزودن تصویر
                 </button>
@@ -422,21 +422,21 @@ export function ProductEditorModal({
                     onDragStart={() => setDragIndex(idx)}
                     onDragOver={(e) => e.preventDefault()}
                     onDrop={() => handleDropImage(idx)}
-                    className="relative group border border-[#E4DFD7] dark:border-[#33302B] bg-[#F7F5F2] dark:bg-[#23211E] cursor-move"
+                    className="relative group border border-[#D7CEC0] dark:border-[#2B352D] bg-[#ECE6DB] dark:bg-[#1A211B] cursor-move"
                   >
                     <div className="aspect-[3/4] overflow-hidden">
                       <img src={img} alt="" className="w-full h-full object-cover object-top" />
                     </div>
                     <div className="flex items-center justify-between px-2 py-1.5 text-[10px]">
                       <span className="inline-flex items-center gap-1 font-medium">
-                        <GripVertical className="w-3 h-3 text-[#8C7A6B]" />
+                        <GripVertical className="w-3 h-3 text-[#765836]" />
                         {idx === 0 ? 'اصلی' : idx === 1 ? 'Hover' : `#${idx + 1}`}
                       </span>
                       {images.length > 1 && (
                         <button
                           type="button"
                           onClick={() => setImages(images.filter((_, i) => i !== idx))}
-                          className="text-[#8B3A3A] hover:opacity-75"
+                          className="text-[#7F2D28] hover:opacity-75"
                         >
                           حذف
                         </button>
@@ -446,15 +446,15 @@ export function ProductEditorModal({
                 ))}
               </div>
 
-              <div className="space-y-2 pt-3 border-t border-[#EFECE6] dark:border-[#2E2B27]">
-                <div className="font-medium text-[#5A5550] dark:text-[#B8B0A6]">افزودن سریع از گالری لوک‌بوک فروشگاه:</div>
+              <div className="space-y-2 pt-3 border-t border-[#E3DBCC] dark:border-[#242D26]">
+                <div className="font-medium text-[#4E5249] dark:text-[#9E998E]">افزودن سریع از گالری لوک‌بوک فروشگاه:</div>
                 <div className="flex gap-2 overflow-x-auto pb-2">
                   {CURATED_LOOKBOOK_IMAGES.map((img) => (
                     <button
                       key={img}
                       type="button"
                       onClick={() => handleAddImage(img)}
-                      className="w-16 h-20 shrink-0 border border-[#DED8CE] overflow-hidden hover:border-[#1A1A1A]"
+                      className="w-16 h-20 shrink-0 border border-[#C5B9A7] overflow-hidden hover:border-[#1C211D]"
                     >
                       <img src={img} alt="" className="w-full h-full object-cover object-top" />
                     </button>
@@ -467,14 +467,14 @@ export function ProductEditorModal({
           {activeTab === 'variants' && (
             <div className="space-y-4">
               {/* Quick color row generator */}
-              <div className="bg-[#F7F5F2] dark:bg-[#23211E] border border-[#E4DFD7] dark:border-[#33302B] p-4 flex flex-wrap items-end gap-3">
+              <div className="bg-[#ECE6DB] dark:bg-[#1A211B] border border-[#D7CEC0] dark:border-[#2B352D] p-4 flex flex-wrap items-end gap-3">
                 <div className="space-y-1">
                   <label className="text-[11px] font-medium">افزودن رنگ جدید (سایزهای S تا XXL)</label>
                   <input
                     value={genColorName}
                     onChange={(e) => setGenColorName(e.target.value)}
                     placeholder="مثلاً: مشکی مات"
-                    className="h-9 px-3 bg-white dark:bg-[#1A1917] border border-[#DED8CE] dark:border-[#3A3631]"
+                    className="h-9 px-3 bg-white dark:bg-[#151A16] border border-[#C5B9A7] dark:border-[#313C34]"
                   />
                 </div>
                 <div className="space-y-1">
@@ -483,7 +483,7 @@ export function ProductEditorModal({
                     type="color"
                     value={genColorHex}
                     onChange={(e) => setGenColorHex(e.target.value)}
-                    className="h-9 w-12 p-0.5 bg-white border border-[#DED8CE]"
+                    className="h-9 w-12 p-0.5 bg-white border border-[#C5B9A7]"
                   />
                 </div>
                 <div className="space-y-1">
@@ -493,22 +493,22 @@ export function ProductEditorModal({
                     min={0}
                     value={genStock}
                     onChange={(e) => setGenStock(Number(e.target.value))}
-                    className="h-9 w-20 px-2 bg-white dark:bg-[#1A1917] border border-[#DED8CE] dark:border-[#3A3631] tabular-nums"
+                    className="h-9 w-20 px-2 bg-white dark:bg-[#151A16] border border-[#C5B9A7] dark:border-[#313C34] tabular-nums"
                   />
                 </div>
                 <button
                   type="button"
                   onClick={handleGenerateColorRow}
-                  className="inline-flex items-center gap-1.5 px-4 h-9 bg-[#1A1A1A] text-white font-medium"
+                  className="inline-flex items-center gap-1.5 px-4 h-9 bg-[#1C211D] text-white font-medium"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>ساخت ماتریس رنگ</span>
                 </button>
               </div>
 
-              <div className="overflow-x-auto border border-[#EFECE6] dark:border-[#2E2B27]">
+              <div className="overflow-x-auto border border-[#E3DBCC] dark:border-[#242D26]">
                 <table className="w-full text-right border-collapse min-w-[780px]">
-                  <thead className="bg-[#FAF9F7] dark:bg-[#23211E] border-b border-[#EFECE6] dark:border-[#2E2B27]">
+                  <thead className="bg-[#FAF7F1] dark:bg-[#1A211B] border-b border-[#E3DBCC] dark:border-[#242D26]">
                     <tr>
                       <th className="p-2.5">رنگ</th>
                       <th className="p-2.5">سایز</th>
@@ -519,7 +519,7 @@ export function ProductEditorModal({
                       <th className="p-2.5">حذف</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#EFECE6] dark:divide-[#2E2B27]">
+                  <tbody className="divide-y divide-[#E3DBCC] dark:divide-[#242D26]">
                     {variants.map((v, idx) => (
                       <tr key={v.id ?? `new-${idx}`}>
                         <td className="p-2">
@@ -531,7 +531,7 @@ export function ProductEditorModal({
                             <input
                               value={v.colorName}
                               onChange={(e) => updateVariant(idx, { colorName: e.target.value })}
-                              className="w-24 h-8 px-2 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631]"
+                              className="w-24 h-8 px-2 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34]"
                             />
                           </div>
                         </td>
@@ -540,7 +540,7 @@ export function ProductEditorModal({
                             dir="ltr"
                             value={v.size}
                             onChange={(e) => updateVariant(idx, { size: e.target.value })}
-                            className="h-8 px-1.5 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631]"
+                            className="h-8 px-1.5 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34]"
                           >
                             {ALL_SIZES.map((s) => (
                               <option key={s} value={s}>{s}</option>
@@ -552,7 +552,7 @@ export function ProductEditorModal({
                             dir="ltr"
                             value={v.sku}
                             onChange={(e) => updateVariant(idx, { sku: e.target.value })}
-                            className="w-32 h-8 px-2 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631] font-mono text-[11px]"
+                            className="w-32 h-8 px-2 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34] font-mono text-[11px]"
                           />
                         </td>
                         <td className="p-2">
@@ -561,7 +561,7 @@ export function ProductEditorModal({
                             value={v.barcode ?? ''}
                             onChange={(e) => updateVariant(idx, { barcode: e.target.value })}
                             placeholder="اختیاری"
-                            className="w-28 h-8 px-2 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631] font-mono text-[11px]"
+                            className="w-28 h-8 px-2 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34] font-mono text-[11px]"
                           />
                         </td>
                         <td className="p-2">
@@ -575,7 +575,7 @@ export function ProductEditorModal({
                               })
                             }
                             placeholder="قیمت پایه"
-                            className="w-28 h-8 px-2 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631] tabular-nums"
+                            className="w-28 h-8 px-2 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34] tabular-nums"
                           />
                         </td>
                         <td className="p-2">
@@ -587,8 +587,8 @@ export function ProductEditorModal({
                             onChange={(e) => updateVariant(idx, { stock: Math.max(0, Number(e.target.value)) })}
                             className={`w-18 h-8 px-2 border tabular-nums ${
                               v.stock <= 2
-                                ? 'border-[#8B3A3A] text-[#8B3A3A] bg-[#FFF9F8] dark:bg-[#2A1D1B]'
-                                : 'bg-white dark:bg-[#23211E] border-[#DED8CE] dark:border-[#3A3631]'
+                                ? 'border-[#7F2D28] text-[#7F2D28] bg-[#FFF9F8] dark:bg-[#2A1D1B]'
+                                : 'bg-white dark:bg-[#1A211B] border-[#C5B9A7] dark:border-[#313C34]'
                             }`}
                           />
                         </td>
@@ -597,7 +597,7 @@ export function ProductEditorModal({
                             type="button"
                             onClick={() => removeVariant(idx)}
                             aria-label="حذف تنوع"
-                            className="p-1 text-[#968E84] hover:text-[#8B3A3A]"
+                            className="p-1 text-[#827F74] hover:text-[#7F2D28]"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -612,10 +612,10 @@ export function ProductEditorModal({
 
           {activeTab === 'size' && (
             <div className="space-y-3">
-              <p className="text-[#5A5550] dark:text-[#B8B0A6]">اندازه‌ها بر حسب سانتی‌متر (سطح صاف لباس):</p>
-              <div className="overflow-x-auto border border-[#EFECE6] dark:border-[#2E2B27]">
+              <p className="text-[#4E5249] dark:text-[#9E998E]">اندازه‌ها بر حسب سانتی‌متر (سطح صاف لباس):</p>
+              <div className="overflow-x-auto border border-[#E3DBCC] dark:border-[#242D26]">
                 <table className="w-full text-right border-collapse min-w-[520px]">
-                  <thead className="bg-[#FAF9F7] dark:bg-[#23211E]">
+                  <thead className="bg-[#FAF7F1] dark:bg-[#1A211B]">
                     <tr>
                       <th className="p-2.5">سایز</th>
                       <th className="p-2.5">عرض سینه / کمر</th>
@@ -624,7 +624,7 @@ export function ProductEditorModal({
                       <th className="p-2.5">آستین / دم‌پا</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#EFECE6] dark:divide-[#2E2B27]">
+                  <tbody className="divide-y divide-[#E3DBCC] dark:divide-[#242D26]">
                     {sizeGuide.map((row, i) => (
                       <tr key={row.size}>
                         <td className="p-2 font-semibold" dir="ltr">{row.size}</td>
@@ -641,7 +641,7 @@ export function ProductEditorModal({
                                   ),
                                 )
                               }
-                              className="w-20 h-8 px-2 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631] tabular-nums"
+                              className="w-20 h-8 px-2 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34] tabular-nums"
                             />
                           </td>
                         ))}
@@ -661,7 +661,7 @@ export function ProductEditorModal({
                   value={tagsInput}
                   onChange={(e) => setTagsInput(e.target.value)}
                   placeholder="زمستانه, مینیمال, لینن, ترند"
-                  className="w-full h-10 px-3 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631]"
+                  className="w-full h-10 px-3 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34]"
                 />
               </div>
               <div className="space-y-1.5">
@@ -671,7 +671,7 @@ export function ProductEditorModal({
                   value={relatedInput}
                   onChange={(e) => setRelatedInput(e.target.value)}
                   placeholder="pleated-sand-trousers, heavyweight-ivory-tee"
-                  className="w-full h-10 px-3 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631]"
+                  className="w-full h-10 px-3 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34]"
                 />
               </div>
               <div className="space-y-1.5">
@@ -680,7 +680,7 @@ export function ProductEditorModal({
                   value={seoTitle}
                   onChange={(e) => setSeoTitle(e.target.value)}
                   placeholder="[نام محصول] | خرید ... مردانه سند مینیمالز"
-                  className="w-full h-10 px-3 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631]"
+                  className="w-full h-10 px-3 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34]"
                 />
               </div>
               <div className="space-y-1.5">
@@ -689,7 +689,7 @@ export function ProductEditorModal({
                   rows={3}
                   value={seoDescription}
                   onChange={(e) => setSeoDescription(e.target.value)}
-                  className="w-full p-3 bg-white dark:bg-[#23211E] border border-[#DED8CE] dark:border-[#3A3631]"
+                  className="w-full p-3 bg-white dark:bg-[#1A211B] border border-[#C5B9A7] dark:border-[#313C34]"
                 />
               </div>
             </div>
@@ -697,18 +697,18 @@ export function ProductEditorModal({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-2.5 px-6 py-4 border-t border-[#EFECE6] dark:border-[#2E2B27] bg-[#FAF9F7] dark:bg-[#141312]">
+        <div className="flex items-center justify-end gap-2.5 px-6 py-4 border-t border-[#E3DBCC] dark:border-[#242D26] bg-[#FAF7F1] dark:bg-[#141312]">
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 min-h-[40px] border border-[#DED8CE] dark:border-[#3A3631] text-xs"
+            className="px-5 py-2.5 min-h-[40px] border border-[#C5B9A7] dark:border-[#313C34] text-xs"
           >
             انصراف
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="px-7 py-2.5 min-h-[40px] bg-[#1A1A1A] dark:bg-white text-white dark:text-[#1A1A1A] text-xs font-medium disabled:opacity-60"
+            className="px-7 py-2.5 min-h-[40px] bg-[#1C211D] dark:bg-white text-white dark:text-[#1C211D] text-xs font-medium disabled:opacity-60"
           >
             {saving ? 'در حال ذخیره...' : isEdit ? 'ذخیره تغییرات محصول' : 'انتشار محصول'}
           </button>

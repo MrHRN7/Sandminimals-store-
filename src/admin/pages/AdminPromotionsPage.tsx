@@ -213,15 +213,15 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4DFD7] dark:border-[#2C2925] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D7CEC0] dark:border-[#222A24] pb-3">
         <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={() => setTab('coupons')}
             className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium ${
               tab === 'coupons'
-                ? 'bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A]'
-                : 'text-[#5A5550] dark:text-[#B8B0A6]'
+                ? 'bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D]'
+                : 'text-[#4E5249] dark:text-[#9E998E]'
             }`}
           >
             <Tag className="w-3.5 h-3.5" />
@@ -232,8 +232,8 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
             onClick={() => setTab('banners')}
             className={`px-4 py-2 text-xs font-medium ${
               tab === 'banners'
-                ? 'bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A]'
-                : 'text-[#5A5550] dark:text-[#B8B0A6]'
+                ? 'bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D]'
+                : 'text-[#4E5249] dark:text-[#9E998E]'
             }`}
           >
             بنرها و هایلایت‌های صفحه اصلی
@@ -244,7 +244,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
           <button
             type="button"
             onClick={openNewCoupon}
-            className="inline-flex items-center gap-1.5 h-9 px-4 bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A] text-xs font-medium"
+            className="inline-flex items-center gap-1.5 h-9 px-4 bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D] text-xs font-medium"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>کد تخفیف جدید</span>
@@ -253,16 +253,16 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
       </div>
 
       {tab === 'coupons' && (
-        <div className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] overflow-hidden">
+        <div className="bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] overflow-hidden">
           {loadingCoupons ? (
-            <div className="p-12 text-center text-xs text-[#78716A]">در حال بارگذاری...</div>
+            <div className="p-12 text-center text-xs text-[#69675E]">در حال بارگذاری...</div>
           ) : coupons.length === 0 ? (
-            <div className="p-12 text-center text-xs text-[#78716A]">کد تخفیفی ثبت نشده است.</div>
+            <div className="p-12 text-center text-xs text-[#69675E]">کد تخفیفی ثبت نشده است.</div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-right min-w-[720px]">
                 <thead>
-                  <tr className="border-b border-[#EFECE6] dark:border-[#2C2925] bg-[#FAF8F5] dark:bg-[#23211E] text-[#78716A]">
+                  <tr className="border-b border-[#E3DBCC] dark:border-[#222A24] bg-[#F6F3ED] dark:bg-[#1A211B] text-[#69675E]">
                     <th className="py-3 px-4 font-medium">کد</th>
                     <th className="py-3 px-4 font-medium">مقدار تخفیف</th>
                     <th className="py-3 px-4 font-medium">حداقل سبد / سقف</th>
@@ -272,7 +272,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                     {canWrite && <th className="py-3 px-4 font-medium text-left">عملیات</th>}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F4F1EC] dark:divide-[#262420]">
+                <tbody className="divide-y divide-[#ECE6DB] dark:divide-[#1B221D]">
                   {coupons.map((c) => (
                     <tr key={c.id}>
                       <td className="py-3 px-4">
@@ -280,7 +280,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                           {c.code}
                         </div>
                         {c.categorySlug && (
-                          <div className="text-[10px] text-[#8C7A6B]">دسته: {c.categorySlug}</div>
+                          <div className="text-[10px] text-[#765836]">دسته: {c.categorySlug}</div>
                         )}
                       </td>
                       <td className="py-3 px-4 tabular-nums font-medium">
@@ -288,7 +288,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                           ? `${c.discountValue}%`
                           : formatPrice(c.discountValue)}
                       </td>
-                      <td className="py-3 px-4 tabular-nums text-[#5A5550] dark:text-[#B8B0A6]">
+                      <td className="py-3 px-4 tabular-nums text-[#4E5249] dark:text-[#9E998E]">
                         <div>حداقل: {formatPrice(c.minOrderAmount)}</div>
                         {c.maxDiscountAmount && (
                           <div className="text-[10px]">سقف: {formatPrice(c.maxDiscountAmount)}</div>
@@ -297,15 +297,15 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                       <td className="py-3 px-4 tabular-nums">
                         {c.usedCount} / {c.usageLimit ?? '∞'}
                       </td>
-                      <td className="py-3 px-4 tabular-nums text-[#78716A]">
+                      <td className="py-3 px-4 tabular-nums text-[#69675E]">
                         {c.expiresAt ? formatDateFa(c.expiresAt) : 'بدون انقضا'}
                       </td>
                       <td className="py-3 px-4">
                         <span
                           className={
                             c.isActive
-                              ? 'text-[#1F5132] dark:text-[#74C69D] font-medium'
-                              : 'text-[#8B3A3A] dark:text-[#E07A5F]'
+                              ? 'text-[#244F38] dark:text-[#8BC6A5] font-medium'
+                              : 'text-[#7F2D28] dark:text-[#E08B7C]'
                           }
                         >
                           {c.isActive ? 'فعال' : 'غیرفعال'}
@@ -317,7 +317,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                             <button
                               type="button"
                               onClick={() => openEditCoupon(c)}
-                              className="p-2 border border-[#DED8CE] dark:border-[#3B3732] hover:border-[#1A1A1A] dark:hover:border-white"
+                              className="p-2 border border-[#C5B9A7] dark:border-[#2F3A31] hover:border-[#1C211D] dark:hover:border-white"
                               aria-label="ویرایش کد"
                             >
                               <Pencil className="w-3.5 h-3.5" />
@@ -325,7 +325,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                             <button
                               type="button"
                               onClick={() => setDeleteTarget(c)}
-                              className="p-2 border border-[#DED8CE] dark:border-[#3B3732] text-[#7A2F26] dark:text-[#E07A5F] hover:border-[#7A2F26]"
+                              className="p-2 border border-[#C5B9A7] dark:border-[#2F3A31] text-[#7F2D28] dark:text-[#E08B7C] hover:border-[#7F2D28]"
                               aria-label="حذف کد"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -344,7 +344,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
 
       {tab === 'banners' && (
         <div className="space-y-6">
-          <div className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] p-5 space-y-4">
+          <div className="bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-semibold">بنرهای کمپین صفحه اصلی</h3>
               {canWrite && (
@@ -365,7 +365,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                       },
                     ])
                   }
-                  className="inline-flex items-center gap-1 px-3 py-1.5 border border-[#DED8CE] text-xs"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 border border-[#C5B9A7] text-xs"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>افزودن بنر</span>
@@ -376,7 +376,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
               {banners.map((b, idx) => (
                 <div
                   key={b.id}
-                  className="grid grid-cols-1 md:grid-cols-6 gap-2.5 p-3.5 bg-[#F7F5F2] dark:bg-[#262420] border border-[#E4DFD7] dark:border-[#33302B] text-xs"
+                  className="grid grid-cols-1 md:grid-cols-6 gap-2.5 p-3.5 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#D7CEC0] dark:border-[#2B352D] text-xs"
                 >
                   <input
                     value={b.title}
@@ -386,7 +386,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                       )
                     }
                     placeholder="تیتر بنر"
-                    className="md:col-span-2 h-9 px-2.5 bg-white dark:bg-[#1C1B19] border border-[#DED8CE] dark:border-[#3B3732]"
+                    className="md:col-span-2 h-9 px-2.5 bg-white dark:bg-[#141915] border border-[#C5B9A7] dark:border-[#2F3A31]"
                   />
                   <input
                     value={b.subtitle}
@@ -396,7 +396,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                       )
                     }
                     placeholder="زیرتیتر"
-                    className="md:col-span-2 h-9 px-2.5 bg-white dark:bg-[#1C1B19] border border-[#DED8CE] dark:border-[#3B3732]"
+                    className="md:col-span-2 h-9 px-2.5 bg-white dark:bg-[#141915] border border-[#C5B9A7] dark:border-[#2F3A31]"
                   />
                   <input
                     value={b.targetCategory}
@@ -409,7 +409,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                     }
                     placeholder="slug دسته"
                     dir="ltr"
-                    className="h-9 px-2.5 bg-white dark:bg-[#1C1B19] border border-[#DED8CE] dark:border-[#3B3732]"
+                    className="h-9 px-2.5 bg-white dark:bg-[#141915] border border-[#C5B9A7] dark:border-[#2F3A31]"
                   />
                   <div className="flex items-center justify-between gap-2">
                     <label className="flex items-center gap-1.5">
@@ -423,7 +423,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                             ),
                           )
                         }
-                        className="accent-[#1A1A1A]"
+                        className="accent-[#1C211D]"
                       />
                       <span>فعال</span>
                     </label>
@@ -431,7 +431,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                       <button
                         type="button"
                         onClick={() => setBanners((prev) => prev.filter((_, i) => i !== idx))}
-                        className="p-1.5 text-[#7A2F26] dark:text-[#E07A5F]"
+                        className="p-1.5 text-[#7F2D28] dark:text-[#E08B7C]"
                         aria-label="حذف بنر"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -447,7 +447,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                       )
                     }
                     aria-label="شروع نمایش"
-                    className="md:col-span-2 h-9 px-2.5 bg-white dark:bg-[#1C1B19] border border-[#DED8CE] dark:border-[#3B3732]"
+                    className="md:col-span-2 h-9 px-2.5 bg-white dark:bg-[#141915] border border-[#C5B9A7] dark:border-[#2F3A31]"
                   />
                   <input
                     type="date"
@@ -458,7 +458,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                       )
                     }
                     aria-label="پایان نمایش"
-                    className="md:col-span-2 h-9 px-2.5 bg-white dark:bg-[#1C1B19] border border-[#DED8CE] dark:border-[#3B3732]"
+                    className="md:col-span-2 h-9 px-2.5 bg-white dark:bg-[#141915] border border-[#C5B9A7] dark:border-[#2F3A31]"
                   />
                   <input
                     value={b.ctaLabel}
@@ -468,14 +468,14 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                       )
                     }
                     placeholder="متن دکمه"
-                    className="md:col-span-2 h-9 px-2.5 bg-white dark:bg-[#1C1B19] border border-[#DED8CE] dark:border-[#3B3732]"
+                    className="md:col-span-2 h-9 px-2.5 bg-white dark:bg-[#141915] border border-[#C5B9A7] dark:border-[#2F3A31]"
                   />
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] p-5 space-y-4">
+          <div className="bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-semibold">هایلایت‌های دایره‌ای (سبک اینستاگرام)</h3>
               {canWrite && (
@@ -487,7 +487,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                       { id: `h-${Date.now()}`, label: 'جدید', category: 'all', isActive: true },
                     ])
                   }
-                  className="inline-flex items-center gap-1 px-3 py-1.5 border border-[#DED8CE] text-xs"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 border border-[#C5B9A7] text-xs"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>افزودن</span>
@@ -498,7 +498,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
               {highlights.map((h, idx) => (
                 <div
                   key={h.id}
-                  className="p-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#E4DFD7] dark:border-[#33302B] flex items-center gap-2"
+                  className="p-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#D7CEC0] dark:border-[#2B352D] flex items-center gap-2"
                 >
                   <input
                     value={h.label}
@@ -507,7 +507,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                         prev.map((x, i) => (i === idx ? { ...x, label: e.target.value } : x)),
                       )
                     }
-                    className="w-24 h-8 px-2 bg-white dark:bg-[#1C1B19] border border-[#DED8CE] dark:border-[#3B3732]"
+                    className="w-24 h-8 px-2 bg-white dark:bg-[#141915] border border-[#C5B9A7] dark:border-[#2F3A31]"
                   />
                   <input
                     value={h.category}
@@ -517,7 +517,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                       )
                     }
                     dir="ltr"
-                    className="flex-1 min-w-0 h-8 px-2 bg-white dark:bg-[#1C1B19] border border-[#DED8CE] dark:border-[#3B3732]"
+                    className="flex-1 min-w-0 h-8 px-2 bg-white dark:bg-[#141915] border border-[#C5B9A7] dark:border-[#2F3A31]"
                   />
                   <input
                     type="checkbox"
@@ -527,14 +527,14 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                         prev.map((x, i) => (i === idx ? { ...x, isActive: e.target.checked } : x)),
                       )
                     }
-                    className="accent-[#1A1A1A]"
+                    className="accent-[#1C211D]"
                     aria-label="فعال"
                   />
                   {canWrite && (
                     <button
                       type="button"
                       onClick={() => setHighlights((prev) => prev.filter((_, i) => i !== idx))}
-                      className="text-[#7A2F26] dark:text-[#E07A5F]"
+                      className="text-[#7F2D28] dark:text-[#E08B7C]"
                       aria-label="حذف"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -550,7 +550,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
               type="button"
               disabled={savingBanners}
               onClick={() => void handleSaveBanners()}
-              className="inline-flex items-center gap-2 px-6 h-11 bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A] text-xs font-medium disabled:opacity-60"
+              className="inline-flex items-center gap-2 px-6 h-11 bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D] text-xs font-medium disabled:opacity-60"
             >
               <Save className="w-4 h-4" />
               <span>{savingBanners ? 'در حال ذخیره...' : 'ذخیره بنرها و هایلایت‌ها'}</span>
@@ -565,7 +565,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
           <div className="absolute inset-0 bg-black/50" onClick={() => setModalOpen(false)} />
           <form
             onSubmit={handleSaveCoupon}
-            className="relative w-full max-w-lg bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#33302B] p-6 space-y-4 z-10 text-xs"
+            className="relative w-full max-w-lg bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#2B352D] p-6 space-y-4 z-10 text-xs"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-semibold">
@@ -584,14 +584,14 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                   setForm({ ...form, code: e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '') })
                 }
                 dir="ltr"
-                className="h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732] font-mono"
+                className="h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31] font-mono"
               />
               <select
                 value={form.discountType}
                 onChange={(e) =>
                   setForm({ ...form, discountType: e.target.value as 'percent' | 'fixed' })
                 }
-                className="h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732]"
+                className="h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31]"
               >
                 <option value="percent">درصدی (%)</option>
                 <option value="fixed">مبلغ ثابت (تومان)</option>
@@ -604,7 +604,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                 placeholder="مقدار تخفیف"
                 value={form.discountValue}
                 onChange={(e) => setForm({ ...form, discountValue: e.target.value })}
-                className="h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732] tabular-nums"
+                className="h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31] tabular-nums"
               />
               <input
                 type="number"
@@ -612,7 +612,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                 placeholder="حداقل مبلغ سبد (تومان)"
                 value={form.minOrderAmount}
                 onChange={(e) => setForm({ ...form, minOrderAmount: e.target.value })}
-                className="h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732] tabular-nums"
+                className="h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31] tabular-nums"
               />
               <input
                 type="number"
@@ -620,7 +620,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                 placeholder="سقف تخفیف (اختیاری)"
                 value={form.maxDiscountAmount}
                 onChange={(e) => setForm({ ...form, maxDiscountAmount: e.target.value })}
-                className="h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732] tabular-nums"
+                className="h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31] tabular-nums"
               />
               <input
                 type="number"
@@ -628,7 +628,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                 placeholder="سقف استفاده کل (اختیاری)"
                 value={form.usageLimit}
                 onChange={(e) => setForm({ ...form, usageLimit: e.target.value })}
-                className="h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732] tabular-nums"
+                className="h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31] tabular-nums"
               />
               <input
                 type="number"
@@ -636,7 +636,7 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                 placeholder="محدودیت هر کاربر (اختیاری)"
                 value={form.perUserLimit}
                 onChange={(e) => setForm({ ...form, perUserLimit: e.target.value })}
-                className="h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732] tabular-nums"
+                className="h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31] tabular-nums"
               />
               <input
                 type="text"
@@ -644,20 +644,20 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
                 value={form.categorySlug}
                 onChange={(e) => setForm({ ...form, categorySlug: e.target.value })}
                 dir="ltr"
-                className="h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732]"
+                className="h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31]"
               />
               <input
                 type="date"
                 value={form.expiresAt}
                 onChange={(e) => setForm({ ...form, expiresAt: e.target.value })}
-                className="h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732]"
+                className="h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31]"
               />
               <label className="flex items-center gap-2 px-1">
                 <input
                   type="checkbox"
                   checked={form.isActive}
                   onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
-                  className="accent-[#1A1A1A]"
+                  className="accent-[#1C211D]"
                 />
                 <span>کد تخفیف فعال باشد</span>
               </label>
@@ -666,20 +666,20 @@ export function AdminPromotionsPage({ permissions, showToast }: AdminPromotionsP
               placeholder="توضیحات کمپین (اختیاری)"
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
-              className="w-full h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732]"
+              className="w-full h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31]"
             />
             <div className="flex justify-end gap-2 pt-1">
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="px-4 h-10 border border-[#DED8CE] dark:border-[#3B3732]"
+                className="px-4 h-10 border border-[#C5B9A7] dark:border-[#2F3A31]"
               >
                 انصراف
               </button>
               <button
                 type="submit"
                 disabled={savingCoupon}
-                className="px-5 h-10 bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A] font-medium disabled:opacity-60"
+                className="px-5 h-10 bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D] font-medium disabled:opacity-60"
               >
                 {savingCoupon ? 'در حال ذخیره...' : 'ذخیره کد'}
               </button>

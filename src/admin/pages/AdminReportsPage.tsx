@@ -118,7 +118,7 @@ export function AdminReportsPage({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4DFD7] dark:border-[#2C2925] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D7CEC0] dark:border-[#222A24] pb-3">
         <div className="flex items-center gap-1">
           {canReports && (
             <button
@@ -126,8 +126,8 @@ export function AdminReportsPage({
               onClick={() => setTab('reports')}
               className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium ${
                 tab === 'reports'
-                  ? 'bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A]'
-                  : 'text-[#5A5550] dark:text-[#B8B0A6]'
+                  ? 'bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D]'
+                  : 'text-[#4E5249] dark:text-[#9E998E]'
               }`}
             >
               <BarChart3 className="w-3.5 h-3.5" />
@@ -140,8 +140,8 @@ export function AdminReportsPage({
               onClick={() => setTab('audit')}
               className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium ${
                 tab === 'audit'
-                  ? 'bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A]'
-                  : 'text-[#5A5550] dark:text-[#B8B0A6]'
+                  ? 'bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D]'
+                  : 'text-[#4E5249] dark:text-[#9E998E]'
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -153,7 +153,7 @@ export function AdminReportsPage({
           <button
             type="button"
             onClick={exportProductReport}
-            className="inline-flex items-center gap-1.5 h-9 px-3 bg-white dark:bg-[#1C1B19] border border-[#DED8CE] dark:border-[#3B3732] text-xs"
+            className="inline-flex items-center gap-1.5 h-9 px-3 bg-white dark:bg-[#141915] border border-[#C5B9A7] dark:border-[#2F3A31] text-xs"
           >
             <Download className="w-3.5 h-3.5" />
             <span>خروجی Excel سود و فروش</span>
@@ -164,40 +164,40 @@ export function AdminReportsPage({
       {/* REPORTS */}
       {tab === 'reports' && (
         loading && !report ? (
-          <div className="p-12 text-center text-xs text-[#78716A]">در حال محاسبه گزارش...</div>
+          <div className="p-12 text-center text-xs text-[#69675E]">در حال محاسبه گزارش...</div>
         ) : report ? (
           <div className="space-y-5">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-              <div className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] p-4 space-y-1">
-                <div className="text-xs text-[#8C7A6B]">فروش ناخالص</div>
+              <div className="bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] p-4 space-y-1">
+                <div className="text-xs text-[#765836]">فروش ناخالص</div>
                 <div className="text-base font-semibold tabular-nums">
                   {formatPrice(report.summary.grossSales)}
                 </div>
               </div>
-              <div className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] p-4 space-y-1">
-                <div className="text-xs text-[#8C7A6B]">تخفیف‌های مصرف‌شده</div>
-                <div className="text-base font-semibold tabular-nums text-[#8B3A3A]">
+              <div className="bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] p-4 space-y-1">
+                <div className="text-xs text-[#765836]">تخفیف‌های مصرف‌شده</div>
+                <div className="text-base font-semibold tabular-nums text-[#7F2D28]">
                   {formatPrice(report.summary.totalDiscounts)}
                 </div>
               </div>
-              <div className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] p-4 space-y-1">
-                <div className="text-xs text-[#8C7A6B]">درآمد خالص</div>
+              <div className="bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] p-4 space-y-1">
+                <div className="text-xs text-[#765836]">درآمد خالص</div>
                 <div className="text-base font-semibold tabular-nums">
                   {formatPrice(report.summary.netRevenue)}
                 </div>
               </div>
-              <div className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] p-4 space-y-1">
-                <div className="text-xs text-[#8C7A6B]">سود تخمینی</div>
-                <div className="text-base font-semibold tabular-nums text-[#1F5132] dark:text-[#74C69D]">
+              <div className="bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] p-4 space-y-1">
+                <div className="text-xs text-[#765836]">سود تخمینی</div>
+                <div className="text-base font-semibold tabular-nums text-[#244F38] dark:text-[#8BC6A5]">
                   {formatPrice(report.summary.estimatedProfit)}
                 </div>
               </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <div className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] p-5 space-y-3 text-xs">
+              <div className="bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] p-5 space-y-3 text-xs">
                 <h3 className="text-sm font-semibold">خلاصه بر اساس روش پرداخت</h3>
-                <div className="divide-y divide-[#F4F1EC] dark:divide-[#262420]">
+                <div className="divide-y divide-[#ECE6DB] dark:divide-[#1B221D]">
                   {Object.entries(report.byPaymentMethod).map(([k, v]) => (
                     <div key={k} className="py-2.5 flex items-center justify-between">
                       <span>
@@ -210,9 +210,9 @@ export function AdminReportsPage({
                 </div>
               </div>
 
-              <div className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] p-5 space-y-3 text-xs">
+              <div className="bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] p-5 space-y-3 text-xs">
                 <h3 className="text-sm font-semibold">خلاصه بر اساس وضعیت پرداخت</h3>
-                <div className="divide-y divide-[#F4F1EC] dark:divide-[#262420]">
+                <div className="divide-y divide-[#ECE6DB] dark:divide-[#1B221D]">
                   {Object.entries(report.byPaymentStatus).map(([k, v]) => (
                     <div key={k} className="py-2.5 flex items-center justify-between">
                       <span>
@@ -223,21 +223,21 @@ export function AdminReportsPage({
                     </div>
                   ))}
                 </div>
-                <div className="pt-2 border-t border-[#EFECE6] dark:border-[#2C2925] text-[11px] text-[#8C7A6B]">
+                <div className="pt-2 border-t border-[#E3DBCC] dark:border-[#222A24] text-[11px] text-[#765836]">
                   سفارش‌های لغوشده: <span className="tabular-nums">{report.summary.cancelledCount}</span>{' '}
                   · مرجوعی: <span className="tabular-nums">{report.summary.returnedCount}</span>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-[#EFECE6] dark:border-[#2C2925]">
+            <div className="bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-[#E3DBCC] dark:border-[#222A24]">
                 <h3 className="text-sm font-semibold">فروش و سود به تفکیک محصول</h3>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-right min-w-[620px]">
                   <thead>
-                    <tr className="bg-[#FAF8F5] dark:bg-[#23211E] border-b border-[#EFECE6] dark:border-[#2C2925] text-[#78716A]">
+                    <tr className="bg-[#F6F3ED] dark:bg-[#1A211B] border-b border-[#E3DBCC] dark:border-[#222A24] text-[#69675E]">
                       <th className="py-3 px-4 font-medium">محصول</th>
                       <th className="py-3 px-4 font-medium">تعداد فروش</th>
                       <th className="py-3 px-4 font-medium">درآمد</th>
@@ -245,23 +245,23 @@ export function AdminReportsPage({
                       <th className="py-3 px-4 font-medium">سود تخمینی</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#F4F1EC] dark:divide-[#262420]">
+                  <tbody className="divide-y divide-[#ECE6DB] dark:divide-[#1B221D]">
                     {report.byProduct.map((p) => (
                       <tr key={p.productId}>
                         <td className="py-3 px-4 font-medium">{p.title}</td>
                         <td className="py-3 px-4 tabular-nums">{p.units}</td>
                         <td className="py-3 px-4 tabular-nums">{formatPrice(p.revenue)}</td>
-                        <td className="py-3 px-4 tabular-nums text-[#78716A]">
+                        <td className="py-3 px-4 tabular-nums text-[#69675E]">
                           {formatPrice(p.estCost)}
                         </td>
-                        <td className="py-3 px-4 tabular-nums font-semibold text-[#1F5132] dark:text-[#74C69D]">
+                        <td className="py-3 px-4 tabular-nums font-semibold text-[#244F38] dark:text-[#8BC6A5]">
                           {formatPrice(p.estProfit)}
                         </td>
                       </tr>
                     ))}
                     {report.byProduct.length === 0 && (
                       <tr>
-                        <td colSpan={5} className="py-10 text-center text-[#78716A]">
+                        <td colSpan={5} className="py-10 text-center text-[#69675E]">
                           هنوز فروش فعالی ثبت نشده است.
                         </td>
                       </tr>
@@ -272,14 +272,14 @@ export function AdminReportsPage({
             </div>
 
             {report.cancelledOrders.length > 0 && (
-              <div className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] overflow-hidden">
-                <div className="px-5 py-3.5 border-b border-[#EFECE6] dark:border-[#2C2925]">
+              <div className="bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] overflow-hidden">
+                <div className="px-5 py-3.5 border-b border-[#E3DBCC] dark:border-[#222A24]">
                   <h3 className="text-sm font-semibold">سفارش‌های لغوشده و مرجوعی</h3>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs text-right min-w-[540px]">
                     <thead>
-                      <tr className="bg-[#FAF8F5] dark:bg-[#23211E] border-b border-[#EFECE6] dark:border-[#2C2925] text-[#78716A]">
+                      <tr className="bg-[#F6F3ED] dark:bg-[#1A211B] border-b border-[#E3DBCC] dark:border-[#222A24] text-[#69675E]">
                         <th className="py-3 px-4 font-medium">شماره سفارش</th>
                         <th className="py-3 px-4 font-medium">مشتری</th>
                         <th className="py-3 px-4 font-medium">وضعیت</th>
@@ -287,18 +287,18 @@ export function AdminReportsPage({
                         <th className="py-3 px-4 font-medium">تاریخ</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#F4F1EC] dark:divide-[#262420]">
+                    <tbody className="divide-y divide-[#ECE6DB] dark:divide-[#1B221D]">
                       {report.cancelledOrders.map((o) => (
                         <tr key={o.orderNumber}>
                           <td className="py-3 px-4 tabular-nums font-medium" dir="ltr">
                             {o.orderNumber}
                           </td>
                           <td className="py-3 px-4">{o.customerName}</td>
-                          <td className="py-3 px-4 text-[#8B3A3A]">
+                          <td className="py-3 px-4 text-[#7F2D28]">
                             {ADMIN_ORDER_STATUS_LABELS[o.status]?.label ?? o.status}
                           </td>
                           <td className="py-3 px-4 tabular-nums">{formatPrice(o.totalAmount)}</td>
-                          <td className="py-3 px-4 tabular-nums text-[#78716A]">
+                          <td className="py-3 px-4 tabular-nums text-[#69675E]">
                             {formatDateFa(o.createdAt)}
                           </td>
                         </tr>
@@ -315,11 +315,11 @@ export function AdminReportsPage({
       {/* AUDIT LOG */}
       {tab === 'audit' && (
         <div className="space-y-4">
-          <div className="flex flex-wrap gap-2.5 bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] p-3 text-xs">
+          <div className="flex flex-wrap gap-2.5 bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] p-3 text-xs">
             <select
               value={entityFilter}
               onChange={(e) => setEntityFilter(e.target.value)}
-              className="h-9 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#E4DFD7] dark:border-[#33302B]"
+              className="h-9 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#D7CEC0] dark:border-[#2B352D]"
             >
               <option value="all">همه موجودیت‌ها</option>
               <option value="order">سفارش‌ها</option>
@@ -337,39 +337,39 @@ export function AdminReportsPage({
               onChange={(e) => setActorFilter(e.target.value)}
               placeholder="فیلتر ایمیل ادمین..."
               dir="ltr"
-              className="h-9 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#E4DFD7] dark:border-[#33302B]"
+              className="h-9 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#D7CEC0] dark:border-[#2B352D]"
             />
           </div>
 
-          <div className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] overflow-hidden">
+          <div className="bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] overflow-hidden">
             {loading ? (
-              <div className="p-12 text-center text-xs text-[#78716A]">در حال بارگذاری لاگ...</div>
+              <div className="p-12 text-center text-xs text-[#69675E]">در حال بارگذاری لاگ...</div>
             ) : logs.length === 0 ? (
-              <div className="p-12 text-center text-xs text-[#78716A]">
+              <div className="p-12 text-center text-xs text-[#69675E]">
                 هنوز رویداد مدیریتی ثبت نشده است.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-right min-w-[760px]">
                   <thead>
-                    <tr className="border-b border-[#EFECE6] dark:border-[#2C2925] bg-[#FAF8F5] dark:bg-[#23211E] text-[#78716A]">
+                    <tr className="border-b border-[#E3DBCC] dark:border-[#222A24] bg-[#F6F3ED] dark:bg-[#1A211B] text-[#69675E]">
                       <th className="py-3 px-3 font-medium">زمان</th>
                       <th className="py-3 px-3 font-medium">کاربر / نقش</th>
                       <th className="py-3 px-3 font-medium">عملیات</th>
                       <th className="py-3 px-3 font-medium">شرح</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#F4F1EC] dark:divide-[#262420]">
+                  <tbody className="divide-y divide-[#ECE6DB] dark:divide-[#1B221D]">
                     {logs.map((l) => (
                       <tr key={l.id}>
-                        <td className="py-3 px-3 tabular-nums text-[#78716A] whitespace-nowrap">
+                        <td className="py-3 px-3 tabular-nums text-[#69675E] whitespace-nowrap">
                           {formatDateFa(l.createdAt)}
                         </td>
                         <td className="py-3 px-3">
                           <div dir="ltr" className="text-right font-medium">
                             {l.actorEmail}
                           </div>
-                          <div className="text-[10px] text-[#8C7A6B]">
+                          <div className="text-[10px] text-[#765836]">
                             {ROLE_LABELS_FA[l.actorRole] ?? l.actorRole}
                           </div>
                         </td>

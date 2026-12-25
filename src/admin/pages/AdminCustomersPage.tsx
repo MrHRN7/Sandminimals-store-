@@ -145,37 +145,37 @@ export function AdminCustomersPage({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2.5 bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] p-3">
         <div className="relative flex-1 min-w-[220px]">
-          <Search className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-[#8C7A6B]" />
+          <Search className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-[#765836]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="جستجو بر اساس نام، موبایل، ایمیل یا شماره سفارش..."
-            className="w-full h-9 pr-9 pl-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#E4DFD7] dark:border-[#33302B] text-xs"
+            className="w-full h-9 pr-9 pl-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#D7CEC0] dark:border-[#2B352D] text-xs"
           />
         </div>
         <button
           type="button"
           onClick={handleExport}
-          className="inline-flex items-center gap-1.5 h-9 px-3 border border-[#DED8CE] dark:border-[#3B3732] text-xs"
+          className="inline-flex items-center gap-1.5 h-9 px-3 border border-[#C5B9A7] dark:border-[#2F3A31] text-xs"
         >
           <Download className="w-3.5 h-3.5" />
           <span>خروجی Excel</span>
         </button>
       </div>
 
-      <div className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] overflow-hidden">
+      <div className="bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] overflow-hidden">
         {loading ? (
-          <div className="p-12 text-center text-xs text-[#78716A]">در حال بارگذاری مشتریان...</div>
+          <div className="p-12 text-center text-xs text-[#69675E]">در حال بارگذاری مشتریان...</div>
         ) : customers.length === 0 ? (
-          <div className="p-12 text-center text-xs text-[#78716A]">کاربری یافت نشد.</div>
+          <div className="p-12 text-center text-xs text-[#69675E]">کاربری یافت نشد.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-right min-w-[760px]">
               <thead>
-                <tr className="border-b border-[#EFECE6] dark:border-[#2C2925] bg-[#FAF8F5] dark:bg-[#23211E] text-[#78716A]">
+                <tr className="border-b border-[#E3DBCC] dark:border-[#222A24] bg-[#F6F3ED] dark:bg-[#1A211B] text-[#69675E]">
                   <th className="py-3 px-3 font-medium">نام / ایمیل</th>
                   <th className="py-3 px-3 font-medium">موبایل</th>
                   <th className="py-3 px-3 font-medium">نقش</th>
@@ -185,12 +185,12 @@ export function AdminCustomersPage({
                   <th className="py-3 px-3 font-medium text-left">پروفایل</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F4F1EC] dark:divide-[#262420]">
+              <tbody className="divide-y divide-[#ECE6DB] dark:divide-[#1B221D]">
                 {customers.map((c) => (
-                  <tr key={c.id} className="hover:bg-[#FAF8F5] dark:hover:bg-[#23211E]">
+                  <tr key={c.id} className="hover:bg-[#F6F3ED] dark:hover:bg-[#1A211B]">
                     <td className="py-3 px-3">
                       <div className="font-medium">{c.fullName || 'بدون نام'}</div>
-                      <div className="text-[11px] text-[#8C7A6B]" dir="ltr">
+                      <div className="text-[11px] text-[#765836]" dir="ltr">
                         {c.email}
                       </div>
                     </td>
@@ -201,10 +201,10 @@ export function AdminCustomersPage({
                       <span
                         className={`text-[11px] font-medium ${
                           c.role === 'owner'
-                            ? 'text-[#1F5132] dark:text-[#74C69D]'
+                            ? 'text-[#244F38] dark:text-[#8BC6A5]'
                             : c.role !== 'customer'
-                              ? 'text-[#8C6D3F] dark:text-[#D4B07A]'
-                              : 'text-[#5A5550] dark:text-[#B8B0A6]'
+                              ? 'text-[#8F6424] dark:text-[#D4B07A]'
+                              : 'text-[#4E5249] dark:text-[#9E998E]'
                         }`}
                       >
                         {ROLE_LABELS_FA[c.role] ?? c.role}
@@ -219,7 +219,7 @@ export function AdminCustomersPage({
                       <button
                         type="button"
                         onClick={() => openProfile(c)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-[#DED8CE] dark:border-[#3B3732] hover:border-[#1A1A1A]"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-[#C5B9A7] dark:border-[#2F3A31] hover:border-[#1C211D]"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>مشاهده</span>
@@ -237,11 +237,11 @@ export function AdminCustomersPage({
       {active && (
         <div className="fixed inset-0 z-[85] flex justify-end no-print">
           <div className="absolute inset-0 bg-black/50" onClick={() => setActive(null)} />
-          <div className="relative w-full max-w-lg bg-white dark:bg-[#1C1B19] h-[100dvh] flex flex-col border-r border-[#E4DFD7] dark:border-[#2C2925] z-10 overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#EFECE6] dark:border-[#2C2925] flex items-center justify-between">
+          <div className="relative w-full max-w-lg bg-white dark:bg-[#141915] h-[100dvh] flex flex-col border-r border-[#D7CEC0] dark:border-[#222A24] z-10 overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#E3DBCC] dark:border-[#222A24] flex items-center justify-between">
               <div>
                 <h2 className="text-base font-semibold">{active.fullName || 'پروفایل مشتری'}</h2>
-                <div className="text-xs text-[#8C7A6B]" dir="ltr">
+                <div className="text-xs text-[#765836]" dir="ltr">
                   {active.email}
                 </div>
               </div>
@@ -249,7 +249,7 @@ export function AdminCustomersPage({
                 type="button"
                 onClick={() => setActive(null)}
                 aria-label="بستن"
-                className="p-2 text-[#5A5550]"
+                className="p-2 text-[#4E5249]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -257,23 +257,23 @@ export function AdminCustomersPage({
 
             <div className="flex-1 overflow-y-auto p-5 space-y-5 text-xs">
               <div className="grid grid-cols-3 gap-2.5">
-                <div className="bg-[#F7F5F2] dark:bg-[#262420] p-3">
-                  <div className="text-[#8C7A6B]">سفارش‌ها</div>
+                <div className="bg-[#ECE6DB] dark:bg-[#1B221D] p-3">
+                  <div className="text-[#765836]">سفارش‌ها</div>
                   <div className="text-lg font-semibold tabular-nums mt-0.5">{active.orderCount}</div>
                 </div>
-                <div className="bg-[#F7F5F2] dark:bg-[#262420] p-3">
-                  <div className="text-[#8C7A6B]">مجموع خرید</div>
+                <div className="bg-[#ECE6DB] dark:bg-[#1B221D] p-3">
+                  <div className="text-[#765836]">مجموع خرید</div>
                   <div className="text-xs font-semibold tabular-nums mt-1.5">
                     {formatPrice(active.totalSpent)}
                   </div>
                 </div>
-                <div className="bg-[#F7F5F2] dark:bg-[#262420] p-3">
-                  <div className="text-[#8C7A6B]">مرجوعی</div>
+                <div className="bg-[#ECE6DB] dark:bg-[#1B221D] p-3">
+                  <div className="text-[#765836]">مرجوعی</div>
                   <div className="text-lg font-semibold tabular-nums mt-0.5">{active.returnRate}%</div>
                 </div>
               </div>
 
-              <div className="space-y-1 text-[#5A5550] dark:text-[#B8B0A6]">
+              <div className="space-y-1 text-[#4E5249] dark:text-[#9E998E]">
                 <div>موبایل: <span className="tabular-nums" dir="ltr">{active.phone || '—'}</span></div>
                 <div>تاریخ تولد: <span className="tabular-nums">{active.birthDate || '—'}</span></div>
                 <div>تاریخ عضویت: <span className="tabular-nums">{formatDateFa(active.createdAt)}</span></div>
@@ -283,12 +283,12 @@ export function AdminCustomersPage({
                 <div className="space-y-2">
                   <h3 className="font-semibold text-sm">آدرس‌های ثبت‌شده</h3>
                   {active.addresses.map((a) => (
-                    <div key={a.id} className="border border-[#E4DFD7] dark:border-[#2C2925] p-3 space-y-1">
+                    <div key={a.id} className="border border-[#D7CEC0] dark:border-[#222A24] p-3 space-y-1">
                       <div className="font-medium">{a.title}</div>
-                      <div className="text-[#5A5550] dark:text-[#B8B0A6]">
+                      <div className="text-[#4E5249] dark:text-[#9E998E]">
                         {a.province}، {a.city}، {a.addressLine}
                       </div>
-                      <div className="text-[11px] text-[#8C7A6B] tabular-nums">
+                      <div className="text-[11px] text-[#765836] tabular-nums">
                         کد پستی: {a.postalCode}
                       </div>
                     </div>
@@ -304,7 +304,7 @@ export function AdminCustomersPage({
                       <span
                         key={num}
                         dir="ltr"
-                        className="px-2.5 py-1 bg-[#F7F5F2] dark:bg-[#262420] border border-[#E4DFD7] dark:border-[#33302B] tabular-nums"
+                        className="px-2.5 py-1 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#D7CEC0] dark:border-[#2B352D] tabular-nums"
                       >
                         {num}
                       </span>
@@ -314,20 +314,20 @@ export function AdminCustomersPage({
               )}
 
               {canWrite && (
-                <div className="space-y-2 pt-3 border-t border-[#EFECE6] dark:border-[#2C2925]">
+                <div className="space-y-2 pt-3 border-t border-[#E3DBCC] dark:border-[#222A24]">
                   <label className="font-semibold text-sm block">یادداشت CRM داخلی</label>
                   <textarea
                     rows={3}
                     value={crmNote}
                     onChange={(e) => setCrmNote(e.target.value)}
                     placeholder="ترجیح سایز، یادآوری تماس یا نکات مهم مشتری..."
-                    className="w-full p-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732] resize-none"
+                    className="w-full p-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31] resize-none"
                   />
                   <button
                     type="button"
                     disabled={savingNote}
                     onClick={() => void handleSaveNote()}
-                    className="px-5 h-10 bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A] font-medium disabled:opacity-60"
+                    className="px-5 h-10 bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D] font-medium disabled:opacity-60"
                   >
                     {savingNote ? 'در حال ذخیره...' : 'ذخیره یادداشت CRM'}
                   </button>
@@ -335,16 +335,16 @@ export function AdminCustomersPage({
               )}
 
               {canManageRoles && (
-                <div className="space-y-2 pt-4 border-t border-[#EFECE6] dark:border-[#2C2925]">
+                <div className="space-y-2 pt-4 border-t border-[#E3DBCC] dark:border-[#222A24]">
                   <div className="flex items-center gap-1.5 font-semibold text-sm">
-                    <Shield className="w-4 h-4 text-[#8C7A6B]" />
+                    <Shield className="w-4 h-4 text-[#765836]" />
                     <span>مدیریت سطح دسترسی (فقط مالک)</span>
                   </div>
                   <select
                     value={active.role}
                     disabled={active.id === currentUserId}
                     onChange={(e) => setPendingRole(e.target.value)}
-                    className="w-full h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732] disabled:opacity-60"
+                    className="w-full h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31] disabled:opacity-60"
                   >
                     {ALL_ROLES.map((r) => (
                       <option key={r} value={r}>
@@ -353,7 +353,7 @@ export function AdminCustomersPage({
                     ))}
                   </select>
                   {active.id === currentUserId && (
-                    <p className="text-[11px] text-[#8C7A6B]">
+                    <p className="text-[11px] text-[#765836]">
                       امکان تغییر نقش حساب کاربری خودتان وجود ندارد.
                     </p>
                   )}

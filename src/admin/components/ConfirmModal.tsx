@@ -29,38 +29,38 @@ export function ConfirmModal({
       <div
         role="dialog"
         aria-modal="true"
-        className="relative w-full max-w-md bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#33302B] p-6 space-y-5 z-10"
+        className="relative w-full max-w-md bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#2B352D] p-6 space-y-5 z-10"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3">
             <AlertTriangle
               className={`w-5 h-5 shrink-0 mt-0.5 ${
-                danger ? 'text-[#8B3A3A]' : 'text-[#8C7A6B]'
+                danger ? 'text-[#7F2D28]' : 'text-[#765836]'
               }`}
             />
             <div className="space-y-1">
-              <h3 className="text-base font-semibold text-[#1A1A1A] dark:text-[#F5F3EF]">
+              <h3 className="text-base font-semibold text-[#1C211D] dark:text-[#ECE6DB]">
                 {title}
               </h3>
-              <p className="text-xs text-[#5A5550] dark:text-[#B8B0A6] leading-6">{description}</p>
+              <p className="text-xs text-[#4E5249] dark:text-[#9E998E] leading-6">{description}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onCancel}
             aria-label="بستن"
-            className="p-1 text-[#78716A] hover:text-[#1A1A1A] dark:hover:text-white"
+            className="p-1 text-[#69675E] hover:text-[#1C211D] dark:hover:text-white"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#EFECE6] dark:border-[#2C2925]">
+        <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#E3DBCC] dark:border-[#222A24]">
           <button
             type="button"
             onClick={onCancel}
             disabled={loading}
-            className="px-4 py-2 min-h-[40px] border border-[#DED8CE] dark:border-[#3B3732] text-xs text-[#4A4A4A] dark:text-[#D5CFC6] hover:border-[#1A1A1A]"
+            className="px-4 py-2 min-h-[40px] border border-[#C5B9A7] dark:border-[#2F3A31] text-xs text-[#454A42] dark:text-[#C5B9A7] hover:border-[#1C211D]"
           >
             انصراف
           </button>
@@ -69,7 +69,7 @@ export function ConfirmModal({
             disabled={loading}
             onClick={onConfirm}
             className={`px-5 py-2 min-h-[40px] text-xs font-medium text-white disabled:opacity-60 ${
-              danger ? 'bg-[#7A2F26] hover:bg-[#5E221B]' : 'bg-[#1A1A1A] hover:bg-[#333333]'
+              danger ? 'bg-[#7F2D28] hover:bg-[#5E221B]' : 'bg-[#1C211D] hover:bg-[#2D4739]'
             }`}
           >
             {loading ? 'در حال انجام...' : confirmLabel}

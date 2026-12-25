@@ -24,24 +24,24 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       return (
         <div
           dir="rtl"
-          className="min-h-[100dvh] flex flex-col items-center justify-center bg-white text-[#1A1A1A] px-6 text-center space-y-5"
+          className="min-h-[100dvh] flex flex-col items-center justify-center bg-[#FCFBF8] text-[#1C211D] px-6 text-center space-y-5"
         >
           <div className="font-display text-2xl tracking-[0.22em]">SAND</div>
           <h1 className="text-xl font-semibold">خطایی در نمایش صفحه رخ داد</h1>
-          <p className="text-sm text-[#5A5550] max-w-md leading-7">
+          <p className="text-sm text-[#4E5249] max-w-md leading-7">
             لطفاً صفحه را یک‌بار تازه‌سازی کنید. اگر مشکل ادامه داشت، از طریق پشتیبانی واتساپ با ما در تماس باشید.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-6 py-3 min-h-[44px] bg-[#1A1A1A] text-white text-sm font-medium"
+              className="px-6 py-3 min-h-[44px] bg-[#1C211D] text-white text-sm font-medium"
             >
               تازه‌سازی صفحه
             </button>
             <a
               href="/"
-              className="px-6 py-3 min-h-[44px] border border-[#DED8CE] text-sm text-[#1A1A1A] inline-flex items-center"
+              className="px-6 py-3 min-h-[44px] border border-[#C5B9A7] text-sm text-[#1C211D] inline-flex items-center"
             >
               بازگشت به خانه
             </a>

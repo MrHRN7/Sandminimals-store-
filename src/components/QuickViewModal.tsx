@@ -104,18 +104,18 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-3xl bg-white border border-[#E4DFD7] grid grid-cols-1 md:grid-cols-12 overflow-hidden max-h-[90dvh] z-10"
+            className="relative w-full max-w-3xl bg-[#FCFBF8] border border-[#D7CEC0] grid grid-cols-1 md:grid-cols-12 overflow-hidden max-h-[90dvh] z-10"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="بستن مشاهده سریع"
-              className="absolute top-3 left-3 z-20 min-w-[40px] min-h-[40px] bg-white/90 flex items-center justify-center text-[#1A1A1A] hover:bg-white transition-colors"
+              className="absolute top-3 left-3 z-20 min-w-[40px] min-h-[40px] bg-[#FCFBF8]/94 flex items-center justify-center text-[#1C211D] hover:bg-[#FCFBF8] transition-colors"
             >
               <X className="w-4 h-4 stroke-[1.5]" />
             </button>
 
-            <div className="md:col-span-6 bg-[#F7F5F2] aspect-[3/4] md:aspect-auto md:min-h-[440px] overflow-hidden relative">
+            <div className="md:col-span-6 bg-[#ECE6DB] aspect-[3/4] md:aspect-auto md:min-h-[440px] overflow-hidden relative">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeImage}
@@ -138,35 +138,35 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
             <div className="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6 overflow-y-auto">
               <div className="space-y-5">
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs text-[#78716A] pl-8">
+                  <div className="flex items-center justify-between text-xs text-[#69675E] pl-8">
                     <span>{product.categoryNameFa}</span>
                     <span className="font-display tracking-[0.14em] truncate max-w-[160px]">
                       {product.titleEn}
                     </span>
                   </div>
-                  <h2 className="text-xl font-semibold text-[#1A1A1A] leading-snug">
+                  <h2 className="text-xl font-semibold text-[#1C211D] leading-snug">
                     {product.titleFa}
                   </h2>
                   <div className="flex items-baseline gap-2.5 pt-1 tabular-nums">
-                    <span className="text-lg font-semibold text-[#1A1A1A]">
+                    <span className="text-lg font-semibold text-[#1C211D]">
                       {formatPrice(product.price)}
                     </span>
                     {product.compareAtPrice && product.compareAtPrice > product.price && (
-                      <span className="text-xs text-[#968E84] line-through">
+                      <span className="text-xs text-[#827F74] line-through">
                         {formatPrice(product.compareAtPrice)}
                       </span>
                     )}
                   </div>
                 </div>
 
-                <p className="text-xs text-[#5A5550] leading-6 line-clamp-3">
+                <p className="text-xs text-[#4E5249] leading-6 line-clamp-3">
                   {product.description}
                 </p>
 
                 {/* Color selection */}
                 <div className="space-y-2">
-                  <div className="text-xs text-[#5A5550]">
-                    رنگ: <strong className="text-[#1A1A1A]">{selectedColor}</strong>
+                  <div className="text-xs text-[#4E5249]">
+                    رنگ: <strong className="text-[#1C211D]">{selectedColor}</strong>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {colors.map((c) => (
@@ -176,8 +176,8 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                         onClick={() => handleSelectColor(c.name, c.imageUrl)}
                         className={`flex items-center gap-1.5 px-2.5 py-1.5 border text-xs transition-colors ${
                           selectedColor === c.name
-                            ? 'border-[#1A1A1A] text-[#1A1A1A] font-medium'
-                            : 'border-[#DED8CE] text-[#5A5550] hover:border-[#8C7A6B]'
+                            ? 'border-[#1C211D] text-[#1C211D] font-medium'
+                            : 'border-[#C5B9A7] text-[#4E5249] hover:border-[#8B6A44]'
                         }`}
                       >
                         <span
@@ -192,9 +192,9 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
 
                 {/* Size selection */}
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs text-[#5A5550]">
+                  <div className="flex items-center justify-between text-xs text-[#4E5249]">
                     <span>
-                      سایز: <strong className="text-[#1A1A1A]" dir="ltr">{selectedSize}</strong>
+                      سایز: <strong className="text-[#1C211D]" dir="ltr">{selectedSize}</strong>
                     </span>
                     {activeVariant && (
                       <span className="tabular-nums text-[11px]">
@@ -218,10 +218,10 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                           onClick={() => setSelectedSize(v.size)}
                           className={`min-w-[46px] h-10 px-2.5 text-xs font-medium border transition-colors ${
                             out
-                              ? 'border-[#EFECE6] text-[#B8B0A6] line-through cursor-not-allowed'
+                              ? 'border-[#E3DBCC] text-[#9E998E] line-through cursor-not-allowed'
                               : selected
-                                ? 'bg-[#1A1A1A] text-white border-[#1A1A1A]'
-                                : 'bg-white text-[#1A1A1A] border-[#DED8CE] hover:border-[#1A1A1A]'
+                                ? 'bg-[#1C211D] text-white border-[#1C211D]'
+                                : 'bg-[#FCFBF8] text-[#1C211D] border-[#C5B9A7] hover:border-[#1C211D]'
                           }`}
                         >
                           {v.size}
@@ -232,12 +232,12 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                 </div>
               </div>
 
-              <div className="space-y-2.5 pt-4 border-t border-[#EFECE6]">
+              <div className="space-y-2.5 pt-4 border-t border-[#E3DBCC]">
                 <button
                   type="button"
                   disabled={!activeVariant || activeVariant.stock <= 0}
                   onClick={handleAdd}
-                  className="w-full h-11 bg-[#1A1A1A] text-white text-xs font-medium hover:bg-[#333333] transition-colors disabled:bg-[#C7BEB2] disabled:cursor-not-allowed"
+                  className="w-full h-11 bg-[#1C211D] text-white text-xs font-medium hover:bg-[#2D4739] transition-colors disabled:bg-[#B9AC98] disabled:cursor-not-allowed"
                 >
                   {!activeVariant || activeVariant.stock <= 0 ? 'ناموجود' : 'افزودن به سبد خرید'}
                 </button>
@@ -247,7 +247,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                     onClose();
                     navigate({ page: 'product', slug: product.slug });
                   }}
-                  className="w-full h-10 border border-[#DED8CE] text-xs font-medium text-[#1A1A1A] hover:border-[#1A1A1A] inline-flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full h-10 border border-[#C5B9A7] text-xs font-medium text-[#1C211D] hover:border-[#1C211D] inline-flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <span>مشاهده صفحه کامل محصول</span>
                   <ArrowLeft className="w-3.5 h-3.5" />

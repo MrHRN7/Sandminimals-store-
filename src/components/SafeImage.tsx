@@ -74,12 +74,12 @@ export function SafeImage({
   if (!src || failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#F7F5F2] via-[#EFECE6] to-[#E5DED4] text-[#8C7A6B] ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#ECE6DB] via-[#E3DBCC] to-[#E5DED4] text-[#765836] ${className}`}
         role="img"
         aria-label={alt}
       >
         <Shirt className="w-8 h-8 stroke-[1.2] mb-2 opacity-70" />
-        <span className="font-display text-xs tracking-[0.2em] text-[#5A5550]">SAND</span>
+        <span className="font-display text-xs tracking-[0.2em] text-[#4E5249]">SAND</span>
       </div>
     );
   }

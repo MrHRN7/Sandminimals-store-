@@ -62,14 +62,14 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute top-0 left-0 bottom-0 w-full max-w-md bg-white flex flex-col shadow-xl"
+            className="absolute top-0 left-0 bottom-0 w-full max-w-md bg-[#FCFBF8] flex flex-col shadow-xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-5 border-b border-[#EFECE6]">
+            <div className="flex items-center justify-between px-6 py-5 border-b border-[#E3DBCC]">
               <div className="flex items-center gap-2.5">
                 <ShoppingBag className="w-5 h-5 stroke-[1.5]" />
-                <h2 className="text-base font-semibold text-[#1A1A1A]">سبد خرید</h2>
-                <span className="text-xs text-[#78716A] tabular-nums">
+                <h2 className="text-base font-semibold text-[#1C211D]">سبد خرید</h2>
+                <span className="text-xs text-[#69675E] tabular-nums">
                   ({cart.reduce((s, i) => s + i.quantity, 0).toLocaleString('fa-IR')} کالا)
                 </span>
               </div>
@@ -77,7 +77,7 @@ export function CartDrawer() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="بستن سبد خرید"
-                className="min-w-[44px] min-h-[44px] -ml-2 flex items-center justify-center text-[#5A5550] hover:text-[#1A1A1A]"
+                className="min-w-[44px] min-h-[44px] -ml-2 flex items-center justify-center text-[#4E5249] hover:text-[#1C211D]"
               >
                 <X className="w-5 h-5 stroke-[1.5]" />
               </button>
@@ -85,25 +85,25 @@ export function CartDrawer() {
 
             {/* Free shipping indicator */}
             {cart.length > 0 && (
-              <div className="px-6 py-3.5 bg-[#F7F5F2] border-b border-[#EFECE6]">
-                <p className="text-xs text-[#4A4A4A] mb-2">
+              <div className="px-6 py-3.5 bg-[#ECE6DB] border-b border-[#E3DBCC]">
+                <p className="text-xs text-[#454A42] mb-2">
                   {remainingForFree === 0 ? (
-                    <span className="font-medium text-[#1A1A1A]">ارسال سفارش شما رایگان است.</span>
+                    <span className="font-medium text-[#1C211D]">ارسال سفارش شما رایگان است.</span>
                   ) : (
                     <span>
-                      <strong className="tabular-nums text-[#1A1A1A]">
+                      <strong className="tabular-nums text-[#1C211D]">
                         {formatPrice(remainingForFree)}
                       </strong>{' '}
                       دیگر تا ارسال رایگان سراسری باقی مانده است.
                     </span>
                   )}
                 </p>
-                <div className="h-1 bg-[#E4DFD7] overflow-hidden">
+                <div className="h-1 bg-[#D7CEC0] overflow-hidden">
                   <motion.div
                     initial={false}
                     animate={{ scaleX: progress / 100 }}
                     transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                    className="h-full bg-[#1A1A1A] origin-right"
+                    className="h-full bg-[#2D4739] origin-right"
                   />
                 </div>
               </div>
@@ -113,21 +113,21 @@ export function CartDrawer() {
             <div className="flex-1 overflow-y-auto px-6 py-4">
               {cart.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
-                  <ShoppingBag className="w-10 h-10 stroke-[1.1] text-[#B8B0A6]" />
+                  <ShoppingBag className="w-10 h-10 stroke-[1.1] text-[#9E998E]" />
                   <div className="space-y-1">
-                    <p className="text-sm font-medium text-[#1A1A1A]">سبد خرید شما خالی است</p>
-                    <p className="text-xs text-[#78716A]">کالکشن جدید سند مینیمالز را مشاهده کنید.</p>
+                    <p className="text-sm font-medium text-[#1C211D]">سبد خرید شما خالی است</p>
+                    <p className="text-xs text-[#69675E]">کالکشن جدید سند مینیمالز را مشاهده کنید.</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => navigate({ page: 'shop', category: 'all' })}
-                    className="mt-2 px-6 py-3 bg-[#1A1A1A] text-white text-xs font-medium hover:bg-[#333333] transition-colors"
+                    className="mt-2 px-6 py-3 bg-[#1C211D] text-white text-xs font-medium hover:bg-[#2D4739] transition-colors"
                   >
                     مشاهده فروشگاه
                   </button>
                 </div>
               ) : (
-                <ul className="divide-y divide-[#EFECE6]">
+                <ul className="divide-y divide-[#E3DBCC]">
                   <AnimatePresence initial={false}>
                   {cart.map((item) => (
                     <motion.li
@@ -142,7 +142,7 @@ export function CartDrawer() {
                       <button
                         type="button"
                         onClick={() => navigate({ page: 'product', slug: item.slug })}
-                        className="w-20 h-26 bg-[#F7F5F2] shrink-0 overflow-hidden"
+                        className="w-20 h-26 bg-[#ECE6DB] shrink-0 overflow-hidden"
                       >
                         <SafeImage
                           src={item.imageUrl}
@@ -158,7 +158,7 @@ export function CartDrawer() {
                             <button
                               type="button"
                               onClick={() => navigate({ page: 'product', slug: item.slug })}
-                              className="text-sm font-medium text-[#1A1A1A] text-right hover:underline underline-offset-4 truncate"
+                              className="text-sm font-medium text-[#1C211D] text-right hover:underline underline-offset-4 truncate"
                             >
                               {item.titleFa}
                             </button>
@@ -166,12 +166,12 @@ export function CartDrawer() {
                               type="button"
                               onClick={() => removeFromCart(item.variantId)}
                               aria-label="حذف از سبد"
-                              className="text-[#968E84] hover:text-[#7A2F26] transition-colors p-0.5 shrink-0"
+                              className="text-[#827F74] hover:text-[#7F2D28] transition-colors p-0.5 shrink-0"
                             >
                               <Trash2 className="w-4 h-4 stroke-[1.5]" />
                             </button>
                           </div>
-                          <div className="mt-1 flex items-center gap-2 text-xs text-[#78716A]">
+                          <div className="mt-1 flex items-center gap-2 text-xs text-[#69675E]">
                             <span>{item.colorName}</span>
                             <span aria-hidden="true">·</span>
                             <span dir="ltr">Size {item.size}</span>
@@ -179,12 +179,12 @@ export function CartDrawer() {
                         </div>
 
                         <div className="flex items-center justify-between pt-3">
-                          <div className="inline-flex items-center border border-[#DED8CE]">
+                          <div className="inline-flex items-center border border-[#C5B9A7]">
                             <button
                               type="button"
                               onClick={() => updateCartQty(item.variantId, 1)}
                               aria-label="افزایش تعداد"
-                              className="w-9 h-9 flex items-center justify-center text-[#1A1A1A] hover:bg-[#F7F5F2]"
+                              className="w-9 h-9 flex items-center justify-center text-[#1C211D] hover:bg-[#ECE6DB]"
                             >
                               <Plus className="w-3.5 h-3.5" />
                             </button>
@@ -195,12 +195,12 @@ export function CartDrawer() {
                               type="button"
                               onClick={() => updateCartQty(item.variantId, -1)}
                               aria-label="کاهش تعداد"
-                              className="w-9 h-9 flex items-center justify-center text-[#1A1A1A] hover:bg-[#F7F5F2]"
+                              className="w-9 h-9 flex items-center justify-center text-[#1C211D] hover:bg-[#ECE6DB]"
                             >
                               <Minus className="w-3.5 h-3.5" />
                             </button>
                           </div>
-                          <span className="text-sm font-semibold text-[#1A1A1A] tabular-nums">
+                          <span className="text-sm font-semibold text-[#1C211D] tabular-nums">
                             {formatPrice(item.unitPrice * item.quantity)}
                           </span>
                         </div>
@@ -212,8 +212,8 @@ export function CartDrawer() {
               )}
 
               {cart.length > 0 && upsellItems.length > 0 && (
-                <div className="mt-6 pt-5 border-t border-[#EFECE6] space-y-3">
-                  <div className="text-xs font-medium text-[#78716A]">
+                <div className="mt-6 pt-5 border-t border-[#E3DBCC] space-y-3">
+                  <div className="text-xs font-medium text-[#69675E]">
                     پیشنهاد برای تکمیل خرید
                   </div>
                   <div className="space-y-2.5">
@@ -223,12 +223,12 @@ export function CartDrawer() {
                       return (
                         <div
                           key={p.id}
-                          className="flex items-center gap-3 p-2.5 bg-[#FAF8F5] border border-[#EFECE6]"
+                          className="flex items-center gap-3 p-2.5 bg-[#F6F3ED] border border-[#E3DBCC]"
                         >
                           <button
                             type="button"
                             onClick={() => navigate({ page: 'product', slug: p.slug })}
-                            className="w-12 h-14 bg-[#EFECE6] shrink-0 overflow-hidden"
+                            className="w-12 h-14 bg-[#E3DBCC] shrink-0 overflow-hidden"
                           >
                             <SafeImage
                               src={p.images[0] ?? ''}
@@ -241,11 +241,11 @@ export function CartDrawer() {
                             <button
                               type="button"
                               onClick={() => navigate({ page: 'product', slug: p.slug })}
-                              className="text-xs font-medium text-[#1A1A1A] hover:underline truncate block text-right w-full"
+                              className="text-xs font-medium text-[#1C211D] hover:underline truncate block text-right w-full"
                             >
                               {p.titleFa}
                             </button>
-                            <div className="text-[11px] text-[#5A5550] tabular-nums mt-0.5">
+                            <div className="text-[11px] text-[#4E5249] tabular-nums mt-0.5">
                               {formatPrice(p.price)}
                             </div>
                           </div>
@@ -268,7 +268,7 @@ export function CartDrawer() {
                               })
                             }
                             aria-label={`افزودن ${p.titleFa}`}
-                            className="px-2.5 h-8 bg-white border border-[#1A1A1A] text-[11px] font-medium text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white transition-colors shrink-0 inline-flex items-center gap-1"
+                            className="px-2.5 h-8 bg-[#FCFBF8] border border-[#1C211D] text-[11px] font-medium text-[#1C211D] hover:bg-[#1C211D] hover:text-white transition-colors shrink-0 inline-flex items-center gap-1"
                           >
                             <Plus className="w-3 h-3" />
                             <span>افزودن</span>
@@ -283,26 +283,26 @@ export function CartDrawer() {
 
             {/* Footer summary */}
             {cart.length > 0 && (
-              <div className="border-t border-[#EFECE6] px-6 py-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] bg-white space-y-4">
+              <div className="border-t border-[#E3DBCC] px-6 py-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] bg-[#FCFBF8] space-y-4">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-[#5A5550]">جمع کل کالاها</span>
+                  <span className="text-[#4E5249]">جمع کل کالاها</span>
                   <motion.span
                     key={subtotal}
                     initial={{ opacity: 0.4, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                    className="text-base font-semibold text-[#1A1A1A] tabular-nums"
+                    className="text-base font-semibold text-[#1C211D] tabular-nums"
                   >
                     {formatPrice(subtotal)}
                   </motion.span>
                 </div>
-                <p className="text-[11px] text-[#78716A]">
+                <p className="text-[11px] text-[#69675E]">
                   هزینه ارسال و کد تخفیف در مرحله تسویه حساب محاسبه می‌شود.
                 </p>
                 <button
                   type="button"
                   onClick={() => navigate({ page: 'checkout' })}
-                  className="w-full py-3.5 bg-[#1A1A1A] text-white text-sm font-medium hover:bg-[#333333] transition-colors"
+                  className="w-full py-3.5 bg-[#2D4739] text-[#FCFBF8] text-sm font-medium hover:bg-[#22372C] transition-colors"
                 >
                   ادامه و ثبت سفارش
                 </button>

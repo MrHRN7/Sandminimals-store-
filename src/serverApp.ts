@@ -30,6 +30,12 @@ import {
 } from './db/queries.ts';
 import { getAllStoreSettings } from './db/adminQueries.ts';
 import { adminAuth } from './lib/firebase-admin.ts';
+import {
+  DELIVERY_TIME_SLOT_LABELS,
+  isValidIranNationalCode,
+  normalizeIranPhone,
+  toEnglishDigits,
+} from './lib/format.ts';
 import { requireAuth, type AuthRequest } from './middleware/auth.ts';
 import { adminRouter } from './routes/adminRoutes.ts';
 
@@ -55,9 +61,9 @@ app.use((req, res, next) => {
     "img-src 'self' data: blob: https:",
     "font-src 'self' data: https://fonts.gstatic.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    `script-src 'self'${IS_PROD ? '' : " 'unsafe-inline' 'unsafe-eval'"} https://apis.google.com https://www.gstatic.com`,
-    "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com wss:",
-    "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com",
+    `script-src 'self'${IS_PROD ? '' : " 'unsafe-inline' 'unsafe-eval'"} https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net`,
+    "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.google.com https://www.recaptcha.net wss:",
+    "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://www.google.com https://www.recaptcha.net",
     "form-action 'self' https://wa.me",
   ].join('; ');
   res.setHeader('Content-Security-Policy', csp);
@@ -210,24 +216,62 @@ const createOrderSchema = z.object({
     )
     .min(1, 'سبد خرید خالی است.'),
   customerName: z.string().trim().min(2, 'نام کامل الزامی است.').max(100),
-  customerPhone: z.string().trim().regex(/^09\d{9}$/, 'شماره تماس معتبر وارد کنید.'),
+  customerPhone: z
+    .string()
+    .trim()
+    .transform((v) => normalizeIranPhone(v))
+    .refine((v) => /^09\d{9}$/.test(v), 'شماره تماس معتبر وارد کنید.'),
   customerEmail: z.string().trim().max(120).optional().nullable(),
   shippingMethod: z.enum(['tehran_courier', 'post_express', 'store_pickup']),
   shippingAddress: z
     .object({
       title: z.string().trim().min(1).max(60),
       recipientName: z.string().trim().min(2).max(100),
-      phone: z.string().trim().regex(/^09\d{9}$/),
+      phone: z
+        .string()
+        .trim()
+        .transform((v) => normalizeIranPhone(v))
+        .refine((v) => /^09\d{9}$/.test(v), 'شماره موبایل گیرنده معتبر نیست.'),
       province: z.string().trim().min(2).max(60),
       city: z.string().trim().min(2).max(60),
       addressLine: z.string().trim().min(5).max(300),
-      postalCode: z.string().trim().regex(/^\d{10}$/),
+      postalCode: z
+        .string()
+        .trim()
+        .transform((v) => toEnglishDigits(v).replace(/\D/g, ''))
+        .refine((v) => /^\d{10}$/.test(v), 'کد پستی باید ۱۰ رقم باشد.'),
+      plaque: z.string().trim().max(20).optional(),
+      unit: z.string().trim().max(20).optional(),
+      floor: z.string().trim().max(20).optional(),
+      landmark: z.string().trim().max(150).optional(),
     })
     .nullable()
     .optional(),
   paymentMethod: z.enum(['zarinpal', 'cod', 'in_store']),
   couponCode: z.string().trim().max(40).optional().nullable(),
   notes: z.string().trim().max(400).optional().nullable(),
+  alternateRecipient: z.boolean().optional(),
+  recipientName: z.string().trim().max(100).optional().nullable(),
+  recipientPhone: z
+    .string()
+    .trim()
+    .optional()
+    .nullable()
+    .transform((v) => (v ? normalizeIranPhone(v) : null)),
+  deliveryTimeSlot: z
+    .enum(['morning', 'afternoon', 'evening', 'call_to_arrange'])
+    .optional()
+    .nullable(),
+  callBeforeDelivery: z.boolean().optional(),
+  isGift: z.boolean().optional(),
+  giftMessage: z.string().trim().max(250).optional().nullable(),
+  needsInvoice: z.boolean().optional(),
+  nationalCode: z
+    .string()
+    .trim()
+    .optional()
+    .nullable()
+    .transform((v) => (v ? toEnglishDigits(v).replace(/\D/g, '') : null)),
 });
 
 const paymentActionSchema = z.object({
@@ -262,11 +306,18 @@ function formatZodError(error: z.ZodError): string {
   return error.issues[0]?.message || 'اطلاعات واردشده معتبر نیست.';
 }
 
+function extractNormalizedPhone(raw: unknown): string | null {
+  if (typeof raw !== 'string' || !raw.trim()) return null;
+  const normalized = normalizeIranPhone(raw);
+  return /^09\d{9}$/.test(normalized) ? normalized : raw.trim().slice(0, 20);
+}
+
 async function ensureUser(req: AuthRequest) {
   const uid = req.user!.uid;
   const email = req.user!.email ?? '';
   const name = typeof req.user!.name === 'string' ? req.user!.name : null;
-  return getOrCreateUser(uid, email, name);
+  const phone = extractNormalizedPhone(req.user!.phone_number);
+  return getOrCreateUser(uid, email, name, phone);
 }
 
 function escapeXml(str: string): string {
@@ -506,6 +557,7 @@ app.post('/api/coupons/validate', couponRateLimit, async (req, res) => {
             decoded.uid,
             decoded.email ?? '',
             typeof decoded.name === 'string' ? decoded.name : null,
+            extractNormalizedPhone(decoded.phone_number),
           );
           userId = dbUser.id;
         } catch {
@@ -766,11 +818,93 @@ app.post('/api/orders', requireAuth, orderRateLimit, async (req: AuthRequest, re
       res.status(400).json({ error: 'لطفاً یک آدرس ارسال انتخاب یا ثبت کنید.' });
       return;
     }
+    if (parsed.data.alternateRecipient) {
+      if (!parsed.data.recipientName || parsed.data.recipientName.trim().length < 2) {
+        res.status(400).json({ error: 'نام و نام خانوادگی تحویل‌گیرنده الزامی است.' });
+        return;
+      }
+      if (!parsed.data.recipientPhone || !/^09\d{9}$/.test(parsed.data.recipientPhone)) {
+        res.status(400).json({ error: 'شماره موبایل تحویل‌گیرنده معتبر نیست.' });
+        return;
+      }
+    }
+    if (parsed.data.needsInvoice && parsed.data.nationalCode) {
+      if (!isValidIranNationalCode(parsed.data.nationalCode)) {
+        res.status(400).json({ error: 'کد ملی واردشده معتبر نیست.' });
+        return;
+      }
+    }
+    const cleanAddress = parsed.data.shippingAddress
+      ? {
+          title: parsed.data.shippingAddress.title,
+          recipientName:
+            parsed.data.alternateRecipient && parsed.data.recipientName
+              ? parsed.data.recipientName.trim()
+              : parsed.data.shippingAddress.recipientName,
+          phone:
+            parsed.data.alternateRecipient && parsed.data.recipientPhone
+              ? parsed.data.recipientPhone
+              : parsed.data.shippingAddress.phone,
+          province: parsed.data.shippingAddress.province,
+          city: parsed.data.shippingAddress.city,
+          addressLine: parsed.data.shippingAddress.addressLine,
+          postalCode: parsed.data.shippingAddress.postalCode,
+          ...(parsed.data.shippingAddress.plaque?.trim()
+            ? { plaque: toEnglishDigits(parsed.data.shippingAddress.plaque.trim()) }
+            : {}),
+          ...(parsed.data.shippingAddress.floor?.trim()
+            ? { floor: toEnglishDigits(parsed.data.shippingAddress.floor.trim()) }
+            : {}),
+          ...(parsed.data.shippingAddress.unit?.trim()
+            ? { unit: toEnglishDigits(parsed.data.shippingAddress.unit.trim()) }
+            : {}),
+          ...(parsed.data.shippingAddress.landmark?.trim()
+            ? { landmark: parsed.data.shippingAddress.landmark.trim() }
+            : {}),
+        }
+      : null;
+
+    const noteLines: string[] = [];
+    if (parsed.data.alternateRecipient && parsed.data.recipientName && parsed.data.recipientPhone) {
+      noteLines.push(
+        `تحویل‌گیرنده جایگزین: ${parsed.data.recipientName.trim()} (${parsed.data.recipientPhone})`,
+      );
+    }
+    if (parsed.data.shippingMethod === 'tehran_courier' && parsed.data.deliveryTimeSlot) {
+      noteLines.push(`بازه زمانی ارسال: ${DELIVERY_TIME_SLOT_LABELS[parsed.data.deliveryTimeSlot]}`);
+    }
+    if (parsed.data.shippingMethod !== 'store_pickup' && parsed.data.callBeforeDelivery) {
+      noteLines.push('هماهنگی تلفنی قبل از ارسال: بله');
+    }
+    if (parsed.data.isGift) {
+      noteLines.push('بسته‌بندی هدیه (رایگان): بله');
+      if (parsed.data.giftMessage?.trim()) {
+        noteLines.push(`متن کارت هدیه: ${parsed.data.giftMessage.trim()}`);
+      }
+    }
+    if (parsed.data.needsInvoice) {
+      noteLines.push(
+        parsed.data.nationalCode
+          ? `درخواست فاکتور رسمی — کد ملی: ${parsed.data.nationalCode}`
+          : 'درخواست فاکتور رسمی: بله',
+      );
+    }
+    if (parsed.data.notes?.trim()) {
+      noteLines.push(`توضیحات مشتری: ${parsed.data.notes.trim()}`);
+    }
+    const combinedNotes = noteLines.length > 0 ? noteLines.join('\n').slice(0, 1200) : null;
+
     const user = await ensureUser(req);
     const result = await createOrderForUser(user.id, {
-      ...parsed.data,
-      customerEmail: parsed.data.customerEmail || user.email,
-      shippingAddress: parsed.data.shippingAddress ?? null,
+      items: parsed.data.items,
+      customerName: parsed.data.customerName,
+      customerPhone: parsed.data.customerPhone,
+      customerEmail: parsed.data.customerEmail || user.email || null,
+      shippingMethod: parsed.data.shippingMethod,
+      shippingAddress: cleanAddress,
+      paymentMethod: parsed.data.paymentMethod,
+      couponCode: parsed.data.couponCode ?? null,
+      notes: combinedNotes,
     });
     if (!result.ok) {
       res.status(result.status).json({ error: result.error });

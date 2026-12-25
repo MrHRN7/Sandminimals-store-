@@ -92,9 +92,9 @@ export function AdminApp({ section }: AdminAppProps) {
     const perms = admin.permissions;
 
     const noAccess = (
-      <div className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] p-12 text-center space-y-3">
+      <div className="bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] p-12 text-center space-y-3">
         <p className="text-sm font-semibold">دسترسی به این بخش برای نقش شما فعال نیست.</p>
-        <p className="text-xs text-[#78716A]">در صورت نیاز با مالک فروشگاه تماس بگیرید.</p>
+        <p className="text-xs text-[#69675E]">در صورت نیاز با مالک فروشگاه تماس بگیرید.</p>
       </div>
     );
 

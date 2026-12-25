@@ -78,16 +78,16 @@ export function ShopTheLook({ items }: ShopTheLookProps) {
   };
 
   return (
-    <section className="mt-16 pt-12 border-t border-[#EFECE6]">
-      <div className="bg-[#FAF8F5] border border-[#E8E3DC] p-4 sm:p-8 space-y-5 sm:space-y-6">
+    <section className="mt-16 pt-12 border-t border-[#E3DBCC]">
+      <div className="bg-[#F6F3ED] border border-[#D7CEC0] p-4 sm:p-8 space-y-5 sm:space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div className="space-y-1">
-            <div className="text-xs text-[#8C7A6B]">هماهنگی مینیمال</div>
-            <h2 className="text-xl font-semibold text-[#1A1A1A]">
+            <div className="text-xs text-[#765836]">هماهنگی مینیمال</div>
+            <h2 className="text-xl font-semibold text-[#1C211D]">
               این استایل را کامل کنید
             </h2>
           </div>
-          <p className="text-xs text-[#5A5550]">
+          <p className="text-xs text-[#4E5249]">
             اقلام دلخواه را انتخاب و یک‌جا به سبد خرید اضافه کنید.
           </p>
         </div>
@@ -101,8 +101,8 @@ export function ShopTheLook({ items }: ShopTheLookProps) {
               return (
                 <div
                   key={p.id}
-                  className={`flex items-center gap-3 sm:gap-4 p-3 sm:p-3.5 bg-white border transition-all duration-150 active:bg-[#FAF8F5] ${
-                    checked ? 'border-[#1A1A1A]' : 'border-[#E8E3DC] opacity-75'
+                  className={`flex items-center gap-3 sm:gap-4 p-3 sm:p-3.5 bg-[#FCFBF8] border transition-all duration-150 active:bg-[#F6F3ED] ${
+                    checked ? 'border-[#1C211D]' : 'border-[#D7CEC0] opacity-75'
                   }`}
                 >
                   <button
@@ -111,8 +111,8 @@ export function ShopTheLook({ items }: ShopTheLookProps) {
                     aria-label={checked ? `حذف ${p.titleFa} از ست` : `افزودن ${p.titleFa} به ست`}
                     className={`w-7 h-7 sm:w-6 sm:h-6 shrink-0 border flex items-center justify-center transition-all duration-150 active:scale-90 ${
                       checked
-                        ? 'bg-[#1A1A1A] border-[#1A1A1A] text-white'
-                        : 'border-[#C7BEB2] bg-white'
+                        ? 'bg-[#1C211D] border-[#1C211D] text-white'
+                        : 'border-[#B9AC98] bg-[#FCFBF8]'
                     }`}
                   >
                     <AnimatePresence initial={false}>
@@ -134,7 +134,7 @@ export function ShopTheLook({ items }: ShopTheLookProps) {
                   <button
                     type="button"
                     onClick={() => navigate({ page: 'product', slug: p.slug })}
-                    className="w-14 h-[72px] bg-[#F7F5F2] shrink-0 overflow-hidden"
+                    className="w-14 h-[72px] bg-[#ECE6DB] shrink-0 overflow-hidden"
                   >
                     <SafeImage
                       src={p.images[0] ?? ''}
@@ -145,13 +145,13 @@ export function ShopTheLook({ items }: ShopTheLookProps) {
                   </button>
 
                   <div className="flex-1 min-w-0 space-y-1">
-                    <div className="text-[11px] text-[#8C7A6B]">
+                    <div className="text-[11px] text-[#765836]">
                       {idx === 0 ? 'قطعه اصلی' : p.categoryNameFa}
                     </div>
                     <button
                       type="button"
                       onClick={() => navigate({ page: 'product', slug: p.slug })}
-                      className="text-xs sm:text-sm font-medium text-[#1A1A1A] hover:underline truncate block text-right w-full"
+                      className="text-xs sm:text-sm font-medium text-[#1C211D] hover:underline truncate block text-right w-full"
                     >
                       {p.titleFa}
                     </button>
@@ -165,7 +165,7 @@ export function ShopTheLook({ items }: ShopTheLookProps) {
                             [p.id]: Number(e.target.value),
                           }))
                         }
-                        className="h-10 sm:h-8 px-2.5 sm:px-2 bg-[#F7F5F2] border border-[#DED8CE] text-xs sm:text-[11px] text-[#1A1A1A]"
+                        className="h-10 sm:h-8 px-2.5 sm:px-2 bg-[#ECE6DB] border border-[#C5B9A7] text-xs sm:text-[11px] text-[#1C211D]"
                       >
                         {availVariants.map((v) => (
                           <option key={v.id} value={v.id}>
@@ -173,13 +173,13 @@ export function ShopTheLook({ items }: ShopTheLookProps) {
                           </option>
                         ))}
                       </select>
-                      <span className="text-xs font-semibold text-[#1A1A1A] tabular-nums sm:hidden">
+                      <span className="text-xs font-semibold text-[#1C211D] tabular-nums sm:hidden">
                         {formatPrice(p.price)}
                       </span>
                     </div>
                   </div>
 
-                  <div className="hidden sm:block text-sm font-semibold text-[#1A1A1A] tabular-nums whitespace-nowrap">
+                  <div className="hidden sm:block text-sm font-semibold text-[#1C211D] tabular-nums whitespace-nowrap">
                     {formatPrice(p.price)}
                   </div>
                 </div>
@@ -187,21 +187,21 @@ export function ShopTheLook({ items }: ShopTheLookProps) {
             })}
           </div>
 
-          <div className="lg:col-span-4 bg-white border border-[#E8E3DC] p-4 sm:p-5 space-y-4">
-            <div className="flex items-center justify-between text-xs text-[#5A5550]">
+          <div className="lg:col-span-4 bg-[#FCFBF8] border border-[#D7CEC0] p-4 sm:p-5 space-y-4">
+            <div className="flex items-center justify-between text-xs text-[#4E5249]">
               <span>اقلام انتخاب‌شده</span>
-              <span className="tabular-nums font-medium text-[#1A1A1A]">
+              <span className="tabular-nums font-medium text-[#1C211D]">
                 {activeItems.length.toLocaleString('fa-IR')} مورد
               </span>
             </div>
-            <div className="flex items-baseline justify-between pt-3 border-t border-[#EFECE6]">
-              <span className="text-xs text-[#5A5550]">مجموع قیمت ست</span>
+            <div className="flex items-baseline justify-between pt-3 border-t border-[#E3DBCC]">
+              <span className="text-xs text-[#4E5249]">مجموع قیمت ست</span>
               <motion.span
                 key={totalPrice}
                 initial={{ opacity: 0.35, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="text-lg font-semibold text-[#1A1A1A] tabular-nums"
+                className="text-lg font-semibold text-[#1C211D] tabular-nums"
               >
                 {formatPrice(totalPrice)}
               </motion.span>
@@ -210,7 +210,7 @@ export function ShopTheLook({ items }: ShopTheLookProps) {
               type="button"
               disabled={activeItems.length === 0}
               onClick={handleAddOutfit}
-              className="w-full min-h-[48px] sm:h-11 bg-[#1A1A1A] text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 hover:bg-[#333333] active:scale-[0.985] transition-all duration-150 disabled:bg-[#C7BEB2]"
+              className="w-full min-h-[48px] sm:h-11 bg-[#1C211D] text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 hover:bg-[#2D4739] active:scale-[0.985] transition-all duration-150 disabled:bg-[#B9AC98]"
             >
               <Plus className="w-4 h-4" />
               <span>افزودن ست به سبد خرید</span>

@@ -192,13 +192,13 @@ export function AdminLayout({
   if (authState === 'loading') {
     return (
       <div className={wrapperClass}>
-        <div className="min-h-[100dvh] bg-[#F7F5F2] dark:bg-[#141311] text-[#1A1A1A] dark:text-[#F5F3EF] flex flex-col items-center justify-center gap-4 p-6">
+        <div className="min-h-[100dvh] bg-[#ECE6DB] dark:bg-[#101411] text-[#1C211D] dark:text-[#ECE6DB] flex flex-col items-center justify-center gap-4 p-6">
           <div className="font-display text-3xl font-medium tracking-[0.22em]">SAND</div>
-          <div className="text-xs text-[#78716A] dark:text-[#A39B91]">
+          <div className="text-xs text-[#69675E] dark:text-[#8E8A7E]">
             در حال بررسی سطح دسترسی پنل مدیریت...
           </div>
-          <div className="w-40 h-0.5 bg-[#E4DFD7] dark:bg-[#2E2B27] overflow-hidden">
-            <div className="w-1/2 h-full bg-[#1A1A1A] dark:bg-[#F5F3EF] animate-pulse" />
+          <div className="w-40 h-0.5 bg-[#D7CEC0] dark:bg-[#242D26] overflow-hidden">
+            <div className="w-1/2 h-full bg-[#1C211D] dark:bg-[#ECE6DB] animate-pulse" />
           </div>
         </div>
       </div>
@@ -208,17 +208,17 @@ export function AdminLayout({
   if (authState === 'unauth') {
     return (
       <div className={wrapperClass}>
-        <div className="min-h-[100dvh] bg-[#F7F5F2] dark:bg-[#141311] text-[#1A1A1A] dark:text-[#F5F3EF] flex items-center justify-center p-5">
-          <div className="w-full max-w-md bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#33302B] p-8 sm:p-10 text-center space-y-6">
+        <div className="min-h-[100dvh] bg-[#ECE6DB] dark:bg-[#101411] text-[#1C211D] dark:text-[#ECE6DB] flex items-center justify-center p-5">
+          <div className="w-full max-w-md bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#2B352D] p-8 sm:p-10 text-center space-y-6">
             <div className="space-y-1.5">
               <div className="font-display text-3xl font-medium tracking-[0.2em]">SAND</div>
-              <div className="text-[11px] uppercase tracking-[0.2em] text-[#8C7A6B]">
+              <div className="text-[11px] uppercase tracking-[0.2em] text-[#765836]">
                 Management Console
               </div>
             </div>
             <div className="space-y-2">
               <h1 className="text-lg font-semibold">ورود به پنل مدیریت</h1>
-              <p className="text-xs text-[#5A5550] dark:text-[#B8B0A6] leading-6">
+              <p className="text-xs text-[#4E5249] dark:text-[#9E998E] leading-6">
                 دسترسی به این بخش صرفاً برای مدیران و همکاران مجاز فروشگاه سند مینیمالز امکان‌پذیر است.
               </p>
             </div>
@@ -226,14 +226,14 @@ export function AdminLayout({
               <button
                 type="button"
                 onClick={() => setAuthModalOpen(true)}
-                className="w-full h-11 bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A] text-sm font-medium hover:opacity-90 transition-opacity"
+                className="w-full h-11 bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D] text-sm font-medium hover:opacity-90 transition-opacity"
               >
                 ورود با حساب گوگل
               </button>
               <button
                 type="button"
                 onClick={() => navigate({ page: 'home' })}
-                className="w-full h-10 border border-[#DED8CE] dark:border-[#3B3732] text-xs text-[#4A4A4A] dark:text-[#C7C0B6] hover:border-[#1A1A1A]"
+                className="w-full h-10 border border-[#C5B9A7] dark:border-[#2F3A31] text-xs text-[#454A42] dark:text-[#B9AC98] hover:border-[#1C211D]"
               >
                 بازگشت به فروشگاه
               </button>
@@ -247,12 +247,12 @@ export function AdminLayout({
   if (authState === 'forbidden' || !admin) {
     return (
       <div className={wrapperClass}>
-        <div className="min-h-[100dvh] bg-[#F7F5F2] dark:bg-[#141311] text-[#1A1A1A] dark:text-[#F5F3EF] flex items-center justify-center p-5">
-          <div className="w-full max-w-md bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#33302B] p-8 sm:p-10 text-center space-y-5">
-            <ShieldAlert className="w-10 h-10 mx-auto text-[#8B3A3A] stroke-[1.4]" />
+        <div className="min-h-[100dvh] bg-[#ECE6DB] dark:bg-[#101411] text-[#1C211D] dark:text-[#ECE6DB] flex items-center justify-center p-5">
+          <div className="w-full max-w-md bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#2B352D] p-8 sm:p-10 text-center space-y-5">
+            <ShieldAlert className="w-10 h-10 mx-auto text-[#7F2D28] stroke-[1.4]" />
             <div className="space-y-2">
               <h1 className="text-lg font-semibold">عدم دسترسی به پنل مدیریت</h1>
-              <p className="text-xs text-[#5A5550] dark:text-[#B8B0A6] leading-6">
+              <p className="text-xs text-[#4E5249] dark:text-[#9E998E] leading-6">
                 {errorMessage ||
                   'حساب کاربری فعلی شما مجوز ورود به پنل ادمین را ندارد. در صورت نیاز با مالک فروشگاه تماس بگیرید.'}
               </p>
@@ -261,14 +261,14 @@ export function AdminLayout({
               <button
                 type="button"
                 onClick={onRetryAuth}
-                className="flex-1 h-10 border border-[#1A1A1A] dark:border-[#F5F3EF] text-xs font-medium"
+                className="flex-1 h-10 border border-[#1C211D] dark:border-[#ECE6DB] text-xs font-medium"
               >
                 بررسی مجدد
               </button>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex-1 h-10 bg-[#7A2F26] text-white text-xs font-medium"
+                className="flex-1 h-10 bg-[#7F2D28] text-white text-xs font-medium"
               >
                 خروج از حساب
               </button>
@@ -276,7 +276,7 @@ export function AdminLayout({
             <button
               type="button"
               onClick={() => navigate({ page: 'home' })}
-              className="text-xs text-[#8C7A6B] hover:text-[#1A1A1A] dark:hover:text-white"
+              className="text-xs text-[#765836] hover:text-[#1C211D] dark:hover:text-white"
             >
               بازگشت به صفحه اصلی فروشگاه
             </button>
@@ -288,14 +288,14 @@ export function AdminLayout({
 
   return (
     <div className={wrapperClass}>
-      <div className="min-h-[100dvh] bg-[#F7F5F2] dark:bg-[#141311] text-[#1A1A1A] dark:text-[#F5F3EF] flex overflow-x-clip">
+      <div className="min-h-[100dvh] bg-[#ECE6DB] dark:bg-[#101411] text-[#1C211D] dark:text-[#ECE6DB] flex overflow-x-clip">
         {/* Desktop Sidebar */}
         <aside
-          className={`no-print hidden lg:flex flex-col shrink-0 bg-white dark:bg-[#1A1917] border-l border-[#E4DFD7] dark:border-[#2C2925] transition-all duration-200 sticky top-0 h-[100dvh] ${
+          className={`no-print hidden lg:flex flex-col shrink-0 bg-white dark:bg-[#151A16] border-l border-[#D7CEC0] dark:border-[#222A24] transition-all duration-200 sticky top-0 h-[100dvh] ${
             collapsed ? 'w-[76px]' : 'w-[256px]'
           }`}
         >
-          <div className="h-16 px-4 border-b border-[#EFECE6] dark:border-[#2C2925] flex items-center justify-between gap-2">
+          <div className="h-16 px-4 border-b border-[#E3DBCC] dark:border-[#222A24] flex items-center justify-between gap-2">
             {!collapsed && (
               <button
                 type="button"
@@ -303,14 +303,14 @@ export function AdminLayout({
                 className="flex flex-col items-start leading-none"
               >
                 <span className="font-display text-xl font-medium tracking-[0.2em]">SAND</span>
-                <span className="text-[10px] text-[#8C7A6B] mt-0.5">مدیریت فروشگاه</span>
+                <span className="text-[10px] text-[#765836] mt-0.5">مدیریت فروشگاه</span>
               </button>
             )}
             <button
               type="button"
               onClick={() => setCollapsed((v) => !v)}
               aria-label={collapsed ? 'باز کردن منو' : 'جمع کردن منو'}
-              className="p-2 text-[#5A5550] dark:text-[#B8B0A6] hover:bg-[#F7F5F2] dark:hover:bg-[#262420] mx-auto"
+              className="p-2 text-[#4E5249] dark:text-[#9E998E] hover:bg-[#ECE6DB] dark:hover:bg-[#1B221D] mx-auto"
             >
               {collapsed ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
             </button>
@@ -330,8 +330,8 @@ export function AdminLayout({
                     collapsed ? 'justify-center' : 'justify-start text-right'
                   } ${
                     active
-                      ? 'bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A] font-medium'
-                      : 'text-[#4A4A4A] dark:text-[#C7C0B6] hover:bg-[#F7F5F2] dark:hover:bg-[#262420]'
+                      ? 'bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D] font-medium'
+                      : 'text-[#454A42] dark:text-[#B9AC98] hover:bg-[#ECE6DB] dark:hover:bg-[#1B221D]'
                   }`}
                 >
                   <Icon className="w-4 h-4 stroke-[1.6] shrink-0" />
@@ -341,11 +341,11 @@ export function AdminLayout({
             })}
           </nav>
 
-          <div className="p-3 border-t border-[#EFECE6] dark:border-[#2C2925] space-y-2">
+          <div className="p-3 border-t border-[#E3DBCC] dark:border-[#222A24] space-y-2">
             <button
               type="button"
               onClick={() => navigate({ page: 'home' })}
-              className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs text-[#5A5550] dark:text-[#B8B0A6] hover:bg-[#F7F5F2] dark:hover:bg-[#262420] ${
+              className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs text-[#4E5249] dark:text-[#9E998E] hover:bg-[#ECE6DB] dark:hover:bg-[#1B221D] ${
                 collapsed ? 'justify-center' : ''
               }`}
               title="مشاهده فروشگاه"
@@ -356,7 +356,7 @@ export function AdminLayout({
             <button
               type="button"
               onClick={handleLogout}
-              className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs text-[#7A2F26] dark:text-[#E07A5F] hover:bg-[#FBF3F2] dark:hover:bg-[#2B1F1E] ${
+              className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs text-[#7F2D28] dark:text-[#E08B7C] hover:bg-[#FBF3F2] dark:hover:bg-[#2B1F1E] ${
                 collapsed ? 'justify-center' : ''
               }`}
               title="خروج"
@@ -374,14 +374,14 @@ export function AdminLayout({
               className="absolute inset-0 bg-black/50"
               onClick={() => setMobileMenuOpen(false)}
             />
-            <aside className="absolute inset-y-0 right-0 w-72 max-w-[85vw] bg-white dark:bg-[#1A1917] border-l border-[#E4DFD7] dark:border-[#2C2925] flex flex-col">
-              <div className="h-16 px-5 border-b border-[#EFECE6] dark:border-[#2C2925] flex items-center justify-between">
+            <aside className="absolute inset-y-0 right-0 w-72 max-w-[85vw] bg-white dark:bg-[#151A16] border-l border-[#D7CEC0] dark:border-[#222A24] flex flex-col">
+              <div className="h-16 px-5 border-b border-[#E3DBCC] dark:border-[#222A24] flex items-center justify-between">
                 <div className="font-display text-xl font-medium tracking-[0.2em]">SAND</div>
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="بستن منو"
-                  className="p-2 text-[#5A5550] dark:text-[#B8B0A6]"
+                  className="p-2 text-[#4E5249] dark:text-[#9E998E]"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -400,8 +400,8 @@ export function AdminLayout({
                       }}
                       className={`w-full flex items-center gap-3 px-3.5 py-3 text-sm ${
                         active
-                          ? 'bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A] font-medium'
-                          : 'text-[#4A4A4A] dark:text-[#C7C0B6] hover:bg-[#F7F5F2] dark:hover:bg-[#262420]'
+                          ? 'bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D] font-medium'
+                          : 'text-[#454A42] dark:text-[#B9AC98] hover:bg-[#ECE6DB] dark:hover:bg-[#1B221D]'
                       }`}
                     >
                       <Icon className="w-4 h-4 stroke-[1.6] shrink-0" />
@@ -410,22 +410,22 @@ export function AdminLayout({
                   );
                 })}
               </nav>
-              <div className="p-4 border-t border-[#EFECE6] dark:border-[#2C2925] space-y-2">
-                <div className="text-[11px] text-[#78716A] dark:text-[#A39B91] truncate" dir="ltr">
+              <div className="p-4 border-t border-[#E3DBCC] dark:border-[#222A24] space-y-2">
+                <div className="text-[11px] text-[#69675E] dark:text-[#8E8A7E] truncate" dir="ltr">
                   {admin.email}
                 </div>
                 <div className="flex gap-2">
                   <button
                     type="button"
                     onClick={() => navigate({ page: 'home' })}
-                    className="flex-1 h-9 border border-[#DED8CE] dark:border-[#3B3732] text-xs"
+                    className="flex-1 h-9 border border-[#C5B9A7] dark:border-[#2F3A31] text-xs"
                   >
                     فروشگاه
                   </button>
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="flex-1 h-9 bg-[#7A2F26] text-white text-xs"
+                    className="flex-1 h-9 bg-[#7F2D28] text-white text-xs"
                   >
                     خروج
                   </button>
@@ -438,13 +438,13 @@ export function AdminLayout({
         {/* Main Column */}
         <div className="flex-1 min-w-0 flex flex-col">
           {/* Top bar */}
-          <header className="no-print sticky top-0 z-30 h-16 bg-white/95 dark:bg-[#1A1917]/95 backdrop-blur-sm border-b border-[#E4DFD7] dark:border-[#2C2925] px-4 sm:px-6 flex items-center justify-between gap-3">
+          <header className="no-print sticky top-0 z-30 h-16 bg-white/95 dark:bg-[#151A16]/95 backdrop-blur-sm border-b border-[#D7CEC0] dark:border-[#222A24] px-4 sm:px-6 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="منوی مدیریت"
-                className="lg:hidden p-2 -mr-2 text-[#1A1A1A] dark:text-[#F5F3EF]"
+                className="lg:hidden p-2 -mr-2 text-[#1C211D] dark:text-[#ECE6DB]"
               >
                 <Menu className="w-5 h-5" />
               </button>
@@ -459,11 +459,11 @@ export function AdminLayout({
               <button
                 type="button"
                 onClick={() => setCmdOpen(true)}
-                className="inline-flex items-center gap-2 h-9 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#E4DFD7] dark:border-[#33302B] text-xs text-[#5A5550] dark:text-[#B8B0A6] hover:border-[#8C7A6B]"
+                className="inline-flex items-center gap-2 h-9 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#D7CEC0] dark:border-[#2B352D] text-xs text-[#4E5249] dark:text-[#9E998E] hover:border-[#8B6A44]"
               >
                 <Search className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">جستجوی سریع...</span>
-                <kbd className="hidden md:inline text-[10px] px-1.5 py-0.5 bg-white dark:bg-[#1A1917] border border-[#DED8CE] dark:border-[#3B3732] tabular-nums" dir="ltr">
+                <kbd className="hidden md:inline text-[10px] px-1.5 py-0.5 bg-white dark:bg-[#151A16] border border-[#C5B9A7] dark:border-[#2F3A31] tabular-nums" dir="ltr">
                   ⌘K
                 </kbd>
               </button>
@@ -472,16 +472,16 @@ export function AdminLayout({
                 type="button"
                 onClick={() => setDark((d) => !d)}
                 aria-label={dark ? 'حالت روشن' : 'حالت تاریک'}
-                className="h-9 w-9 flex items-center justify-center border border-[#E4DFD7] dark:border-[#33302B] text-[#4A4A4A] dark:text-[#D5CFC6] hover:border-[#1A1A1A] dark:hover:border-white"
+                className="h-9 w-9 flex items-center justify-center border border-[#D7CEC0] dark:border-[#2B352D] text-[#454A42] dark:text-[#C5B9A7] hover:border-[#1C211D] dark:hover:border-white"
               >
                 {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
 
               <div className="hidden md:flex flex-col items-end leading-tight pl-1">
-                <span className="text-[11px] font-medium text-[#1A1A1A] dark:text-[#F5F3EF]">
+                <span className="text-[11px] font-medium text-[#1C211D] dark:text-[#ECE6DB]">
                   {ROLE_LABELS_FA[admin.role] ?? admin.role}
                 </span>
-                <span className="text-[10px] text-[#78716A] dark:text-[#A39B91] max-w-[160px] truncate" dir="ltr">
+                <span className="text-[10px] text-[#69675E] dark:text-[#8E8A7E] max-w-[160px] truncate" dir="ltr">
                   {admin.email}
                 </span>
               </div>
@@ -494,7 +494,7 @@ export function AdminLayout({
           </main>
 
           {/* Mobile bottom nav */}
-          <nav className="no-print lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-[#1A1917] border-t border-[#E4DFD7] dark:border-[#2C2925] pb-[env(safe-area-inset-bottom)]">
+          <nav className="no-print lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-[#151A16] border-t border-[#D7CEC0] dark:border-[#222A24] pb-[env(safe-area-inset-bottom)]">
             <div className="grid grid-cols-5 h-16">
               {mobileNavItems.map((item) => {
                 const Icon = item.icon;
@@ -506,8 +506,8 @@ export function AdminLayout({
                     onClick={() => onSelectSection(item.id)}
                     className={`flex flex-col items-center justify-center gap-1 text-[10px] ${
                       active
-                        ? 'text-[#1A1A1A] dark:text-[#F5F3EF] font-semibold'
-                        : 'text-[#78716A] dark:text-[#A39B91]'
+                        ? 'text-[#1C211D] dark:text-[#ECE6DB] font-semibold'
+                        : 'text-[#69675E] dark:text-[#8E8A7E]'
                     }`}
                   >
                     <Icon className="w-4 h-4 stroke-[1.6]" />
@@ -518,7 +518,7 @@ export function AdminLayout({
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="flex flex-col items-center justify-center gap-1 text-[10px] text-[#78716A] dark:text-[#A39B91]"
+                className="flex flex-col items-center justify-center gap-1 text-[10px] text-[#69675E] dark:text-[#8E8A7E]"
               >
                 <Menu className="w-4 h-4 stroke-[1.6]" />
                 <span>بیشتر</span>
@@ -534,21 +534,21 @@ export function AdminLayout({
               className="absolute inset-0 bg-black/55 backdrop-blur-[1px]"
               onClick={() => setCmdOpen(false)}
             />
-            <div className="relative w-full max-w-xl bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#33302B] shadow-2xl overflow-hidden z-10">
-              <div className="flex items-center gap-3 px-4 h-12 border-b border-[#EFECE6] dark:border-[#2C2925]">
-                <Search className="w-4 h-4 text-[#8C7A6B] shrink-0" />
+            <div className="relative w-full max-w-xl bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#2B352D] shadow-2xl overflow-hidden z-10">
+              <div className="flex items-center gap-3 px-4 h-12 border-b border-[#E3DBCC] dark:border-[#222A24]">
+                <Search className="w-4 h-4 text-[#765836] shrink-0" />
                 <input
                   ref={cmdInputRef}
                   type="text"
                   value={cmdQuery}
                   onChange={(e) => setCmdQuery(e.target.value)}
                   placeholder="جستجوی شماره سفارش، نام محصول، مشتری یا پرش به بخش..."
-                  className="flex-1 bg-transparent text-sm focus:outline-none text-[#1A1A1A] dark:text-[#F5F3EF]"
+                  className="flex-1 bg-transparent text-sm focus:outline-none text-[#1C211D] dark:text-[#ECE6DB]"
                 />
                 <button
                   type="button"
                   onClick={() => setCmdOpen(false)}
-                  className="text-xs text-[#78716A] px-2 py-1"
+                  className="text-xs text-[#69675E] px-2 py-1"
                 >
                   ESC
                 </button>
@@ -556,7 +556,7 @@ export function AdminLayout({
               <div className="max-h-[60dvh] overflow-y-auto p-2 space-y-3">
                 {!cmdQuery.trim() && (
                   <div className="p-1">
-                    <div className="px-2 py-1 text-[11px] text-[#8C7A6B]">دسترسی سریع به بخش‌ها</div>
+                    <div className="px-2 py-1 text-[11px] text-[#765836]">دسترسی سریع به بخش‌ها</div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 mt-1">
                       {visibleNav.map((item) => {
                         const Icon = item.icon;
@@ -568,9 +568,9 @@ export function AdminLayout({
                               onSelectSection(item.id);
                               setCmdOpen(false);
                             }}
-                            className="flex items-center gap-2.5 px-3 py-2 text-xs text-right hover:bg-[#F7F5F2] dark:hover:bg-[#262420]"
+                            className="flex items-center gap-2.5 px-3 py-2 text-xs text-right hover:bg-[#ECE6DB] dark:hover:bg-[#1B221D]"
                           >
-                            <Icon className="w-3.5 h-3.5 text-[#8C7A6B]" />
+                            <Icon className="w-3.5 h-3.5 text-[#765836]" />
                             <span>{item.label}</span>
                           </button>
                         );
@@ -580,14 +580,14 @@ export function AdminLayout({
                 )}
 
                 {cmdLoading && (
-                  <div className="py-6 text-center text-xs text-[#78716A]">در حال جستجو...</div>
+                  <div className="py-6 text-center text-xs text-[#69675E]">در حال جستجو...</div>
                 )}
 
                 {!cmdLoading && cmdQuery.trim() && (
                   <>
                     {cmdResults.orders.length > 0 && (
                       <div>
-                        <div className="px-2.5 py-1 text-[11px] text-[#8C7A6B]">سفارش‌ها</div>
+                        <div className="px-2.5 py-1 text-[11px] text-[#765836]">سفارش‌ها</div>
                         {cmdResults.orders.map((o) => (
                           <button
                             key={o.id}
@@ -596,12 +596,12 @@ export function AdminLayout({
                               onSelectSection('orders');
                               setCmdOpen(false);
                             }}
-                            className="w-full flex items-center justify-between px-3 py-2 text-xs hover:bg-[#F7F5F2] dark:hover:bg-[#262420]"
+                            className="w-full flex items-center justify-between px-3 py-2 text-xs hover:bg-[#ECE6DB] dark:hover:bg-[#1B221D]"
                           >
                             <span className="font-medium" dir="ltr">
                               {o.orderNumber}
                             </span>
-                            <span className="text-[#5A5550] dark:text-[#B8B0A6]">
+                            <span className="text-[#4E5249] dark:text-[#9E998E]">
                               {o.customerName}
                             </span>
                             <span className="tabular-nums">{formatPrice(o.totalAmount)}</span>
@@ -611,7 +611,7 @@ export function AdminLayout({
                     )}
                     {cmdResults.products.length > 0 && (
                       <div>
-                        <div className="px-2.5 py-1 text-[11px] text-[#8C7A6B]">محصولات</div>
+                        <div className="px-2.5 py-1 text-[11px] text-[#765836]">محصولات</div>
                         {cmdResults.products.map((p) => (
                           <button
                             key={p.id}
@@ -620,10 +620,10 @@ export function AdminLayout({
                               onSelectSection('products');
                               setCmdOpen(false);
                             }}
-                            className="w-full flex items-center justify-between px-3 py-2 text-xs hover:bg-[#F7F5F2] dark:hover:bg-[#262420]"
+                            className="w-full flex items-center justify-between px-3 py-2 text-xs hover:bg-[#ECE6DB] dark:hover:bg-[#1B221D]"
                           >
                             <span className="font-medium">{p.titleFa}</span>
-                            <span className="tabular-nums text-[#5A5550] dark:text-[#B8B0A6]">
+                            <span className="tabular-nums text-[#4E5249] dark:text-[#9E998E]">
                               {formatPrice(p.price)}
                             </span>
                           </button>
@@ -632,7 +632,7 @@ export function AdminLayout({
                     )}
                     {cmdResults.customers.length > 0 && (
                       <div>
-                        <div className="px-2.5 py-1 text-[11px] text-[#8C7A6B]">مشتریان</div>
+                        <div className="px-2.5 py-1 text-[11px] text-[#765836]">مشتریان</div>
                         {cmdResults.customers.map((c) => (
                           <button
                             key={c.id}
@@ -641,10 +641,10 @@ export function AdminLayout({
                               onSelectSection('customers');
                               setCmdOpen(false);
                             }}
-                            className="w-full flex items-center justify-between px-3 py-2 text-xs hover:bg-[#F7F5F2] dark:hover:bg-[#262420]"
+                            className="w-full flex items-center justify-between px-3 py-2 text-xs hover:bg-[#ECE6DB] dark:hover:bg-[#1B221D]"
                           >
                             <span className="font-medium">{c.fullName || c.email}</span>
-                            <span className="text-[#78716A] tabular-nums" dir="ltr">
+                            <span className="text-[#69675E] tabular-nums" dir="ltr">
                               {c.phone || c.email}
                             </span>
                           </button>
@@ -654,7 +654,7 @@ export function AdminLayout({
                     {cmdResults.orders.length === 0 &&
                       cmdResults.products.length === 0 &&
                       cmdResults.customers.length === 0 && (
-                        <div className="py-8 text-center text-xs text-[#78716A]">
+                        <div className="py-8 text-center text-xs text-[#69675E]">
                           نتیجه‌ای یافت نشد.
                         </div>
                       )}

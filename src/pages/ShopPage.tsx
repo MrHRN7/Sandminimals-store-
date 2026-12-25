@@ -165,8 +165,8 @@ export function ShopPage() {
     <div className="space-y-8 text-sm">
       {/* Category */}
       <div className="space-y-3">
-        <h3 className="text-xs font-semibold text-[#1A1A1A]">دسته‌بندی</h3>
-        <div className="flex flex-col gap-2 text-[#5A5550]">
+        <h3 className="text-xs font-semibold text-[#1C211D]">دسته‌بندی</h3>
+        <div className="flex flex-col gap-2 text-[#4E5249]">
           {[
             { slug: 'all', nameFa: 'همه محصولات' },
             { slug: 'new', nameFa: 'جدیدترین‌ها' },
@@ -178,8 +178,8 @@ export function ShopPage() {
               onClick={() => setCategory(cat.slug)}
               className={`text-right py-1 transition-colors flex items-center justify-between ${
                 category === cat.slug
-                  ? 'text-[#1A1A1A] font-semibold'
-                  : 'hover:text-[#1A1A1A]'
+                  ? 'text-[#1C211D] font-semibold'
+                  : 'hover:text-[#1C211D]'
               }`}
             >
               <span>{cat.nameFa}</span>
@@ -187,7 +187,7 @@ export function ShopPage() {
                 <motion.span
                   layoutId="shop-active-cat-dot"
                   transition={{ duration: 0.25, ease: LUXE_EASE }}
-                  className="w-1.5 h-1.5 bg-[#1A1A1A]"
+                  className="w-1.5 h-1.5 bg-[#1C211D]"
                 />
               )}
             </button>
@@ -196,14 +196,14 @@ export function ShopPage() {
       </div>
 
       {/* Size */}
-      <div className="space-y-3 pt-6 border-t border-[#EFECE6]">
+      <div className="space-y-3 pt-6 border-t border-[#E3DBCC]">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs font-semibold text-[#1A1A1A]">سایز</h3>
+          <h3 className="text-xs font-semibold text-[#1C211D]">سایز</h3>
           {size !== 'all' && (
             <button
               type="button"
               onClick={() => setSize('all')}
-              className="text-[11px] text-[#78716A] hover:text-[#1A1A1A]"
+              className="text-[11px] text-[#69675E] hover:text-[#1C211D]"
             >
               حذف
             </button>
@@ -217,8 +217,8 @@ export function ShopPage() {
               onClick={() => setSize(size === s ? 'all' : s)}
               className={`min-w-[44px] h-9 px-2 text-xs font-medium border transition-colors ${
                 size === s
-                  ? 'bg-[#1A1A1A] text-white border-[#1A1A1A]'
-                  : 'bg-white text-[#4A4A4A] border-[#DED8CE] hover:border-[#1A1A1A]'
+                  ? 'bg-[#1C211D] text-white border-[#1C211D]'
+                  : 'bg-[#FCFBF8] text-[#454A42] border-[#C5B9A7] hover:border-[#1C211D]'
               }`}
             >
               {s}
@@ -228,14 +228,14 @@ export function ShopPage() {
       </div>
 
       {/* Color */}
-      <div className="space-y-3 pt-6 border-t border-[#EFECE6]">
+      <div className="space-y-3 pt-6 border-t border-[#E3DBCC]">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs font-semibold text-[#1A1A1A]">رنگ</h3>
+          <h3 className="text-xs font-semibold text-[#1C211D]">رنگ</h3>
           {color !== 'all' && (
             <button
               type="button"
               onClick={() => setColor('all')}
-              className="text-[11px] text-[#78716A] hover:text-[#1A1A1A]"
+              className="text-[11px] text-[#69675E] hover:text-[#1C211D]"
             >
               حذف
             </button>
@@ -248,12 +248,12 @@ export function ShopPage() {
               type="button"
               onClick={() => setColor(color === c.name ? 'all' : c.name)}
               className={`w-full flex items-center gap-2.5 py-1 text-xs transition-colors ${
-                color === c.name ? 'text-[#1A1A1A] font-semibold' : 'text-[#5A5550] hover:text-[#1A1A1A]'
+                color === c.name ? 'text-[#1C211D] font-semibold' : 'text-[#4E5249] hover:text-[#1C211D]'
               }`}
             >
               <span
                 className={`w-4 h-4 border shrink-0 ${
-                  color === c.name ? 'border-[#1A1A1A] ring-1 ring-[#1A1A1A] ring-offset-1' : 'border-black/20'
+                  color === c.name ? 'border-[#1C211D] ring-1 ring-[#1C211D] ring-offset-1' : 'border-black/20'
                 }`}
                 style={{ backgroundColor: c.hex }}
               />
@@ -264,10 +264,10 @@ export function ShopPage() {
       </div>
 
       {/* Max Price */}
-      <div className="space-y-3 pt-6 border-t border-[#EFECE6]">
+      <div className="space-y-3 pt-6 border-t border-[#E3DBCC]">
         <div className="flex items-center justify-between text-xs">
-          <h3 className="font-semibold text-[#1A1A1A]">سقف قیمت</h3>
-          <span className="tabular-nums text-[#5A5550]">
+          <h3 className="font-semibold text-[#1C211D]">سقف قیمت</h3>
+          <span className="tabular-nums text-[#4E5249]">
             تا {maxPrice.toLocaleString('fa-IR')} تومان
           </span>
         </div>
@@ -278,19 +278,19 @@ export function ShopPage() {
           step={250000}
           value={maxPrice}
           onChange={(e) => setMaxPrice(Number(e.target.value))}
-          className="w-full accent-[#1A1A1A]"
+          className="w-full accent-[#1C211D]"
         />
       </div>
 
       {/* In stock toggle */}
-      <div className="pt-6 border-t border-[#EFECE6]">
-        <label className="flex items-center justify-between cursor-pointer text-xs text-[#1A1A1A]">
+      <div className="pt-6 border-t border-[#E3DBCC]">
+        <label className="flex items-center justify-between cursor-pointer text-xs text-[#1C211D]">
           <span>فقط کالاهای موجود</span>
           <input
             type="checkbox"
             checked={inStockOnly}
             onChange={(e) => setInStockOnly(e.target.checked)}
-            className="w-4 h-4 accent-[#1A1A1A]"
+            className="w-4 h-4 accent-[#1C211D]"
           />
         </label>
       </div>
@@ -299,7 +299,7 @@ export function ShopPage() {
         <button
           type="button"
           onClick={resetFilters}
-          className="w-full py-2.5 text-xs border border-[#DED8CE] text-[#5A5550] hover:border-[#1A1A1A] hover:text-[#1A1A1A] transition-colors"
+          className="w-full py-2.5 text-xs border border-[#C5B9A7] text-[#4E5249] hover:border-[#1C211D] hover:text-[#1C211D] transition-colors"
         >
           پاک کردن همه فیلترها
         </button>
@@ -310,13 +310,13 @@ export function ShopPage() {
   return (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-14">
       {/* Page Title */}
-      <div className="pb-8 border-b border-[#EFECE6] flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div className="pb-8 border-b border-[#E3DBCC] flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-2">
-          <div className="text-xs text-[#8C7A6B]">فروشگاه SAND MINIMALS</div>
-          <h1 className="text-2xl sm:text-3xl font-semibold text-[#1A1A1A]">
+          <div className="text-xs text-[#765836]">فروشگاه SAND MINIMALS</div>
+          <h1 className="text-2xl sm:text-3xl font-semibold text-[#1C211D]">
             {activeCategoryLabel}
           </h1>
-          <p className="text-xs text-[#78716A] tabular-nums">
+          <p className="text-xs text-[#69675E] tabular-nums">
             {loading ? 'در حال دریافت محصولات...' : `${products.length.toLocaleString('fa-IR')} محصول`}
           </p>
         </div>
@@ -324,13 +324,13 @@ export function ShopPage() {
         {/* Search + Sort + Mobile Filter button */}
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative flex-1 sm:w-64">
-            <Search className="w-4 h-4 text-[#78716A] absolute right-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#69675E] absolute right-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="جستجو در محصولات..."
-              className="w-full h-10 pr-9 pl-3 border border-[#DED8CE] bg-white text-sm text-[#1A1A1A] placeholder:text-[#968E84] focus:border-[#1A1A1A]"
+              className="w-full h-10 pr-9 pl-3 border border-[#C5B9A7] bg-[#FCFBF8] text-sm text-[#1C211D] placeholder:text-[#827F74] focus:border-[#1C211D]"
             />
           </div>
 
@@ -338,7 +338,7 @@ export function ShopPage() {
             aria-label="مرتب‌سازی"
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            className="h-10 px-3 border border-[#DED8CE] bg-white text-sm text-[#1A1A1A] focus:border-[#1A1A1A]"
+            className="h-10 px-3 border border-[#C5B9A7] bg-[#FCFBF8] text-sm text-[#1C211D] focus:border-[#1C211D]"
           >
             <option value="newest">جدیدترین</option>
             <option value="best_seller">پرفروش‌ترین</option>
@@ -349,7 +349,7 @@ export function ShopPage() {
           <button
             type="button"
             onClick={() => setMobileFiltersOpen(true)}
-            className="lg:hidden h-10 px-4 border border-[#1A1A1A] text-xs font-medium inline-flex items-center gap-2 text-[#1A1A1A]"
+            className="lg:hidden h-10 px-4 border border-[#1C211D] text-xs font-medium inline-flex items-center gap-2 text-[#1C211D]"
           >
             <SlidersHorizontal className="w-4 h-4" />
             <span>فیلترها</span>
@@ -369,30 +369,30 @@ export function ShopPage() {
           {loading ? (
             <ProductSkeletonGrid count={6} />
           ) : fetchError ? (
-            <div className="py-20 text-center space-y-4 bg-[#F7F5F2] border border-[#EFECE6]">
-              <p className="text-base font-medium text-[#1A1A1A]">
+            <div className="py-20 text-center space-y-4 bg-[#ECE6DB] border border-[#E3DBCC]">
+              <p className="text-base font-medium text-[#1C211D]">
                 خطا در دریافت فهرست محصولات.
               </p>
               <button
                 type="button"
                 onClick={() => void fetchFiltered()}
-                className="px-6 py-2.5 bg-[#1A1A1A] text-white text-xs font-medium"
+                className="px-6 py-2.5 bg-[#1C211D] text-white text-xs font-medium"
               >
                 تلاش مجدد
               </button>
             </div>
           ) : products.length === 0 ? (
-            <div className="py-20 text-center space-y-4 bg-[#F7F5F2] border border-[#EFECE6]">
-              <p className="text-base font-medium text-[#1A1A1A]">
+            <div className="py-20 text-center space-y-4 bg-[#ECE6DB] border border-[#E3DBCC]">
+              <p className="text-base font-medium text-[#1C211D]">
                 محصولی با این فیلترها پیدا نشد.
               </p>
-              <p className="text-sm text-[#5A5550]">
+              <p className="text-sm text-[#4E5249]">
                 فیلترهای انتخاب‌شده را تغییر دهید یا عبارت جستجو را کوتاه‌تر کنید.
               </p>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="px-6 py-2.5 bg-[#1A1A1A] text-white text-xs font-medium"
+                className="px-6 py-2.5 bg-[#1C211D] text-white text-xs font-medium"
               >
                 نمایش همه محصولات
               </button>
@@ -412,17 +412,17 @@ export function ShopPage() {
           )}
 
           {/* Category SEO landing block & internal links */}
-          <Reveal className="mt-16 pt-10 border-t border-[#EFECE6] space-y-4">
-            <h2 className="text-lg font-semibold text-[#1A1A1A]">{seoEntry.heading}</h2>
-            <p className="text-sm text-[#5A5550] leading-8 max-w-3xl">{seoEntry.body}</p>
+          <Reveal className="mt-16 pt-10 border-t border-[#E3DBCC] space-y-4">
+            <h2 className="text-lg font-semibold text-[#1C211D]">{seoEntry.heading}</h2>
+            <p className="text-sm text-[#4E5249] leading-8 max-w-3xl">{seoEntry.body}</p>
             <div className="flex flex-wrap items-center gap-4 pt-2 text-xs">
-              <span className="text-[#8C7A6B]">لینک‌های مرتبط:</span>
+              <span className="text-[#765836]">لینک‌های مرتبط:</span>
               {seoEntry.relatedLinks.map((lnk) => (
                 <button
                   key={lnk.category}
                   type="button"
                   onClick={() => navigate({ page: 'shop', category: lnk.category })}
-                  className="text-[#1A1A1A] underline underline-offset-4 hover:text-[#8C7A6B] transition-colors"
+                  className="text-[#1C211D] underline underline-offset-4 hover:text-[#765836] transition-colors"
                 >
                   {lnk.label}
                 </button>
@@ -448,15 +448,15 @@ export function ShopPage() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-white p-6 overflow-y-auto"
+              className="absolute top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-[#FCFBF8] p-6 overflow-y-auto"
             >
-              <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#EFECE6]">
-                <h2 className="text-base font-semibold text-[#1A1A1A]">فیلتر محصولات</h2>
+              <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#E3DBCC]">
+                <h2 className="text-base font-semibold text-[#1C211D]">فیلتر محصولات</h2>
                 <button
                   type="button"
                   onClick={() => setMobileFiltersOpen(false)}
                   aria-label="بستن فیلترها"
-                  className="p-1 text-[#5A5550]"
+                  className="p-1 text-[#4E5249]"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -465,7 +465,7 @@ export function ShopPage() {
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}
-                className="mt-8 w-full py-3 bg-[#1A1A1A] text-white text-sm font-medium"
+                className="mt-8 w-full py-3 bg-[#1C211D] text-white text-sm font-medium"
               >
                 مشاهده نتایج ({products.length.toLocaleString('fa-IR')})
               </button>

@@ -292,15 +292,15 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
   return (
     <div className="space-y-5">
       {/* Sub-tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4DFD7] dark:border-[#2C2925] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D7CEC0] dark:border-[#222A24] pb-3">
         <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
           <button
             type="button"
             onClick={() => setTab('products')}
             className={`px-4 py-2 text-xs font-medium whitespace-nowrap ${
               tab === 'products'
-                ? 'bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A]'
-                : 'text-[#5A5550] dark:text-[#B8B0A6] hover:bg-white dark:hover:bg-[#1C1B19]'
+                ? 'bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D]'
+                : 'text-[#4E5249] dark:text-[#9E998E] hover:bg-white dark:hover:bg-[#141915]'
             }`}
           >
             محصولات ({products.length})
@@ -310,8 +310,8 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
             onClick={() => setTab('categories')}
             className={`px-4 py-2 text-xs font-medium whitespace-nowrap inline-flex items-center gap-1.5 ${
               tab === 'categories'
-                ? 'bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A]'
-                : 'text-[#5A5550] dark:text-[#B8B0A6] hover:bg-white dark:hover:bg-[#1C1B19]'
+                ? 'bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D]'
+                : 'text-[#4E5249] dark:text-[#9E998E] hover:bg-white dark:hover:bg-[#141915]'
             }`}
           >
             <FolderOpen className="w-3.5 h-3.5" />
@@ -322,8 +322,8 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
             onClick={() => setTab('notifications')}
             className={`px-4 py-2 text-xs font-medium whitespace-nowrap inline-flex items-center gap-1.5 ${
               tab === 'notifications'
-                ? 'bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A]'
-                : 'text-[#5A5550] dark:text-[#B8B0A6] hover:bg-white dark:hover:bg-[#1C1B19]'
+                ? 'bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D]'
+                : 'text-[#4E5249] dark:text-[#9E998E] hover:bg-white dark:hover:bg-[#141915]'
             }`}
           >
             <Bell className="w-3.5 h-3.5" />
@@ -336,7 +336,7 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
             <button
               type="button"
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 h-9 px-3 bg-white dark:bg-[#1C1B19] border border-[#DED8CE] dark:border-[#3B3732] text-xs"
+              className="inline-flex items-center gap-1.5 h-9 px-3 bg-white dark:bg-[#141915] border border-[#C5B9A7] dark:border-[#2F3A31] text-xs"
             >
               <Download className="w-3.5 h-3.5" />
               <span>خروجی Excel</span>
@@ -348,7 +348,7 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
                   setEditingProduct(null);
                   setEditorOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 h-9 px-4 bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A] text-xs font-medium"
+                className="inline-flex items-center gap-1.5 h-9 px-4 bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D] text-xs font-medium"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>محصول جدید</span>
@@ -362,21 +362,21 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
       {tab === 'products' && (
         <div className="space-y-4">
           {/* Filters */}
-          <div className="flex flex-wrap items-center gap-2.5 bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] p-3">
+          <div className="flex flex-wrap items-center gap-2.5 bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] p-3">
             <div className="relative flex-1 min-w-[200px]">
-              <Search className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-[#8C7A6B]" />
+              <Search className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-[#765836]" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="جستجوی نام محصول، slug یا SKU..."
-                className="w-full h-9 pr-9 pl-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#E4DFD7] dark:border-[#33302B] text-xs"
+                className="w-full h-9 pr-9 pl-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#D7CEC0] dark:border-[#2B352D] text-xs"
               />
             </div>
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="h-9 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#E4DFD7] dark:border-[#33302B] text-xs"
+              className="h-9 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#D7CEC0] dark:border-[#2B352D] text-xs"
             >
               <option value="all">همه دسته‌بندی‌ها</option>
               {categories.map((c) => (
@@ -388,7 +388,7 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
             <select
               value={archiveFilter}
               onChange={(e) => setArchiveFilter(e.target.value as 'active' | 'archived' | 'all')}
-              className="h-9 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#E4DFD7] dark:border-[#33302B] text-xs"
+              className="h-9 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#D7CEC0] dark:border-[#2B352D] text-xs"
             >
               <option value="active">فقط فعال</option>
               <option value="archived">فقط آرشیوشده</option>
@@ -398,7 +398,7 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
 
           {/* Bulk action bar */}
           {canWrite && selectedIds.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2.5 bg-[#1A1A1A] text-white p-3 text-xs">
+            <div className="flex flex-wrap items-center gap-2.5 bg-[#1C211D] text-white p-3 text-xs">
               <span className="font-medium tabular-nums">{selectedIds.length} محصول انتخاب شده:</span>
               <select
                 value={bulkAction}
@@ -424,14 +424,14 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
                 type="button"
                 disabled={bulkBusy}
                 onClick={() => void handleBulkSubmit()}
-                className="h-8 px-4 bg-[#8C7A6B] text-white font-medium disabled:opacity-60"
+                className="h-8 px-4 bg-[#8B6A44] text-white font-medium disabled:opacity-60"
               >
                 {bulkBusy ? 'در حال اعمال...' : 'اجرای گروهی'}
               </button>
               <button
                 type="button"
                 onClick={() => setSelectedIds([])}
-                className="h-8 px-3 text-[#C7C0B6] hover:text-white mr-auto"
+                className="h-8 px-3 text-[#B9AC98] hover:text-white mr-auto"
               >
                 لغو انتخاب
               </button>
@@ -439,18 +439,18 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
           )}
 
           {/* Table */}
-          <div className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] overflow-hidden">
+          <div className="bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] overflow-hidden">
             {loading ? (
-              <div className="p-12 text-center text-xs text-[#78716A]">در حال بارگذاری محصولات...</div>
+              <div className="p-12 text-center text-xs text-[#69675E]">در حال بارگذاری محصولات...</div>
             ) : filteredProducts.length === 0 ? (
-              <div className="p-12 text-center text-xs text-[#78716A]">
+              <div className="p-12 text-center text-xs text-[#69675E]">
                 محصولی با فیلترهای انتخابی یافت نشد.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-right min-w-[780px]">
                   <thead>
-                    <tr className="border-b border-[#EFECE6] dark:border-[#2C2925] bg-[#FAF8F5] dark:bg-[#23211E] text-[#78716A] dark:text-[#A39B91]">
+                    <tr className="border-b border-[#E3DBCC] dark:border-[#222A24] bg-[#F6F3ED] dark:bg-[#1A211B] text-[#69675E] dark:text-[#8E8A7E]">
                       {canWrite && (
                         <th className="py-3 px-3 w-10">
                           <input
@@ -460,7 +460,7 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
                               selectedIds.length === filteredProducts.length
                             }
                             onChange={toggleSelectAll}
-                            className="accent-[#1A1A1A]"
+                            className="accent-[#1C211D]"
                           />
                         </th>
                       )}
@@ -473,16 +473,16 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
                       {canWrite && <th className="py-3 px-3 font-medium text-left">عملیات</th>}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#F4F1EC] dark:divide-[#262420]">
+                  <tbody className="divide-y divide-[#ECE6DB] dark:divide-[#1B221D]">
                     {filteredProducts.map((p) => (
-                      <tr key={p.id} className="hover:bg-[#FAF8F5] dark:hover:bg-[#23211E]">
+                      <tr key={p.id} className="hover:bg-[#F6F3ED] dark:hover:bg-[#1A211B]">
                         {canWrite && (
                           <td className="py-3 px-3">
                             <input
                               type="checkbox"
                               checked={selectedIds.includes(p.id)}
                               onChange={() => toggleSelect(p.id)}
-                              className="accent-[#1A1A1A]"
+                              className="accent-[#1C211D]"
                             />
                           </td>
                         )}
@@ -491,23 +491,23 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
                             <img
                               src={p.images[0]}
                               alt={p.titleFa}
-                              className="w-10 h-12 object-cover bg-[#EFECE6] shrink-0"
+                              className="w-10 h-12 object-cover bg-[#E3DBCC] shrink-0"
                             />
                             <div className="min-w-0">
                               <div className="font-medium truncate max-w-[220px]">{p.titleFa}</div>
-                              <div className="text-[11px] text-[#8C7A6B] truncate" dir="ltr">
+                              <div className="text-[11px] text-[#765836] truncate" dir="ltr">
                                 {p.slug}
                               </div>
                             </div>
                           </div>
                         </td>
-                        <td className="py-3 px-3 text-[#5A5550] dark:text-[#B8B0A6]">
+                        <td className="py-3 px-3 text-[#4E5249] dark:text-[#9E998E]">
                           {p.categoryNameFa}
                         </td>
                         <td className="py-3 px-3 tabular-nums">
                           <div className="font-medium">{formatPrice(p.price)}</div>
                           {p.compareAtPrice && p.compareAtPrice > p.price && (
-                            <div className="text-[10px] text-[#968E84] line-through">
+                            <div className="text-[10px] text-[#827F74] line-through">
                               {formatPrice(p.compareAtPrice)}
                             </div>
                           )}
@@ -516,23 +516,23 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
                           <span
                             className={`font-semibold ${
                               p.totalStock === 0
-                                ? 'text-[#7A2F26] dark:text-[#E07A5F]'
+                                ? 'text-[#7F2D28] dark:text-[#E08B7C]'
                                 : p.totalStock <= 5
-                                  ? 'text-[#8C6D3F] dark:text-[#D4B07A]'
+                                  ? 'text-[#8F6424] dark:text-[#D4B07A]'
                                   : ''
                             }`}
                           >
                             {p.totalStock} عدد
                           </span>
                         </td>
-                        <td className="py-3 px-3 tabular-nums text-[#5A5550] dark:text-[#B8B0A6]">
+                        <td className="py-3 px-3 tabular-nums text-[#4E5249] dark:text-[#9E998E]">
                           {p.variants.length} SKU
                         </td>
                         <td className="py-3 px-3">
                           {p.isArchived ? (
-                            <span className="text-[#8B3A3A] dark:text-[#E07A5F] font-medium">آرشیوشده</span>
+                            <span className="text-[#7F2D28] dark:text-[#E08B7C] font-medium">آرشیوشده</span>
                           ) : (
-                            <span className="text-[#1F5132] dark:text-[#74C69D] font-medium">
+                            <span className="text-[#244F38] dark:text-[#8BC6A5] font-medium">
                               فعال
                             </span>
                           )}
@@ -547,7 +547,7 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
                                   setEditorOpen(true);
                                 }}
                                 title="ویرایش"
-                                className="p-2 border border-[#E4DFD7] dark:border-[#33302B] hover:border-[#1A1A1A] dark:hover:border-white"
+                                className="p-2 border border-[#D7CEC0] dark:border-[#2B352D] hover:border-[#1C211D] dark:hover:border-white"
                               >
                                 <Pencil className="w-3.5 h-3.5" />
                               </button>
@@ -555,7 +555,7 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
                                 type="button"
                                 onClick={() => void handleDuplicate(p)}
                                 title="تکثیر محصول"
-                                className="p-2 border border-[#E4DFD7] dark:border-[#33302B] hover:border-[#1A1A1A] dark:hover:border-white"
+                                className="p-2 border border-[#D7CEC0] dark:border-[#2B352D] hover:border-[#1C211D] dark:hover:border-white"
                               >
                                 <Copy className="w-3.5 h-3.5" />
                               </button>
@@ -563,7 +563,7 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
                                 type="button"
                                 onClick={() => setArchiveTarget(p)}
                                 title={p.isArchived ? 'بازیابی' : 'آرشیو'}
-                                className="p-2 border border-[#E4DFD7] dark:border-[#33302B] hover:border-[#7A2F26] text-[#7A2F26] dark:text-[#E07A5F]"
+                                className="p-2 border border-[#D7CEC0] dark:border-[#2B352D] hover:border-[#7F2D28] text-[#7F2D28] dark:text-[#E08B7C]"
                               >
                                 {p.isArchived ? (
                                   <RotateCcw className="w-3.5 h-3.5" />
@@ -587,21 +587,21 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
       {/* CATEGORIES TAB */}
       {tab === 'categories' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-7 bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] divide-y divide-[#F4F1EC] dark:divide-[#262420]">
+          <div className="lg:col-span-7 bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] divide-y divide-[#ECE6DB] dark:divide-[#1B221D]">
             {categories.map((c) => (
               <div key={c.id} className="p-4 flex items-center gap-4">
                 <img
                   src={c.imageUrl}
                   alt={c.nameFa}
-                  className="w-12 h-14 object-cover bg-[#EFECE6] shrink-0"
+                  className="w-12 h-14 object-cover bg-[#E3DBCC] shrink-0"
                 />
                 <div className="flex-1 min-w-0">
                   <div className="text-sm font-semibold">{c.nameFa}</div>
-                  <div className="text-[11px] text-[#8C7A6B]" dir="ltr">
+                  <div className="text-[11px] text-[#765836]" dir="ltr">
                     {c.slug} · {c.nameEn}
                   </div>
                   {c.description && (
-                    <div className="text-xs text-[#5A5550] dark:text-[#B8B0A6] truncate mt-0.5">
+                    <div className="text-xs text-[#4E5249] dark:text-[#9E998E] truncate mt-0.5">
                       {c.description}
                     </div>
                   )}
@@ -623,7 +623,7 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
                       });
                       catFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                     }}
-                    className="p-2 border border-[#DED8CE] dark:border-[#3B3732] hover:border-[#1A1A1A] dark:hover:border-white"
+                    className="p-2 border border-[#C5B9A7] dark:border-[#2F3A31] hover:border-[#1C211D] dark:hover:border-white"
                     aria-label="ویرایش دسته"
                   >
                     <Pencil className="w-3.5 h-3.5" />
@@ -637,7 +637,7 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
             <form
               ref={catFormRef}
               onSubmit={handleSaveCategory}
-              className="lg:col-span-5 bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] p-5 space-y-3 h-fit"
+              className="lg:col-span-5 bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] p-5 space-y-3 h-fit"
             >
               <h3 className="text-sm font-semibold">
                 {catForm.id ? 'ویرایش دسته‌بندی' : 'افزودن دسته‌بندی جدید'}
@@ -647,14 +647,14 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
                 placeholder="نام فارسی"
                 value={catForm.nameFa}
                 onChange={(e) => setCatForm({ ...catForm, nameFa: e.target.value })}
-                className="w-full h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732] text-xs"
+                className="w-full h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31] text-xs"
               />
               <input
                 required
                 placeholder="نام انگلیسی (مثال: Shirts)"
                 value={catForm.nameEn}
                 onChange={(e) => setCatForm({ ...catForm, nameEn: e.target.value })}
-                className="w-full h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732] text-xs"
+                className="w-full h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31] text-xs"
                 dir="ltr"
               />
               <div className="grid grid-cols-3 gap-2">
@@ -665,7 +665,7 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
                   onChange={(e) =>
                     setCatForm({ ...catForm, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '') })
                   }
-                  className="col-span-2 h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732] text-xs"
+                  className="col-span-2 h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31] text-xs"
                   dir="ltr"
                 />
                 <input
@@ -673,7 +673,7 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
                   placeholder="ترتیب"
                   value={catForm.sortOrder}
                   onChange={(e) => setCatForm({ ...catForm, sortOrder: Number(e.target.value) })}
-                  className="h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732] text-xs tabular-nums"
+                  className="h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31] text-xs tabular-nums"
                 />
               </div>
               <input
@@ -681,7 +681,7 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
                 placeholder="آدرس تصویر"
                 value={catForm.imageUrl}
                 onChange={(e) => setCatForm({ ...catForm, imageUrl: e.target.value })}
-                className="w-full h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732] text-xs"
+                className="w-full h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31] text-xs"
                 dir="ltr"
               />
               <textarea
@@ -689,26 +689,26 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
                 placeholder="توضیحات کوتاه"
                 value={catForm.description}
                 onChange={(e) => setCatForm({ ...catForm, description: e.target.value })}
-                className="w-full p-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732] text-xs resize-none"
+                className="w-full p-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31] text-xs resize-none"
               />
               <input
                 placeholder="عنوان سئو (SEO Title)"
                 value={catForm.seoTitle}
                 onChange={(e) => setCatForm({ ...catForm, seoTitle: e.target.value })}
-                className="w-full h-10 px-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732] text-xs"
+                className="w-full h-10 px-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31] text-xs"
               />
               <textarea
                 rows={2}
                 placeholder="توضیحات متا سئو"
                 value={catForm.seoDescription}
                 onChange={(e) => setCatForm({ ...catForm, seoDescription: e.target.value })}
-                className="w-full p-3 bg-[#F7F5F2] dark:bg-[#262420] border border-[#DED8CE] dark:border-[#3B3732] text-xs resize-none"
+                className="w-full p-3 bg-[#ECE6DB] dark:bg-[#1B221D] border border-[#C5B9A7] dark:border-[#2F3A31] text-xs resize-none"
               />
               <div className="flex gap-2 pt-1">
                 <button
                   type="submit"
                   disabled={savingCat}
-                  className="flex-1 h-10 bg-[#1A1A1A] dark:bg-[#F5F3EF] text-white dark:text-[#1A1A1A] text-xs font-medium disabled:opacity-60"
+                  className="flex-1 h-10 bg-[#1C211D] dark:bg-[#ECE6DB] text-white dark:text-[#1C211D] text-xs font-medium disabled:opacity-60"
                 >
                   {savingCat ? 'در حال ذخیره...' : catForm.id ? 'ذخیره ویرایش' : 'ثبت دسته‌بندی'}
                 </button>
@@ -728,7 +728,7 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
                         seoDescription: '',
                       })
                     }
-                    className="px-4 h-10 border border-[#DED8CE] text-xs"
+                    className="px-4 h-10 border border-[#C5B9A7] text-xs"
                   >
                     انصراف
                   </button>
@@ -741,16 +741,16 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
 
       {/* BACK-IN-STOCK NOTIFICATIONS TAB */}
       {tab === 'notifications' && (
-        <div className="bg-white dark:bg-[#1C1B19] border border-[#E4DFD7] dark:border-[#2C2925] overflow-hidden">
+        <div className="bg-white dark:bg-[#141915] border border-[#D7CEC0] dark:border-[#222A24] overflow-hidden">
           {notifications.length === 0 ? (
-            <div className="p-12 text-center text-xs text-[#78716A]">
+            <div className="p-12 text-center text-xs text-[#69675E]">
               هنوز درخواست «خبرم کن» ثبت نشده است.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-right min-w-[640px]">
                 <thead>
-                  <tr className="border-b border-[#EFECE6] dark:border-[#2C2925] bg-[#FAF8F5] dark:bg-[#23211E] text-[#78716A]">
+                  <tr className="border-b border-[#E3DBCC] dark:border-[#222A24] bg-[#F6F3ED] dark:bg-[#1A211B] text-[#69675E]">
                     <th className="py-3 px-4 font-medium">محصول</th>
                     <th className="py-3 px-4 font-medium">رنگ / سایز</th>
                     <th className="py-3 px-4 font-medium">اطلاعات تماس</th>
@@ -758,7 +758,7 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
                     <th className="py-3 px-4 font-medium">وضعیت</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F4F1EC] dark:divide-[#262420]">
+                <tbody className="divide-y divide-[#ECE6DB] dark:divide-[#1B221D]">
                   {notifications.map((n) => (
                     <tr key={n.id}>
                       <td className="py-3 px-4 font-medium">{n.productTitleFa}</td>
@@ -768,7 +768,7 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
                       <td className="py-3 px-4 tabular-nums" dir="ltr">
                         {n.contact}
                       </td>
-                      <td className="py-3 px-4 tabular-nums text-[#78716A]">
+                      <td className="py-3 px-4 tabular-nums text-[#69675E]">
                         {formatDateFa(n.createdAt)}
                       </td>
                       <td className="py-3 px-4">
@@ -778,8 +778,8 @@ export function AdminProductsPage({ permissions, showToast }: AdminProductsPageP
                             onClick={() => void handleToggleNotify(n)}
                             className={`inline-flex items-center gap-1.5 px-3 py-1.5 border text-[11px] font-medium ${
                               n.isNotified
-                                ? 'border-[#BFD6C7] text-[#1F5132] bg-[#F2F7F4] dark:bg-[#1E2B23]'
-                                : 'border-[#DED8CE] text-[#5A5550] hover:border-[#1A1A1A]'
+                                ? 'border-[#BFD6C7] text-[#244F38] bg-[#F2F7F4] dark:bg-[#1E2B23]'
+                                : 'border-[#C5B9A7] text-[#4E5249] hover:border-[#1C211D]'
                             }`}
                           >
                             {n.isNotified && <Check className="w-3 h-3" />}
